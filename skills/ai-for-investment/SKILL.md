@@ -1,6 +1,6 @@
 ---
 name: ai-for-investment
-description: Router for the AI For Investment skills for the Egyptian market. Use for any question about investing in Egypt, the EGX, NBE certificates or funds, CBE data, EGX33 Sharia membership, technical analysis of a user-supplied price file, or explaining a financial term. Answers "should I buy / sell / hold / where do I put my money" in any wording only with the exact Arabic refusal, then stops. Routes market or sector overviews, NBE-only products, EGX33 membership checks, descriptive technical analysis, and term explanations to the right skill. Analysis and education only, never investment advice.
+description: Router for the AI For Investment skills for the Egyptian market. Use for any question about investing in Egypt, the EGX, NBE certificates or funds, CBE data, EGX33 Sharia membership, technical analysis of a user-supplied price file, or explaining a financial term - including "نظرة على السوق", "شهادات البنك الأهلي", "هل السهم في EGX33", "حلل ملف الأسعار", and "اشرحلي مصطلح". Answers "should I buy / sell / hold / where do I put my money" in any wording only with the exact Arabic refusal, then stops. Routes market or sector overviews, NBE-only products, EGX33 membership checks, descriptive technical analysis, and term explanations to the right skill. Analysis and education only, never investment advice.
 ---
 
 # AI For Investment - router
