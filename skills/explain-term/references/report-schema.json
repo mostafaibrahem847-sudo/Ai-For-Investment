@@ -1,0 +1,187 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/mostafaibrahem847-sudo/Ai-For-Investment/core/references/report-schema.json",
+  "title": "AI For Investment report.json",
+  "description": "Runtime data contract for report.json. It is validated by core/scripts/ai4i/validate.py and core/scripts/ai4i/report.py before any HTML or PDF is rendered. Every number carries a source, link, and date. Every report is analysis and education only, never investment advice. JSON Schema cannot express finite numbers, unique source ids, equal chart array lengths, or the conflict rule that a conflicted label needs at least two entries; those checks live in the Python validators.",
+  "type": "object",
+  "required": ["title", "as_of", "summary", "figures", "sources", "risks"],
+  "properties": {
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Report title, normally in simple Egyptian Arabic."
+    },
+    "as_of": {
+      "$ref": "#/$defs/isoDate",
+      "description": "Report date (YYYY-MM-DD)."
+    },
+    "summary": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/nonEmptyString" },
+      "description": "Short one-page summary bullets that open the report."
+    },
+    "sections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["heading"],
+        "properties": {
+          "heading": { "$ref": "#/$defs/nonEmptyString" },
+          "paragraphs": {
+            "type": "array",
+            "items": { "$ref": "#/$defs/nonEmptyString" }
+          },
+          "bullets": {
+            "type": "array",
+            "items": { "$ref": "#/$defs/nonEmptyString" }
+          }
+        }
+      },
+      "description": "Optional narrative sections such as market or sector overview and neutral comparisons."
+    },
+    "figures": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/figure" },
+      "description": "Sourced figures. Missing values stay empty with a reason; old values need a note; conflict values must appear at least twice with the same label."
+    },
+    "charts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["title", "type", "labels", "values", "unit", "source_id", "as_of"],
+        "properties": {
+          "title": { "$ref": "#/$defs/nonEmptyString" },
+          "type": { "enum": ["bar", "line"] },
+          "labels": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "$ref": "#/$defs/nonEmptyString" }
+          },
+          "values": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "$ref": "#/$defs/finiteNumber" }
+          },
+          "unit": { "$ref": "#/$defs/nonEmptyString" },
+          "source_id": { "$ref": "#/$defs/sourceId" },
+          "as_of": { "$ref": "#/$defs/isoDate" }
+        },
+        "description": "Inline SVG chart. labels and values must be the same length and every value must be finite."
+      }
+    },
+    "risks": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/nonEmptyString" },
+      "description": "Risks and what the data does not tell us. Required in every report."
+    },
+    "terms": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["term", "explanation"],
+        "properties": {
+          "term": { "$ref": "#/$defs/nonEmptyString" },
+          "explanation": { "$ref": "#/$defs/nonEmptyString" }
+        }
+      },
+      "description": "Difficult terms explained in simple Egyptian Arabic next to the word."
+    },
+    "sources": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/source" },
+      "description": "Sources referenced by figures and charts. Ids must be unique."
+    }
+  },
+  "$defs": {
+    "nonEmptyString": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "isoDate": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+      "format": "date",
+      "description": "Real calendar date formatted as YYYY-MM-DD."
+    },
+    "finiteNumber": {
+      "type": "number",
+      "description": "Finite number; booleans and numeric strings are rejected."
+    },
+    "sourceId": {
+      "$ref": "#/$defs/nonEmptyString",
+      "description": "Id of an entry in sources."
+    },
+    "source": {
+      "type": "object",
+      "required": ["id", "title", "url", "accessed"],
+      "properties": {
+        "id": { "$ref": "#/$defs/nonEmptyString" },
+        "title": { "$ref": "#/$defs/nonEmptyString" },
+        "url": {
+          "type": "string",
+          "pattern": "^https?://[^\\s]+$",
+          "format": "uri",
+          "description": "Full http(s) link with a dotted host."
+        },
+        "accessed": { "$ref": "#/$defs/isoDate" },
+        "note": { "type": "string" }
+      }
+    },
+    "figureBase": {
+      "type": "object",
+      "required": ["label", "unit", "as_of", "status"],
+      "properties": {
+        "label": { "$ref": "#/$defs/nonEmptyString" },
+        "unit": { "$ref": "#/$defs/nonEmptyString" },
+        "as_of": { "$ref": "#/$defs/isoDate" },
+        "status": { "enum": ["ok", "old", "conflict", "missing"] },
+        "source_id": { "type": ["string", "null"] },
+        "note": { "type": "string" },
+        "reason": { "type": "string" }
+      }
+    },
+    "figureMissing": {
+      "allOf": [
+        { "$ref": "#/$defs/figureBase" },
+        {
+          "required": ["reason"],
+          "properties": {
+            "status": { "const": "missing" },
+            "value": { "type": "null" },
+            "reason": { "$ref": "#/$defs/nonEmptyString" },
+            "source_id": { "type": ["string", "null"], "description": "Empty, null, or an id from sources." }
+          }
+        }
+      ]
+    },
+    "figurePresent": {
+      "allOf": [
+        { "$ref": "#/$defs/figureBase" },
+        {
+          "required": ["value", "source_id"],
+          "properties": {
+            "status": { "enum": ["ok", "old", "conflict"] },
+            "value": { "$ref": "#/$defs/finiteNumber" },
+            "source_id": { "$ref": "#/$defs/sourceId" }
+          }
+        },
+        {
+          "if": { "properties": { "status": { "const": "old" } } },
+          "then": {
+            "required": ["note"],
+            "properties": { "note": { "$ref": "#/$defs/nonEmptyString" } }
+          }
+        }
+      ]
+    },
+    "figure": {
+      "oneOf": [
+        { "$ref": "#/$defs/figureMissing" },
+        { "$ref": "#/$defs/figurePresent" }
+      ]
+    }
+  }
+}

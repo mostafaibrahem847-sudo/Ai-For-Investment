@@ -1,0 +1,131 @@
+#!/usr/bin/env python3
+"""Copy shared core/ files into every skill, or verify the copies with --check.
+
+Status: written, not tested (2026-12-23).
+
+Each skill is self-contained: skills/<id>/scripts, skills/<id>/references, and
+skills/<id>/assets are generated from core/. Never edit those copies by hand.
+"""
+
+from __future__ import annotations
+
+import argparse
+import filecmp
+import shutil
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+CORE = ROOT / "core"
+SKILLS_DIR = ROOT / "skills"
+PARTS = ("references", "scripts", "assets")
+IGNORE_NAMES = {"__pycache__", ".DS_Store", "Thumbs.db"}
+IGNORE_SUFFIXES = {".pyc", ".pyo"}
+
+
+def _ignored(path: Path) -> bool:
+    return path.name in IGNORE_NAMES or path.suffix in IGNORE_SUFFIXES
+
+
+def _files(base: Path) -> dict[Path, Path]:
+    """Map relative path to source file for every tracked-eligible file."""
+    if not base.is_dir():
+        return {}
+    found: dict[Path, Path] = {}
+    for path in sorted(base.rglob("*")):
+        if not path.is_file():
+            continue
+        rel = path.relative_to(base)
+        if any(_ignored(part) for part in (rel, *rel.parents)):
+            continue
+        found[rel] = path
+    return found
+
+
+def _skill_dirs() -> list[Path]:
+    if not SKILLS_DIR.is_dir():
+        return []
+    return sorted(
+        path
+        for path in SKILLS_DIR.iterdir()
+        if path.is_dir() and (path / "SKILL.md").is_file()
+    )
+
+
+def sync(check: bool = False) -> list[str]:
+    """Copy or check generated copies. Return a list of problems."""
+    problems: list[str] = []
+    skills = _skill_dirs()
+    if not skills:
+        return [f"no skills found under {SKILLS_DIR}"]
+
+    for part in PARTS:
+        source_dir = CORE / part
+        if not source_dir.is_dir():
+            problems.append(f"missing core directory: core/{part}")
+            continue
+        expected = _files(source_dir)
+        for skill in skills:
+            dest_dir = skill / part
+            actual = _files(dest_dir)
+            for rel, source in expected.items():
+                dest = dest_dir / rel
+                if rel not in actual:
+                    if check:
+                        problems.append(f"missing: {dest.relative_to(ROOT)}")
+                    else:
+                        dest.parent.mkdir(parents=True, exist_ok=True)
+                        shutil.copy2(source, dest)
+                elif not filecmp.cmp(source, dest, shallow=False):
+                    if check:
+                        problems.append(f"out of date: {dest.relative_to(ROOT)}")
+                    else:
+                        shutil.copy2(source, dest)
+            for rel in sorted(set(actual) - set(expected)):
+                stale = dest_dir / rel
+                if check:
+                    problems.append(f"unexpected: {stale.relative_to(ROOT)}")
+                else:
+                    stale.unlink()
+    if not check:
+        for skill in skills:
+            for part in PARTS:
+                dest_dir = skill / part
+                if not dest_dir.is_dir():
+                    continue
+                for path in sorted(dest_dir.rglob("*"), reverse=True):
+                    if path.is_dir() and not any(path.iterdir()):
+                        path.rmdir()
+    return problems
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(
+        description="Copy core/ into every skill, or verify with --check."
+    )
+    parser.add_argument(
+        "--check",
+        action="store_true",
+        help="verify generated copies without writing anything",
+    )
+    args = parser.parse_args(argv)
+    problems = sync(check=args.check)
+    if problems:
+        for problem in problems:
+            print(problem, file=sys.stderr)
+        if args.check:
+            print(
+                "Generated skill copies are out of date. "
+                "Run: python scripts/sync_core.py",
+                file=sys.stderr,
+            )
+        return 1
+    if args.check:
+        print("Generated skill copies are up to date.")
+    else:
+        print("Copied core/ into every skill.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

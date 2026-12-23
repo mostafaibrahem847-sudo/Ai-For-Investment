@@ -1,0 +1,105 @@
+---
+name: market-overview
+description: Builds a sourced Egyptian market or sector overview PDF in simple Egyptian Arabic. Use for "نظرة على السوق المصري", "قارن بين الذهب والشهادات والأسهم", sector overviews, neutral asset-class comparisons (stocks, gold, silver, certificates, funds), user-supplied market files, optional live CBE public pages, and manual news headlines as links. Flags missing, old, or conflicting data. Never gives advice; buy/sell questions get the exact refusal. Not for single-company deep dives or company-vs-company comparisons.
+---
+
+# Market overview
+
+Status: written, not tested (2026-12-23).
+
+Produces a validated, sourced Egyptian market or sector overview report as a PDF,
+in simple Egyptian Arabic. All replies to the end user are simple Egyptian Arabic;
+this file is English plus the required exact Arabic strings.
+
+## Hard rules (carried by every skill)
+
+1. Never recommend buying, selling, holding, allocating money, a price target, or a "best" stock or asset. No scores or rankings that imply a recommendation.
+2. Any "should I buy / sell / where do I put my money" question, in any wording, gets the exact Arabic refusal from `references/refusal.txt` and nothing else. Then stop.
+3. Technical analysis is descriptive only (trend, volatility, what an indicator measures). No entry or exit signals.
+4. Sharia screening must name the standard and its thresholds, show the calculation, and say it is not a fatwa. v1 shows official EGX33 membership only, with date and link; it does not run its own screening calculation.
+5. Never invent or estimate a number. Every number carries its source, link, and date.
+6. Missing, old, or conflicting data: continue and flag it next to the number and in a "data gaps" section. Show both values when sources conflict.
+7. All calculations are done by scripts, never by the model's mental math.
+8. Every report starts and ends with the short Arabic disclaimer stored in `references/disclaimer.txt`.
+
+### Exact refusal (verbatim, reply with this and nothing else, then stop)
+
+القرار ده محتاج متخصص. أنا هنا أساعدك تستكشف السوق وتفهمه، ومبرشحش شراء أو بيع أو أي قرار مالي. ارجع لمستشار استثمار مرخص من الهيئة العامة للرقابة المالية. ولو تحب، أعرض لك الأرقام والمخاطر وأشرحها، عشان تروح له وانت فاهم.
+
+### Exact disclaimer (verbatim, start and end of every report)
+
+المحتوى ده للتحليل والتعليم فقط، ومش نصيحة استثمارية ولا توصية بشراء أو بيع. أي قرار مالي مسؤوليتك وحدك.
+
+## Scope
+
+In scope: Egyptian market or sector overview, neutral comparisons of asset classes
+(stocks, gold, silver, certificates, funds), official news headlines kept as manual
+links, and optional CBE public data. Out of scope in v1: single-company deep
+reports, company-vs-company comparisons, Saudi/UAE markets, live single-stock
+prices, EGX automated access, listed EGX funds such as KASAB, non-NBE banks/funds,
+and manual news summaries.
+
+## Workflow
+
+1. **Filter advice requests.** If the message asks whether to buy, sell, hold, or
+   where to put money, send only the exact refusal above and stop. Otherwise ask one
+   short clarifying question only if the market/sector or asset classes are unclear.
+2. **Create a workspace outside the repository** (for example a session workspace
+   folder under the agent's temp directory). Never commit user files, fetched pages,
+   `manifest.csv`, `report.json`, or PDFs.
+3. **Collect allowed sources.**
+   - User files: record them in `manifest.csv` with `scripts/ai4i/manifest.py`
+     (`build_manifest`, `write_manifest_csv`). Ask the user only for a missing source
+     link or date that cannot be inferred from the file.
+   - CBE: when the user asks for market data or a market overview and has not opted
+     out, fetch a few public CBE pages live, one URL per call:
+     `python scripts/cbe_fetch.py <https://www.cbe.org.eg/...>`. It checks
+     `robots.txt` live, caches nothing, and refuses non-CBE hosts. If
+     `AI4I_CBE_FETCH=0`, or `robots.txt` disallows the page, do not bypass it:
+     mark the affected figures `missing` with the reason and continue. Cite
+     "Central Bank of Egypt" with the URL and fetch date.
+   - News: only headlines and links supplied or quoted by the user, kept as text.
+     No scraping.
+   - Never use EGX/NBE/FRA automated access, unofficial price sources (Yahoo,
+     Stooq, Gold API, etc.), or any single-stock live price. If data is not
+     available from an allowed source, record it as `missing` with a reason.
+4. **Extract and confirm.** Use `scripts/ai4i/extract.py` (`extract_csv`,
+   `extract_kv_lines`, `parse_number`, `split_value_unit`) to propose values from
+   user files only. Show the proposed values to the user and use only confirmed
+   ones (`confirm`, `confirmed_only`). Unreadable values stay empty.
+5. **Compute with scripts only.** Use `scripts/ai4i/calculators.py`
+   (`percentage_change`, `simple_moving_average`, `daily_returns`,
+   `annualized_volatility`, `max_drawdown`) for any calculated figure. Sorting,
+   counting, or formatting numbers is not mental math; estimating or filling a
+   gap is forbidden.
+6. **Build `report.json`** per `references/report-schema.json` and
+   `references/report-layout.md`. Required: `title`, `as_of`, `summary`,
+   `figures`, `sources`, `risks`; optional: `sections`, `charts`, `terms`.
+   Every source has `id`, `title`, full `http(s)` `url`, and `accessed` date. Every
+   figure has `label`, `value` (empty only for `missing`), `unit`, `source_id`,
+   `as_of`, and `status` (`ok`, `old`, `conflict`, `missing`). `old` needs `note`;
+   `missing` needs `reason`; `conflict` must list at least two entries with the same
+   label, and both values are shown.
+7. **Validate and render the PDF.**
+   - Validate before use: `scripts/ai4i/validate.py` (`validate_sources`,
+     `validate_figures`, `validate_report`, `data_gaps`). Reports carry the short
+     disclaimer at the very start and end.
+   - Write neutral explanatory `summary`, `sections`, `risks`, and `terms` in
+     simple Egyptian Arabic. Describe what figures show and what they do not say;
+     no score, no ranking, no buy/sell/hold language.
+   - Run `python scripts/render_report.py --data <workspace>/report.json --out <workspace>/report.pdf`.
+     `scripts/ai4i/charts.py` draws inline SVG bar/line charts from supplied labels
+     and values only.
+   - If Playwright/Chromium is unavailable, tell the user the validated
+     `report.json` is ready and give the exact install/render commands. Do not
+     claim a PDF exists unless the script wrote it.
+8. **Deliver** the PDF (or validated JSON + failure reason) and mention the data
+   gaps in plain Arabic. Re-run the renderer after any change; never hand-edit
+   generated scripts, references, or assets.
+
+## Self-contained skill files
+
+Relative to this skill's directory: `scripts/` (including `ai4i/`),
+`references/` (hard rules, refusal, disclaimer, data-source policy, schemas,
+layout), and `assets/` (HTML/CSS template and fonts README). Generated copies come
+from `core/` at the repository root via `python scripts/sync_core.py`.

@@ -1,0 +1,47 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/mostafaibrahem847-sudo/Ai-For-Investment/core/references/manifest-schema.json",
+  "title": "AI For Investment manifest.csv",
+  "description": "Runtime data contract for manifest.csv. The CSV header order is id,file_name,file_type,title,url,accessed,notes and the file is written as UTF-8 with BOM so Excel shows Arabic correctly. manifest.py writes id as S1, S2, ... and keeps unknown url and accessed blank so the skill asks the user only for provenance that cannot be inferred from the file. This schema describes the list of data rows after reading the CSV.",
+  "$comment": "CSV columns in order: id,file_name,file_type,title,url,accessed,notes",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "required": ["id", "file_name", "file_type"],
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^S[1-9][0-9]*$",
+        "description": "Source id assigned by build_manifest."
+      },
+      "file_name": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Name of the user-supplied file."
+      },
+      "file_type": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Coarse type inferred from the extension (pdf, image, csv, text, other) or supplied explicitly."
+      },
+      "title": { "type": "string" },
+      "url": {
+        "type": "string",
+        "anyOf": [
+          { "const": "" },
+          { "pattern": "^https?://[^\\s]+$", "format": "uri" }
+        ],
+        "description": "Full http(s) source link, or empty while the skill asks the user."
+      },
+      "accessed": {
+        "type": "string",
+        "anyOf": [
+          { "const": "" },
+          { "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$", "format": "date" }
+        ],
+        "description": "YYYY-MM-DD access date, or empty while the skill asks the user."
+      },
+      "notes": { "type": "string" }
+    }
+  }
+}
