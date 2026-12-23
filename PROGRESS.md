@@ -11,9 +11,9 @@ work is labelled "written, not tested".
 
 ## Phase 2 - Skill behavior
 
-- [ ] 2.1 market-overview: specify sector report (profits, revenue, debts, disclosures from user files), neutral comparison dimensions with no ranking, one-page summary first, 5-10 pages only when data is enough; accept PDF and screenshots using propose_rows and user confirmation.
-- [ ] 2.2 Router: ask one or two short questions about level and interest before a report, not before a refusal or simple explanation.
-- [ ] 2.3 explain-term: chat only, remove PDF option.
+- [x] 2.1 market-overview: specify sector report (profits, revenue, debts, disclosures from user files), neutral comparison dimensions with no ranking, one-page summary first, 5-10 pages only when data is enough; accept PDF and screenshots using propose_rows and user confirmation.
+- [x] 2.2 Router: ask one or two short questions about level and interest before a report, not before a refusal or simple explanation.
+- [x] 2.3 explain-term: chat only, remove PDF option.
 
 ## Phase 3 - Tests and PDF
 

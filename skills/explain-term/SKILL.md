@@ -59,11 +59,8 @@ file is English plus the required exact Arabic strings.
    issue fatwas or screen stocks; v1 can check official EGX33 membership from a
    user-supplied official list only (the `sharia-membership` skill). Never call an
    asset halal or haram.
-7. **Reports.** `explain-term` replies in chat and does not need a report file. If
-   the user explicitly asks for this explanation as a report PDF, follow
-   `references/report-schema.json`, open and close with the exact disclaimer, and
-   run `python scripts/render_report.py --data report.json --out report.pdf` from
-   the workspace; do not claim a PDF exists unless it was written.
+7. **Chat only.** `explain-term` replies in chat only. Do not produce, offer, or
+   render a report PDF.
 
 ## Self-contained skill files
 

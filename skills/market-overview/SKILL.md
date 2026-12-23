@@ -34,10 +34,13 @@ this file is English plus the required exact Arabic strings.
 
 In scope: Egyptian market or sector overview, neutral comparisons of asset classes
 (stocks, gold, silver, certificates, funds), official news headlines kept as manual
-links, and optional CBE public data. Out of scope in v1: single-company deep
-reports, company-vs-company comparisons, Saudi/UAE markets, live single-stock
-prices, EGX automated access, listed EGX funds such as KASAB, non-NBE banks/funds,
-and manual news summaries.
+links, and optional CBE data. A sector report covers profits, revenue, debts, and
+disclosures from user-supplied files only; any comparison uses neutral dimensions
+(for example liquidity, variability, costs, or access terms) and never ranks or
+scores the options. Out of scope in v1: single-company deep reports,
+company-vs-company comparisons, Saudi/UAE markets, live single-stock prices, EGX
+automated access, listed EGX funds such as KASAB, non-NBE banks/funds, and manual
+news summaries.
 
 ## Workflow
 
@@ -63,9 +66,10 @@ and manual news summaries.
    - Never use EGX/NBE/FRA automated access, unofficial price sources (Yahoo,
      Stooq, Gold API, etc.), or any single-stock live price. If data is not
      available from an allowed source, record it as `missing` with a reason.
-4. **Extract and confirm.** Use `scripts/ai4i/extract.py` (`extract_csv`,
-   `extract_kv_lines`, `parse_number`, `split_value_unit`) to propose values from
-   user files only. Show the proposed values to the user and use only confirmed
+4. **Extract and confirm.** Accept user-supplied PDFs, screenshots, CSVs, and
+   pasted text. Use `scripts/ai4i/extract.py` (`extract_csv`, `extract_kv_lines`,
+   `propose_rows`, `parse_number`, `split_value_unit`) to propose values from
+   those files only. Show every proposed value to the user and use only confirmed
    ones (`confirm`, `confirmed_only`). Unreadable values stay empty.
 5. **Compute with scripts only.** Use `scripts/ai4i/calculators.py`
    (`percentage_change`, `simple_moving_average`, `daily_returns`,
@@ -80,6 +84,13 @@ and manual news summaries.
    `as_of`, and `status` (`ok`, `old`, `conflict`, `missing`). `old` needs `note`;
    `missing` needs `reason`; `conflict` must list at least two entries with the same
    label, and both values are shown.
+   - The report opens with a **one-page summary** before any detail section.
+   - Keep the report to **5-10 pages only when the confirmed data is enough** to
+     fill them honestly. With thin or missing data, keep it shorter and list the
+     gaps instead of padding or estimating.
+   - For sector reports, cover profits, revenue, debts, and disclosures only from
+     user-supplied files. For comparisons, present neutral dimensions side by side
+     with no score, ranking, or recommendation language.
 7. **Validate and render the PDF.**
    - Validate before use: `scripts/ai4i/validate.py` (`validate_sources`,
      `validate_figures`, `validate_report`, `data_gaps`). Reports carry the short

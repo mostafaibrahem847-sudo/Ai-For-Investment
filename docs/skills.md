@@ -98,9 +98,9 @@ the required exact Arabic strings.
 - **Triggers:** "يعني إيه ...", "اشرحلي ...", questions about returns, volatility,
   liquidity, certificates, etc.
 - **Inputs:** one term (Arabic or English).
-- **Output:** chat explanation: term, plain meaning, labelled hypothetical example
-  ("مثال افتراضي للتوضيح بس، مش رقم حقيقي من السوق"), caveat. Optional report PDF
-  only if explicitly requested.
+- **Output:** chat explanation only: term, plain meaning, labelled hypothetical
+  example ("مثال افتراضي للتوضيح بس، مش رقم حقيقي من السوق"), caveat. No report
+  PDF.
 - **Guardrails:** no invented market figures; hypothetical numbers labelled and
   never sourced to a real institution; no recommendation words; Sharia terms route
   to EGX33 membership explanation only.

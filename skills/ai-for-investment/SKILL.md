@@ -44,8 +44,15 @@ Repository docs and skill files are English plus the required exact Arabic strin
 | Descriptive review of a user-supplied price-history file with scripted indicators | `technical-analysis` |
 | Plain explanation of one financial term with a clearly labelled hypothetical example | `explain-term` |
 
-3. If the request is outside v1 scope, say so briefly in simple Egyptian Arabic and name what v1 covers. Out of scope: single-company deep reports, company-vs-company comparisons, Saudi/UAE markets, live single-stock prices, EGX automated access, listed EGX funds such as KASAB, non-NBE banks and funds, and manual news summaries.
-4. If the intent is ambiguous, ask one short clarifying question in simple Egyptian Arabic. Do not ask for personal financial details.
+3. **Ask one or two short questions before a report.** When the request will lead
+   to a report or specialist analysis, ask one or two short questions in simple
+   Egyptian Arabic about the user's level (مبتدئ / متوسط / خبير) and what interests
+   them most, then pass the answers to the specialist to set depth and focus. Do
+   not ask these questions before an advice refusal or a simple term explanation,
+   and never ask for personal financial details. If the user declines, continue
+   without the answers.
+4. If the request is outside v1 scope, say so briefly in simple Egyptian Arabic and name what v1 covers. Out of scope: single-company deep reports, company-vs-company comparisons, Saudi/UAE markets, live single-stock prices, EGX automated access, listed EGX funds such as KASAB, non-NBE banks and funds, and manual news summaries.
+5. If the intent is ambiguous, ask one short clarifying question in simple Egyptian Arabic. Do not ask for personal financial details.
 
 ## Data-source reminders
 
