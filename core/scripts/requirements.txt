@@ -1,0 +1,6 @@
+# PDF report and test dependencies.
+# Status: written, not tested (2026-12-23) - not installed in this revision.
+# Install:  python -m pip install -r requirements.txt
+#           python -m playwright install chromium
+playwright>=1.40
+pypdf>=4.0
