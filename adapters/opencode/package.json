@@ -1,0 +1,17 @@
+{
+  "name": "ai-for-investment-opencode",
+  "version": "0.1.0",
+  "private": true,
+  "description": "OpenCode adapter that registers the AI For Investment skills through ctx.skill.transform.",
+  "license": "MIT",
+  "type": "module",
+  "exports": {
+    ".": "./index.ts"
+  },
+  "files": [
+    "index.ts"
+  ],
+  "dependencies": {
+    "@opencode/plugin": "latest"
+  }
+}
