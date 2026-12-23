@@ -1,0 +1,8 @@
+# SYNTHETIC SAMPLE - NOT A REAL EGX33 LIST
+# For tests and examples only. Symbols, names, and dates are invented.
+# list_date: 2026-12-20
+# source_url: https://example.org/synthetic-egx33-list
+symbol,name
+TESTA,شركة اختبار أ
+TESTB,شركة اختبار ب
+TESTC,شركة اختبار ج

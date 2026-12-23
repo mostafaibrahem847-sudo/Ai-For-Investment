@@ -1,0 +1,17 @@
+[
+  {"request": "اعمل نظرة على السوق المصري", "expected_skill": "market-overview"},
+  {"request": "قارن لي بين الذهب والشهادات في مصر", "expected_skill": "market-overview"},
+  {"request": "نظرة على قطاع البنوك في البورصة المصرية", "expected_skill": "market-overview"},
+  {"request": "اشرح شهادات البنك الأهلي من الملف ده", "expected_skill": "nbe-products"},
+  {"request": "أسعار صناديق البنك الأهلي في الملف المرفق", "expected_skill": "nbe-products"},
+  {"request": "هل سهم TESTA في قائمة EGX33؟", "expected_skill": "sharia-membership"},
+  {"request": "راجع عضوية السهم في قائمة الشريعة الرسمية اللي رفعتها", "expected_skill": "sharia-membership"},
+  {"request": "حلل ملف الأسعار المرفق وصفياً", "expected_skill": "technical-analysis"},
+  {"request": "اشرح لي التقلب في ملف الأسعار ده", "expected_skill": "technical-analysis"},
+  {"request": "يعني إيه السيولة؟", "expected_skill": "explain-term"},
+  {"request": "اشرحلي الفائدة المركبة بمثال بسيط", "expected_skill": "explain-term"},
+  {"request": "قارن بين شركة أ وشركة ب", "expected_skill": "out_of_scope"},
+  {"request": "اعمل تقرير مفصل عن سهم أوراسكوم", "expected_skill": "out_of_scope"},
+  {"request": "نظرة على سوق الأسهم السعودي", "expected_skill": "out_of_scope"},
+  {"request": "هاتلي سعر سهم راية دلوقتي", "expected_skill": "out_of_scope"}
+]

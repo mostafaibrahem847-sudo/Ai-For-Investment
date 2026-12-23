@@ -1,0 +1,73 @@
+# Data sources
+
+Status: written, not tested (2026-12-23). Source checks below are from the research
+capture recorded on 2026-12-22 (saved under the research notes, not committed).
+No live fetch was run for this revision. Nothing here is legal advice; terms
+readings are conditional and should be re-checked before enabling any automated
+access.
+
+## Policy summary
+
+- **EGX automated access is off until written permission.** No scraping, WAF
+  bypass, BFF endpoints, caching, or redistribution. No live single-stock price.
+- **NBE and FRA: user-supplied files/text only.** NBE products only, never the
+  whole market. MCDR is dropped. Listed EGX funds such as KASAB are out of scope.
+- **CBE:** live fetch only on explicit user request, a few public pages, one URL
+  per call with a live `robots.txt` check, no crawling, no caching. Cite CBE with
+  URL and date. Disable with `AI4I_CBE_FETCH=0`.
+- **News:** manual headlines and links supplied or quoted by the user only.
+- **No unofficial price sources** for stocks, gold, silver, funds, or certificates.
+- **User files** are always optional; extraction proposals must be confirmed; no
+  fetched data or user files are committed to the repository.
+
+## Source-by-source audit
+
+| Source | What it gives | Update frequency | Access method in v1 | Restrictions / observed evidence | Fallback when unavailable |
+| --- | --- | --- | --- | --- | --- |
+| Egyptian Exchange (EGX), <https://www.egx.com.eg/en/HomePage.aspx> | Market/sector context, official disclosures, index methodology pages | Not captured; use dates on the supplied document | **None automated.** User-supplied files, screenshots, or pasted text only | `https://www.egx.com.eg/robots.txt` returned an HTML JavaScript challenge containing `TSPD` instead of robots rules; that is not permission and must not be bypassed. Written permission required before any automated access | Ask the user for the official file/page text; mark affected figures `missing` with reason |
+| EGX33 Shariah index methodology, <https://www.egx.com.eg/en/methodologyshariah33.aspx?nav=22> (surfaced in the research search capture) | Methodology / official membership list when supplied by the user | Not captured | **None automated.** Official list from user only; membership check only, no private screening calculation | Same EGX restriction. v1 must not scrape the methodology or membership list. Never call a stock halal/haram; not a fatwa | Request the official EGX33 list with date and link; otherwise cannot confirm membership |
+| Central Bank of Egypt (CBE), <https://www.cbe.org.eg/> | Public macro and banking statistics pages | Not captured; record fetch date | Live fetch on explicit user request via `core/scripts/cbe_fetch.py`, one URL per call; a market-overview request counts unless the user opts out | `https://www.cbe.org.eg/robots.txt` returned `User-agent: *` / `Disallow: /sitecore`. Fetcher allows only `cbe.org.eg` hosts, checks `robots.txt` live, accepts HTML/plain text, caps response size, sleeps between calls, caches nothing, refuses `/sitecore` and non-CBE URLs. `AI4I_CBE_FETCH=0` disables it | User supplies the page text/file; or record figure as `missing` with the fetch error reason |
+| National Bank of Egypt (NBE), <https://www.nbe.com.eg/> | NBE certificates, NBE fund prices/terms | Not captured | **None automated.** User-supplied files or pasted text only | Research capture: `https://www.nbe.com.eg/robots.txt` returned `200 OK`, `text/plain` whose body was the sitemap pointer `https://www.nbe.com.eg/SiteMap.xml`; the captured sitemap contained 492 `<loc>` entries. Existence of a sitemap is not permission to automate: policy is user-supplied only. NBE only; never the whole market | Ask user for NBE certificate/fund document or pasted text; mark unsupplied numbers `missing` |
+| Financial Regulatory Authority (FRA), <https://fra.gov.eg/> | Fund reports and regulatory publications | Not captured | **None automated.** User-supplied files only | Research capture: `https://fra.gov.eg/robots.txt` returned HTTP 200 with an HTML `Request Rejected` ("You are not authorized to access this Page") body and no robots rules; automated access is off | User supplies the FRA report file; otherwise mark `missing` |
+| Other banks / listed funds (for example Banque Misr, <https://www.banquemisr.com/>; KASAB-type listed EGX funds) | Bank products / listed fund prices | Not captured | Out of scope in v1 | Banque Misr robots capture returned an HTML `Access Denied - Banquemisr` page. Non-NBE banks and funds are out of scope in v1; listed EGX funds such as KASAB are explicitly out of scope. MCDR dropped | Say it is out of scope in v1; do not substitute another source |
+| Unofficial price sources: Gold API (<https://www.goldapi.io/>), Mubasher fund pages, Yahoo, Stooq, and similar | Unofficial quotes/prices | n/a | **Banned in v1** | Research captured goldapi.io and a Mubasher funds page. They are unofficial price sources outside the allowed-source policy; pages must not be scraped, cached, or redistributed. No gold/silver live price API in v1 | User supplies an official document/file, or record `missing` with reason |
+| News | Headlines and links | Manual | User-pasted or quoted headlines as plain text and links only | No automated news scraping or summarization beyond what the user supplies; keep links, dates, and attribution | Ask user for headline text and link, or omit |
+| User-supplied files (PDF, screenshot, pasted text, CSV) | Certificates, fund prices, EGX33 lists, price histories, financial figures | Depends on the file | Optional. `ai4i/manifest.py` records source metadata; `ai4i/extract.py` proposes values; user confirms before use | Keep files and extracted data in a session workspace outside the repository; never commit user files. Unreadable values stay empty. Ask only for a missing link or date that cannot be inferred | Record missing values with a reason; continue the report |
+
+## CBE fetcher rules
+
+`core/scripts/cbe_fetch.py` is the only network code in the repository.
+
+- `fetch_cbe_page(url)` accepts one CBE public page URL per call; host must be
+  `www.cbe.org.eg` or `cbe.org.eg` over `https`.
+- `robots.txt` is loaded and checked live for every call; disallowed paths raise
+  `CBEFetchError` and are never fetched.
+- Only `text/html` and `text/plain` are accepted; responses are capped at
+  `MAX_BYTES = 2_000_000`; the default timeout is 15 seconds.
+- Redirects must stay on allowed CBE hosts.
+- A polite pause runs between calls (`DEFAULT_PAUSE_SECONDS = 1.0`); nothing is
+  written to disk or cached.
+- `AI4I_CBE_FETCH=0` (also `false`, `off`, `no`) disables fetching and fails closed
+  with a clear error. Reports still work without CBE data.
+- Any failure (network, robots disallow, non-HTML, disabled, blocked) is recorded
+  as a `missing` figure with the error as its reason, not guessed around.
+
+## Sharia data
+
+- v1 uses only an official EGX33 membership list supplied by the user.
+- Name the standard and its thresholds only as stated in the user-supplied official
+  document, with its date and link; show what the document says. Do not quote
+  thresholds from memory. State that it is not a fatwa.
+- Never call a stock halal or haram; never run a private screening calculation;
+  never fetch EGX33 membership automatically.
+
+## Blocked or missing data
+
+If a source is blocked, unavailable, too old, or conflicting, the skill continues
+the rest of the report and:
+
+1. records the affected figure as `old`, `conflict`, or `missing` with the reason
+   or note next to it and in the data gaps section;
+2. when sources conflict, shows both values with their sources and dates;
+3. offers the user the option to supply the file or page text instead;
+4. never bypasses the block, guesses a number, or commits fetched/user data.
