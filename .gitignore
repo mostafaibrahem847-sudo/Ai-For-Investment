@@ -21,6 +21,8 @@ fra_monthly_*.pdf
 # Session workspace (kept outside the repository; ignored as a safety net)
 .ai4i/
 .ai4i-workspace/
+user-library/
+.ai4i-index/
 session-workspace/
 workspaces/
 workspace/
