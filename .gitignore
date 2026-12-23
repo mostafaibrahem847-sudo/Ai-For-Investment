@@ -1,0 +1,66 @@
+# Status: written, not tested (2026-12-23).
+
+# User-supplied files and local exports (never commit fetched or private data)
+user-files/
+uploads/
+private/
+*.private
+*.local
+manifest.local.csv
+news_headlines.csv
+price_history.csv
+egx_*.csv
+nbe_*.csv
+fra_monthly_*.pdf
+*.user.*
+
+# Synthetic test fixtures are intentionally tracked
+!tests/fixtures/
+!tests/fixtures/**
+
+# Session workspace (kept outside the repository; ignored as a safety net)
+.ai4i/
+.ai4i-workspace/
+session-workspace/
+workspaces/
+workspace/
+
+# Generated reports and PDFs
+*.pdf
+reports/
+generated/
+out/
+output/
+
+# Python, pytest, Node and build caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+.venv/
+venv/
+env/
+node_modules/
+dist/
+build/
+
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+secrets/
+secret/
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

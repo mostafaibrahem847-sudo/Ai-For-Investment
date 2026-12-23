@@ -1,0 +1,22 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
+  "name": "ai-for-investment",
+  "displayName": "AI For Investment",
+  "version": "0.1.0",
+  "description": "Agent Skills for exploring and understanding the Egyptian market through sourced, plain Egyptian Arabic reports. Analysis and education only, never investment advice.",
+  "author": {
+    "name": "mostafaibrahem847-sudo",
+    "url": "https://github.com/mostafaibrahem847-sudo"
+  },
+  "homepage": "https://github.com/mostafaibrahem847-sudo/Ai-For-Investment",
+  "repository": "https://github.com/mostafaibrahem847-sudo/Ai-For-Investment",
+  "license": "MIT",
+  "keywords": [
+    "agent-skills",
+    "egyptian-market",
+    "egx",
+    "nbe",
+    "cbe",
+    "financial-education"
+  ]
+}

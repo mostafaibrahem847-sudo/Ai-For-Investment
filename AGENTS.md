@@ -1,0 +1,92 @@
+# AI For Investment
+
+> **Status:** written, not tested (2026-12-23).
+
+Open-source Agent Skills plugin for OpenCode, Claude Code, Codex, and Pi that helps people explore and understand the Egyptian market. Analysis and education only - never investment advice.
+
+## Language rules
+
+- **Development chat:** reply to the contributor in **English only**. Arabic does not display correctly in the contributor's OpenCode client. This rule applies only to development chat.
+- **Product output:** reports, skill replies, and messages to end users stay in **simple Egyptian Arabic**.
+- **Files:** keep Arabic strings in files as correct UTF-8 (no mojibake, no escaped transliteration). Repository docs, code comments, test names, and commit messages are English only.
+- **Exact Arabic strings:** the refusal and disclaimer are stored verbatim in `core/references/refusal.txt` and `core/references/disclaimer.txt`. Do not paraphrase them in any `SKILL.md`.
+
+## Structure
+
+- `skills/<id>/SKILL.md` - six self-contained skills, including the `ai-for-investment` router. Each skill also carries generated `scripts/`, `references/`, and `assets/` copies of `core/`.
+- `core/` - single source for shared rules, references, scripts, report templates, and fonts. Not loaded by agents directly.
+- `scripts/sync_core.py` - copies `core/` into every skill. `--check` verifies the copies.
+- `adapters/` - thin per-agent code. Manifests live at the root: `plugin.json`, `.claude-plugin/plugin.json`, `package.json`.
+- `tests/`, `docs/`.
+
+Never edit files inside `skills/<id>/scripts`, `skills/<id>/references`, or `skills/<id>/assets`. Edit `core/` and run `python scripts/sync_core.py`.
+
+## Hard rules
+
+Every skill carries all of these rules in its own `SKILL.md`, including the exact Arabic refusal text stored in `core/references/refusal.txt`.
+
+1. Never recommend buying, selling, holding, allocating money, a price target, or a "best" stock or asset. No scores or rankings that imply a recommendation.
+2. Any "should I buy / sell / where do I put my money" question, in any wording, gets the exact Arabic refusal from `core/references/refusal.txt` and nothing else. Then stop.
+3. Technical analysis is descriptive only (trend, volatility, what an indicator measures). No entry or exit signals.
+4. Sharia screening must name the standard and its thresholds, show the calculation, and say it is not a fatwa. v1 shows official EGX33 membership only, with date and link; it does not run its own screening calculation.
+5. Never invent or estimate a number. Every number carries its source, link, and date.
+6. Missing, old, or conflicting data: continue and flag it next to the number and in a "data gaps" section. Show both values when sources conflict.
+7. All calculations are done by scripts, never by the model's mental math.
+8. Every report starts and ends with the short Arabic disclaimer stored in `core/references/disclaimer.txt`.
+
+## Data-source policy
+
+- EGX automated access is off until written permission. No bypass, no caching, no redistribution, no committed fetched data.
+- NBE and FRA: user-supplied files only. NBE funds only, not the whole market; MCDR dropped. Listed EGX funds (such as KASAB) are out of scope in v1.
+- CBE: only on explicit user request, a few public pages, live fetch only, no crawling or caching, cite CBE, easy to disable (`cbe_fetch` on by default; `AI4I_CBE_FETCH=0` turns it off). A market-overview request counts as a request for CBE unless the user opts out.
+- No live single-stock price in v1. No unofficial price sources (Yahoo, Stooq, Gold API, etc.). Technical analysis only on user-supplied history files.
+- News: manual headlines and links only.
+- Sharia: official EGX33 membership from a user-supplied official list only; never call it halal/haram and never issue a fatwa.
+- User files (PDF, screenshot, pasted text, CSV) are always optional. Extract, show the proposed numbers, ask the user to confirm before use; unreadable values stay empty. Only ask for a source link or date when it cannot be inferred from the file.
+- Session workspace and generated PDFs stay outside the repository; never commit user files or fetched data.
+- Full source list, links, and terms audits: `docs/data-sources.md`.
+
+## Scripts and report pipeline
+
+- `core/scripts/ai4i/extract.py` - deterministic extraction proposals from CSV/text; nothing is usable until confirmed.
+- `core/scripts/ai4i/manifest.py` - builds and reads `manifest.csv`; asks only for missing link/date.
+- `core/scripts/ai4i/validate.py` - validates sources and figures; rejects unsourced numbers.
+- `core/scripts/ai4i/calculators.py` - deterministic financial and descriptive technical calculators.
+- `core/scripts/ai4i/charts.py` - inline SVG bar and line charts.
+- `core/scripts/ai4i/report.py` - validates report JSON, renders HTML, converts to PDF through Playwright Chromium.
+- `core/scripts/render_report.py` - CLI: `python scripts/render_report.py --data report.json --out report.pdf`.
+- `core/scripts/cbe_fetch.py` - conditional live CBE fetcher; one URL per call, `robots.txt` checked live, no cache.
+
+Runtime data contract: `core/references/report-schema.json`, `core/references/manifest-schema.json`, `core/references/report-layout.md`.
+
+## Commands
+
+```powershell
+# Build generated skill copies
+python scripts/sync_core.py
+python scripts/sync_core.py --check
+
+# Tests
+python -m pip install pytest
+python -m pytest
+python -m pytest tests/test_pdf.py
+
+# PDF dependencies (pending download; not installed in this repository)
+python -m pip install -r core/scripts/requirements.txt
+python -m playwright install chromium
+```
+
+After template or font changes, open the rendered PDF (or page images) and check the Arabic visually.
+
+## Workflow
+
+Work in phases and stop for review after each:
+
+1. Research - done
+2. Architecture and skill list - approved
+3. Data scripts and tests - written, not tested
+4. Skills and guardrails - written, not tested
+5. PDF report - written, not tested
+6. Plugins, install guide, final tests - written, not tested
+
+End every phase report with: what was done, what was verified and how, what failed, remaining assumptions, and open questions. Never claim something works unless you ran it.
