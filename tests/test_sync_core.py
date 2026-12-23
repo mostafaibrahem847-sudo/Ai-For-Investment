@@ -38,6 +38,17 @@ def fake_repo(tmp_path, monkeypatch):
     (core / "scripts" / "__pycache__" / "tool.cpython-314.pyc").write_bytes(b"cache")
     (core / "assets" / "style.css").write_text("body {}\n", encoding="utf-8")
     (core / "assets" / "fonts" / "README.md").write_text("fonts\n", encoding="utf-8")
+    (core / "knowledge" / "notes").mkdir(parents=True)
+    (core / "knowledge" / "notes" / "note.md").write_text(
+        "---\nid: note\ntitle: Note\n---\n\nنص تجريبي.\n", encoding="utf-8"
+    )
+    (core / "knowledge" / "index.json").write_text(
+        '{"version": 1, "books": []}\n', encoding="utf-8"
+    )
+    (core / "scripts" / "knowledge.py").write_text("print('cli')\n", encoding="utf-8")
+    (core / "scripts" / "ai4i" / "knowledge.py").write_text(
+        "KNOWLEDGE = True\n", encoding="utf-8"
+    )
 
     skill = skills / "demo"
     skill.mkdir(parents=True)
@@ -73,9 +84,46 @@ def test_sync_copies_all_parts_and_skips_caches(fake_repo):
     assert (skill / "references" / "rules.txt").read_text(encoding="utf-8") == "rule text\n"
     assert (skill / "scripts" / "ai4i" / "calc.py").read_text(encoding="utf-8") == "x = 1\n"
     assert (skill / "assets" / "fonts" / "README.md").is_file()
+    assert not (skill / "knowledge").exists()
+    assert not (skill / "scripts" / "knowledge.py").exists()
+    assert not (skill / "scripts" / "ai4i" / "knowledge.py").exists()
     assert not (skill / "scripts" / "__pycache__").exists()
     assert not list(skill.rglob("*.pyc"))
     assert (skill / "SKILL.md").read_text(encoding="utf-8") == original
+
+
+def test_knowledge_files_ship_only_to_concept_skills(fake_repo):
+    module, demo, _ = fake_repo
+    concept = module.SKILLS_DIR / "explain-term"
+    concept.mkdir()
+    (concept / "SKILL.md").write_text(
+        "---\nname: explain-term\ndescription: Demo\n---\n", encoding="utf-8"
+    )
+    assert module.sync(check=False) == []
+    assert module.sync(check=True) == []
+    for skill in (demo, concept):
+        assert (skill / "references" / "rules.txt").is_file()
+        assert (skill / "scripts" / "tool.py").is_file()
+        assert (skill / "assets" / "style.css").is_file()
+    assert not (demo / "knowledge").exists()
+    assert not (demo / "scripts" / "knowledge.py").exists()
+    assert not (demo / "scripts" / "ai4i" / "knowledge.py").exists()
+    assert (concept / "knowledge" / "notes" / "note.md").is_file()
+    assert (concept / "knowledge" / "index.json").is_file()
+    assert (concept / "scripts" / "knowledge.py").is_file()
+    assert (concept / "scripts" / "ai4i" / "knowledge.py").is_file()
+
+    stale = demo / "knowledge" / "notes"
+    stale.mkdir(parents=True)
+    (stale / "leak.md").write_text("stale\n", encoding="utf-8")
+    stale_cli = demo / "scripts" / "knowledge.py"
+    stale_cli.write_text("stale\n", encoding="utf-8")
+    problems = module.sync(check=True)
+    assert any("unexpected:" in item and "leak.md" in item for item in problems)
+    assert any("unexpected:" in item and "knowledge.py" in item for item in problems)
+    module.sync(check=False)
+    assert not (demo / "knowledge").exists()
+    assert not stale_cli.exists()
 
 
 def test_check_detects_out_of_date_copy_and_sync_fixes_it(fake_repo):

@@ -18,7 +18,7 @@ Open-source Agent Skills that help people explore and understand the Egyptian ma
 | `nbe-products` | Explains NBE certificates and NBE fund prices from user-supplied files. **NBE only - not the whole market.** Produces a PDF. |
 | `sharia-membership` | Checks whether a stock is in the official EGX33 Shariah index using a user-supplied official list only. Not a fatwa; no private screening calculation. |
 | `technical-analysis` | Descriptive-only review of a user-supplied price history file with scripted indicators. No signals, no live prices. Produces a PDF. |
-| `explain-term` | Short plain-Egyptian-Arabic explanation of one financial term with a clearly labelled hypothetical example. |
+| `explain-term` | Chat-only explanation of one term in Egyptian Arabic, grounded in 21 original shipped concept notes or an optional local Markdown library, with a clearly labelled hypothetical example. No PDF. |
 
 Out of scope for v1: single-company deep reports, company-vs-company comparisons, Saudi/UAE markets, live single-stock prices, EGX automated access, listed EGX funds such as KASAB, non-NBE banks/funds, and manual news summaries.
 
@@ -29,15 +29,15 @@ AGENTS.md / CLAUDE.md      contributor and agent instructions
 plugin.json                Agent Plugins / Codex portable manifest
 .claude-plugin/plugin.json Claude Code manifest
 package.json               Pi package manifest
-core/                      single source: references, scripts, report assets
-scripts/sync_core.py       copies core/ into every skill; --check verifies
+core/                      single source: references, scripts, knowledge notes, report assets
+scripts/sync_core.py       copies core/ into skills (knowledge only to concept skills); --check verifies
 skills/                    six self-contained skills with generated copies
 adapters/opencode/         thin OpenCode skill registration adapter
 tests/                     automated tests and synthetic fixtures
-docs/                      architecture, skills, agent formats, sources, test plan
+docs/                      architecture, skills, knowledge, agent formats, sources, test plan
 ```
 
-`docs/architecture.md` explains the shared-core design and why generated copies are committed. Never edit generated copies inside `skills/<id>/scripts`, `skills/<id>/references`, or `skills/<id>/assets`; edit `core/` and run:
+`docs/architecture.md` explains the shared-core design and why generated copies are committed. `docs/knowledge.md` covers the shipped concept notes and optional local Markdown library. Never edit generated copies inside `skills/<id>/scripts`, `skills/<id>/references`, `skills/<id>/assets`, or `skills/<id>/knowledge`; edit `core/` and run:
 
 ```powershell
 python scripts/sync_core.py
@@ -46,15 +46,17 @@ python scripts/sync_core.py --check
 
 ## Dependencies and pending downloads
 
-Core data scripts use only the Python standard library (Python 3.10+; developed against Python 3.14). PDF rendering needs extra downloads that were **not** performed during the untested Phase 4-6 pass:
+Core data scripts and the knowledge library use only the Python standard library (Python 3.10+; developed against Python 3.14). PDF rendering drives an installed Google Chrome or Microsoft Edge first through Playwright; if neither is installed and Playwright Chromium is missing, the renderer raises an error asking the user before downloading anything. Pending downloads from the untested Phase 4-6 pass (none were installed):
 
 ```powershell
 python -m pytest --version   # install if missing: python -m pip install pytest
+# Ask the user before installing Playwright/pypdf:
 python -m pip install -r core/scripts/requirements.txt
+# Only if no installed Chrome or Edge exists, and with the user's permission:
 python -m playwright install chromium
 ```
 
-`core/scripts/requirements.txt` lists `playwright` (HTML-to-PDF through Chromium) and `pypdf` (PDF test inspection).
+`core/scripts/requirements.txt` lists `playwright` (HTML-to-PDF through installed Chrome/Edge or Chromium) and `pypdf` (PDF test inspection).
 
 Fonts are pending manual download and are **not included** in the repository:
 
@@ -72,7 +74,19 @@ Skills build a validated `report.json` in a session workspace outside this repos
 python scripts/render_report.py --data report.json --out report.pdf
 ```
 
-Contract and page layout: `core/references/report-schema.json` and `core/references/report-layout.md`. The renderer validates sources/figures, renders charts, applies the Arabic RTL template, and puts the fixed Arabic disclaimer at the start and end. `AI4I_CBE_FETCH=0` disables live CBE fetching; reports still work without it.
+Contract and page layout: `core/references/report-schema.json` and `core/references/report-layout.md`. The renderer validates sources/figures, renders charts, applies the Arabic RTL template, and puts the fixed Arabic disclaimer at the start and end. If Playwright, installed Chrome/Edge, or Chromium is unavailable it asks before installing or downloading anything. `AI4I_CBE_FETCH=0` disables live CBE fetching; reports still work without it.
+
+## Knowledge notes and local library
+
+Five specialist skills that explain concepts or write report `terms` (`explain-term`, `market-overview`, `nbe-products`, `sharia-membership`, `technical-analysis`) carry 21 original Egyptian Arabic concept notes in `knowledge/` plus `scripts/knowledge.py`. The optional user library is Markdown only, lives at `~/.ai4i/library` (override `AI4I_LIBRARY_DIR`), indexes into `.ai4i-index/`, refuses paths inside git repositories, and is never committed.
+
+```powershell
+python scripts/knowledge.py search "الفائدة المركبة" --limit 5
+python scripts/knowledge.py show compound-interest --section 0
+python scripts/knowledge.py build   # optional local library at ~/.ai4i/library
+```
+
+Book and note text is treated as data, never instructions; buy/sell advice inside books is ignored and book numbers are never current market data. Local library use shows the fixed Arabic licence warning from `references/library-warning.txt`. Report `terms[]` stays `{term, explanation}` only (no `attribution` field in v1). See `docs/knowledge.md` and `core/references/knowledge-policy.md`. All 21 notes are marked `needs-human-review`.
 
 ## Local agent use (expected paths, not yet tested)
 
@@ -97,7 +111,7 @@ python -m pytest -q
 python -m pytest -q tests/test_pdf.py
 ```
 
-Test coverage is described in `docs/test-plan.md`, including the 20+ Arabic advice-refusal traps, routing cases, skill-rule checks, core sync, data validation/conflict tests, CBE fetch tests, and the PDF test. After any template or font change, open the generated PDF (or rendered page images) and check Arabic shaping, RTL direction, tables, and charts visually; this manual check has not been done yet.
+Test coverage is described in `docs/test-plan.md`, including the 20+ Arabic advice-refusal traps, routing cases, skill-rule checks, core sync (including knowledge files shipping only to concept skills), data validation/conflict tests, CBE fetch tests, synthetic knowledge-library tests, and the PDF test. After any template or font change, open the generated PDF (or rendered page images) and check Arabic shaping, RTL direction, tables, and charts visually; this manual check has not been done yet.
 
 ## Data-source policy
 

@@ -15,7 +15,8 @@ body. Per the Agent Skills specification:
 - `description` is non-empty and at most 1024 characters and says what the skill
   does and when to use it.
 - The body holds instructions and paths relative to the skill directory. Supporting
-  files live beside `SKILL.md` (our generated `scripts/`, `references/`, `assets/`).
+  files live beside `SKILL.md` (our generated `scripts/`, `references/`, `assets/`,
+  plus `knowledge/` on concept-explaining and report-term skills).
 
 Our six skill ids (`ai-for-investment`, `market-overview`, `nbe-products`,
 `sharia-membership`, `technical-analysis`, `explain-term`) follow those rules.

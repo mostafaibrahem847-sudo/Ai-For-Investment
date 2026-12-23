@@ -4,7 +4,8 @@
 Status: written, not tested (2026-12-23).
 
 Each skill is self-contained: skills/<id>/scripts, skills/<id>/references, and
-skills/<id>/assets are generated from core/. Never edit those copies by hand.
+skills/<id>/assets are generated from core/. Concept/report-term skills also get
+skills/<id>/knowledge and the knowledge scripts. Never edit those copies by hand.
 """
 
 from __future__ import annotations
@@ -18,7 +19,16 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 CORE = ROOT / "core"
 SKILLS_DIR = ROOT / "skills"
-PARTS = ("references", "scripts", "assets")
+PARTS = ("references", "scripts", "assets", "knowledge")
+# Knowledge files ship only to skills that explain concepts or write report terms.
+KNOWLEDGE_SKILLS = {
+    "explain-term",
+    "market-overview",
+    "nbe-products",
+    "sharia-membership",
+    "technical-analysis",
+}
+KNOWLEDGE_SCRIPT_FILES = {Path("ai4i/knowledge.py"), Path("knowledge.py")}
 IGNORE_NAMES = {"__pycache__", ".DS_Store", "Thumbs.db"}
 IGNORE_SUFFIXES = {".pyc", ".pyo"}
 
@@ -64,9 +74,21 @@ def sync(check: bool = False) -> list[str]:
         if not source_dir.is_dir():
             problems.append(f"missing core directory: core/{part}")
             continue
-        expected = _files(source_dir)
+        expected_all = _files(source_dir)
         for skill in skills:
             dest_dir = skill / part
+            if part == "knowledge":
+                expected = (
+                    expected_all if skill.name in KNOWLEDGE_SKILLS else {}
+                )
+            elif part == "scripts" and skill.name not in KNOWLEDGE_SKILLS:
+                expected = {
+                    rel: source
+                    for rel, source in expected_all.items()
+                    if rel not in KNOWLEDGE_SCRIPT_FILES
+                }
+            else:
+                expected = expected_all
             actual = _files(dest_dir)
             for rel, source in expected.items():
                 dest = dest_dir / rel

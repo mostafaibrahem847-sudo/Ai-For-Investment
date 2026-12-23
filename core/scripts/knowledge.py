@@ -5,6 +5,7 @@ Status: written, not tested (2026-12-23).
 
 Usage:
     python scripts/knowledge.py build [--library DIR]
+    python scripts/knowledge.py build-notes
     python scripts/knowledge.py search "الفائدة المركبة" [--library DIR]
     python scripts/knowledge.py show return --section 0
 """
@@ -34,6 +35,9 @@ def _print_json(value: object) -> None:
 
 
 def main(argv: list[str] | None = None) -> int:
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
     parser = argparse.ArgumentParser(
         description="Build and search a local Markdown knowledge library."
     )

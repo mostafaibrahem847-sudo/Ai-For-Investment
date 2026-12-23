@@ -10,21 +10,23 @@ users are simple Egyptian Arabic.
 
 ```text
 core/
-  references/   hard rules, exact refusal + disclaimer, data policy, schemas, layout
-  scripts/      ai4i/ package, cbe_fetch.py, render_report.py, requirements.txt
+  references/   hard rules, exact refusal + disclaimer, data policy, knowledge policy, schemas, layout
+  scripts/      ai4i/ package, cbe_fetch.py, render_report.py, knowledge.py, requirements.txt
+  knowledge/    shipped concept notes (21) and generated index.json
   assets/       report.html, report.css, fonts/ (pending manual download)
 skills/<id>/
   SKILL.md      hand-written skill instructions
   references/   generated copy of core/references/
   scripts/      generated copy of core/scripts/
   assets/       generated copy of core/assets/
-scripts/sync_core.py   copies core/ into every skill; --check verifies
+  knowledge/    generated copy of core/knowledge/ for concept-explaining skills only
+scripts/sync_core.py   copies core/ into skills; --check verifies
 adapters/opencode/     thin OpenCode skill-registration plugin
 plugin.json            portable Agent Plugins manifest (Codex and compatible clients)
 .claude-plugin/plugin.json   Claude Code plugin manifest
 package.json           Pi package manifest (pi.skills -> ./skills)
 tests/                 pytest suite and synthetic fixtures
-docs/                  this file, skills, agent formats, data sources, test plan
+docs/                  this file, skills, knowledge, agent formats, data sources, test plan
 ```
 
 ## Why generated copies are committed
@@ -41,7 +43,11 @@ python scripts/sync_core.py
 python scripts/sync_core.py --check
 ```
 
-`sync_core.py` copies every file except `__pycache__` and `.pyc`/`.pyo` caches. It
+`sync_core.py` copies every file except `__pycache__` and `.pyc`/`.pyo` caches,
+with one exception: `core/knowledge/`, `scripts/knowledge.py`, and
+`scripts/ai4i/knowledge.py` are copied only into skills that explain concepts or
+write report `terms` (`explain-term`, `market-overview`, `nbe-products`,
+`sharia-membership`, `technical-analysis`); the router does not receive them. It
 also removes files in generated directories that no longer exist in `core/`, and
 `--check` fails on missing, changed, or unexpected files. Never hand-edit generated
 copies.
@@ -66,10 +72,16 @@ copies.
 6. **Report contract.** `report.json` follows `core/references/report-schema.json`
    and is validated by `ai4i/validate.py` for sources/figures plus `ai4i/report.py`
    for report-level fields and chart entries.
-7. **Render.** `ai4i/report.py` renders escaped Arabic RTL HTML from
+7. **Knowledge.** Concept explanations follow `core/references/knowledge-policy.md`.
+   `ai4i/knowledge.py` searches the shipped notes (`core/knowledge/`) and an
+   optional user-owned Markdown library outside the repo, treating all book/note
+   text as untrusted data and never as current market data. Report `terms[]` stays
+   `{term, explanation}` with no `attribution` field in v1.
+8. **Render.** `ai4i/report.py` renders escaped Arabic RTL HTML from
    `core/assets/report.html` and `report.css`, draws inline SVG charts with
    `ai4i/charts.py`, and puts the disclaimer from `disclaimer.txt` at the very
-   start and very end. `render_pdf` converts the HTML with Playwright Chromium.
+   start and very end. `render_pdf` converts the HTML through Playwright using an
+   installed Chrome or Edge first (and asks before downloading Chromium).
    `core/scripts/render_report.py` is the CLI.
 
 ## Python package boundaries
@@ -79,6 +91,9 @@ copies.
 - `ai4i/extract.py` - deterministic extraction proposals and confirmation state.
 - `ai4i/calculators.py` - Decimal financial and descriptive technical calculators.
 - `ai4i/charts.py` - pure SVG strings; no external chart library.
+- `ai4i/knowledge.py` - local Markdown knowledge library and shipped concept notes;
+  build/search/show; refuses library paths inside git repositories; treats text as
+  data, never instructions. `knowledge.py` is its CLI.
 - `ai4i/report.py` - report-level validation, HTML escaping, full HTML document,
   optional PDF conversion. `css` and `$content` are value-substituted after the
   template is parsed, so CSS or data containing `$` is safe. Only the template is
@@ -86,6 +101,8 @@ copies.
 - `cbe_fetch.py` - conditional live CBE fetch; one URL per call; live `robots.txt`
   check; no cache; disabled by `AI4I_CBE_FETCH=0`; refuses non-CBE hosts.
 - `render_report.py` - CLI wrapper around `report.render_report_file`.
+- `knowledge.py` - CLI wrapper around `ai4i.knowledge` (`build`, `build-notes`,
+  `search`, `show`).
 
 Core scripts use only the Python standard library. PDF conversion needs `playwright`
 and PDF tests use `pypdf`; both are listed in `core/scripts/requirements.txt` and
@@ -95,8 +112,13 @@ neither was installed during this untested pass.
 
 - Invalid data raises `ValidationError` with every problem listed; nothing is
   rendered or silently corrected.
-- Missing Playwright or Chromium raises `ReportRenderError` with install commands;
-  the CLI exits 1; no PDF path is claimed as written.
+- Missing Playwright, an installed Chrome/Edge browser, or Chromium raises
+  `ReportRenderError`; if Playwright is missing the error asks the user before
+  installing it or downloading Chromium; the CLI exits 1 and no PDF path is claimed
+  as written.
+- A library path inside a git repository raises `KnowledgeError`; no index is
+  written or read there. Missing/invalid note or library files raise
+  `KnowledgeError` without inventing content.
 - Blocked or unavailable sources become `missing` figures with a reason and a data
   gap; nothing is guessed or bypassed.
 - `AI4I_CBE_FETCH=0` makes CBE fetch fail closed with a clear message while reports

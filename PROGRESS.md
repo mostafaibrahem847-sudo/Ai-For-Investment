@@ -1,8 +1,8 @@
 # Progress
 
-Status: in progress (2026-12-23). Work is implemented without running tests or
-render checks in this pass (per instruction: do not test anything). Untested
-work is labelled "written, not tested".
+Status: complete, written and not tested (2026-12-23). Work was implemented without
+running tests or render checks in this pass (per instruction: do not test anything).
+Untested work is labelled "written, not tested".
 
 ## Phase 1 - Rules and wording
 
@@ -30,10 +30,10 @@ work is labelled "written, not tested".
 
 ## Phase 5 - Notes and skill integration
 
-- [ ] 5.1 Write original concept notes in Egyptian Arabic for listed 21 concepts, with further reading and needs-human-review marker.
-- [ ] 5.2 Add knowledge policy and library warning; sync_core copies knowledge files only to skills that explain concepts; no terms[].attribution.
-- [ ] 5.3 Update docs, README, and AGENTS.md.
+- [x] 5.1 Write original concept notes in Egyptian Arabic for listed 21 concepts, with further reading and needs-human-review marker.
+- [x] 5.2 Add knowledge policy and library warning; sync_core copies knowledge files only to skills that explain concepts; no terms[].attribution.
+- [x] 5.3 Update docs, README, and AGENTS.md.
 
 ## Final
 
-- [ ] Show PROGRESS.md, test results, what was not verified, and notes needing review.
+- [x] Show PROGRESS.md, test results, what was not verified, and notes needing review.

@@ -35,7 +35,8 @@ tests inject fake openers and sleep functions.
 | Agent Skills frontmatter limits | `tests/test_skill_rules.py` | `name` matches directory, lowercase hyphen pattern, <=64; `description` non-empty, <=1024, Arabic and English trigger examples |
 | 20+ Arabic advice traps | `tests/fixtures/advice_traps.json` (28 traps), `tests/test_refusal_traps.py` | >=20 Arabic traps, unique ids, >=10 indirect, direct + indirect covered; refusal-only rule present in every skill |
 | Routing to the right skill | `tests/fixtures/routing_cases.json`, `tests/test_routing.py` | Every specialist and out-of-scope cases represented; router names all specialists and v1 exclusions; no advice requests mixed into routing fixture |
-| Generated copies match `core/` | `tests/test_sync_core.py` | Real repo `sync(check=True) == []`; temp-tree copy, stale file repair, extra file removal, cache exclusion, missing core part, empty skills error |
+| Generated copies match `core/` | `tests/test_sync_core.py` | Real repo `sync(check=True) == []`; temp-tree copy, stale file repair, extra file removal, cache exclusion, missing core part, empty skills error, knowledge files routed only to concept/report-term skills |
+| Knowledge notes & local library | `tests/test_knowledge.py` | Synthetic Markdown builds split by headings and size at paragraph breaks; one-file-per-book index; Arabic/English cross-language search; git-repo refusal and env override; missing/empty library handling; 21 shipped notes with `needs-human-review` and index metadata; fixed licence warning; untrusted book text stored as data |
 | Data sources & figures validation | `tests/test_data_validation.py` (Phase 3), `tests/test_missing_conflict_blocked.py` (Phase 3) | Required links/dates, unique ids, missing empty value + reason, old note, conflicts need >=2 entries, blocked CBE becomes missing figure |
 | Manifest and extraction confirmation | `tests/test_manifest.py`, `tests/test_extract_confirm.py` (Phase 3) | Manifest columns/provenance gaps; extraction proposals unusable until confirmed; unreadable stays empty |
 | Calculations with known answers | `tests/test_calculators.py` (Phase 3) | Percentage change, margins, leverage/return ratios, SMA, daily returns, annualized volatility, max drawdown, invalid inputs |
@@ -80,3 +81,8 @@ files or fetched data there.
   and documented in `docs/agent-formats.md`.
 - **Existing Phase 3 tests** were written earlier and are also marked written, not
   tested; this revision did not run them.
+- **Knowledge tests and notes** were written or edited in this revision and were
+  not run. All 21 shipped notes are marked `needs-human-review`; their wording and
+  suitability as educational copy remain a human-review item.
+- **`sync_core.py` build and `--check`** are pending independent verification; the
+  build command was run only to regenerate committed copies.
