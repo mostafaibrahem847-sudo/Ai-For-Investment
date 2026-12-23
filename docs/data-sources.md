@@ -55,11 +55,9 @@ access.
 ## Sharia data
 
 - v1 uses only an official EGX33 membership list supplied by the user.
-- Name the standard and its thresholds only as stated in the user-supplied official
-  document, with its date and link; show what the document says. Do not quote
-  thresholds from memory. State that it is not a fatwa.
-- Never call a stock halal or haram; never run a private screening calculation;
-  never fetch EGX33 membership automatically.
+- Report membership only, with the list date and link. Do not run a screening
+  calculation, compute ratios, or quote thresholds. State that it is not a fatwa.
+- Never call a stock halal or haram; never fetch EGX33 membership automatically.
 
 ## Blocked or missing data
 

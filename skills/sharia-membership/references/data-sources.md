@@ -17,7 +17,7 @@ This is the reference copy carried by every skill. The full audit, links, and ob
 - **EGX automated access:** off until written permission. No scraping, no bypassing the WAF challenge, no BFF endpoints, no caching, no redistribution, no live single-stock price.
 - **NBE automated access:** user-supplied files only. NBE funds only, never the whole market; MCDR is dropped; listed EGX funds such as KASAB are out of scope.
 - **FRA automated access:** user-supplied files only.
-- **Sharia screening data:** official EGX33 membership from a user-supplied official list only. Never call a stock halal or haram and never issue a fatwa.
+- **Sharia membership data:** official EGX33 membership from a user-supplied official list only, with list date and link. No screening calculation of our own; say it is not a fatwa. Never call a stock halal or haram.
 - **Unofficial price sources:** no Yahoo, Stooq, Gold API, Mubasher, or similar sources for prices, gold, silver, or funds.
 - **Committed data:** never commit fetched data or user files; keep workspaces and generated PDFs outside the repository.
 

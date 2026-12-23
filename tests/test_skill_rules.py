@@ -33,14 +33,17 @@ EXPECTED_REFUSAL = (
     "ولو تحب، أعرض لك الأرقام والمخاطر وأشرحها، عشان تروح له وانت فاهم."
 )
 EXPECTED_DISCLAIMER = (
-    "المحتوى ده للتحليل والتعليم فقط، ومش نصيحة استثمارية ولا توصية بشراء أو بيع. "
-    "أي قرار مالي مسؤوليتك وحدك."
+    "التقرير ده للتحليل والتعليم فقط، ومش نصيحة استثمارية. "
+    "القرارات المالية مسؤوليتك، ومفيش توصية بشراء أو بيع."
 )
 
 RULE_MARKERS = [
     "Never recommend buying, selling, holding",
     "gets the exact Arabic refusal",
     "No entry or exit signals",
+    "v1 only reports official EGX33 membership",
+    "from a user-supplied list",
+    "No screening calculation of our own",
     "not a fatwa",
     "Never invent or estimate a number",
     "data gaps",

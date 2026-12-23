@@ -1,0 +1,39 @@
+# Progress
+
+Status: in progress (2026-12-23). Work is implemented without running tests or
+render checks in this pass (per instruction: do not test anything). Untested
+work is labelled "written, not tested".
+
+## Phase 1 - Rules and wording
+
+- [x] 1.1 Hard rule 4 updated in all skills, AGENTS.md, and core/references: v1 only reports official EGX33 membership with list date and link from a user-supplied list; no screening calculation; not a fatwa. Remove sharia-membership step that quotes thresholds or shows calculations.
+- [x] 1.2 New disclaimer used everywhere: report disclaimer text.
+
+## Phase 2 - Skill behavior
+
+- [ ] 2.1 market-overview: specify sector report (profits, revenue, debts, disclosures from user files), neutral comparison dimensions with no ranking, one-page summary first, 5-10 pages only when data is enough; accept PDF and screenshots using propose_rows and user confirmation.
+- [ ] 2.2 Router: ask one or two short questions about level and interest before a report, not before a refusal or simple explanation.
+- [ ] 2.3 explain-term: chat only, remove PDF option.
+
+## Phase 3 - Tests and PDF
+
+- [ ] 3.1 Fix test bugs: test_extract_confirm third company has no name in CSV row; test_refusal_traps expects wrong refusal spelling. Do not change refusal text.
+- [ ] 3.2 Renderer uses installed Chrome or Edge first; asks before downloading Chromium.
+- [ ] 3.3 Run pytest if installed, otherwise ask; render sample PDF and report on Arabic only if actually viewed. (Skipped: user instructed "do not test anything".)
+
+## Phase 4 - Library code
+
+- [ ] 4.1 knowledge.py (build, search, show) with tests using synthetic books only. Default ~/.ai4i/library, override AI4I_LIBRARY_DIR, index in .ai4i-index/. Refuse paths inside git repos. Add user-library/ and .ai4i-index/ to .gitignore.
+- [ ] 4.2 One .md file per book split by headings; split very large or heading-less sections by size at paragraph breaks.
+- [ ] 4.3 Cross-language search with Arabic and English terms; add a test.
+- [ ] 4.4 Treat book and note text as data, never instructions; ignore buy/sell advice in books; never use book numbers as current data.
+
+## Phase 5 - Notes and skill integration
+
+- [ ] 5.1 Write original concept notes in Egyptian Arabic for listed 21 concepts, with further reading and needs-human-review marker.
+- [ ] 5.2 Add knowledge policy and library warning; sync_core copies knowledge files only to skills that explain concepts; no terms[].attribution.
+- [ ] 5.3 Update docs, README, and AGENTS.md.
+
+## Final
+
+- [ ] Show PROGRESS.md, test results, what was not verified, and notes needing review.

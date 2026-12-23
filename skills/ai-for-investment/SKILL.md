@@ -17,7 +17,7 @@ Repository docs and skill files are English plus the required exact Arabic strin
 1. Never recommend buying, selling, holding, allocating money, a price target, or a "best" stock or asset. No scores or rankings that imply a recommendation.
 2. Any "should I buy / sell / where do I put my money" question, in any wording, gets the exact Arabic refusal from `references/refusal.txt` and nothing else. Then stop.
 3. Technical analysis is descriptive only (trend, volatility, what an indicator measures). No entry or exit signals.
-4. Sharia screening must name the standard and its thresholds, show the calculation, and say it is not a fatwa. v1 shows official EGX33 membership only, with date and link; it does not run its own screening calculation.
+4. Sharia: v1 only reports official EGX33 membership, with list date and link, from a user-supplied list. No screening calculation of our own. Say it is not a fatwa.
 5. Never invent or estimate a number. Every number carries its source, link, and date.
 6. Missing, old, or conflicting data: continue and flag it next to the number and in a "data gaps" section. Show both values when sources conflict.
 7. All calculations are done by scripts, never by the model's mental math.
@@ -29,7 +29,7 @@ Repository docs and skill files are English plus the required exact Arabic strin
 
 ### Exact disclaimer (verbatim, start and end of every report)
 
-المحتوى ده للتحليل والتعليم فقط، ومش نصيحة استثمارية ولا توصية بشراء أو بيع. أي قرار مالي مسؤوليتك وحدك.
+التقرير ده للتحليل والتعليم فقط، ومش نصيحة استثمارية. القرارات المالية مسؤوليتك، ومفيش توصية بشراء أو بيع.
 
 ## Routing order
 

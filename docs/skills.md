@@ -17,9 +17,9 @@ the required exact Arabic strings.
    gets only the exact refusal text, then stop.
 3. Technical analysis is descriptive only: trend, volatility, what an indicator
    measures. No entry or exit signals.
-4. Sharia screening names the standard and thresholds, shows the calculation, and
-   says it is not a fatwa when screening is discussed. v1 does not run screening;
-   it shows official EGX33 membership only, with date and link.
+4. Sharia: v1 only reports official EGX33 membership, with list date and link,
+   from a user-supplied list. No screening calculation of our own. Say it is not
+   a fatwa.
 5. Never invent or estimate a number. Every number carries a source, link, and date.
 6. Missing, old, or conflicting data is flagged next to the number and in a data
    gaps section; both values are shown when sources conflict.
