@@ -50,6 +50,6 @@ Until then the template uses the fallback stack and the Arabic rendering has not
 
 ## PDF conversion
 
-`report.render_pdf(payload, out_path)` validates the document, renders the HTML, and converts it with Playwright Chromium (`page.set_content` + `page.pdf`). If Playwright or its Chromium build is missing, it raises `ReportRenderError` with install instructions and writes nothing. HTML rendering works without Playwright.
+`report.render_pdf(payload, out_path)` validates the document, renders the HTML, and converts it with Playwright driving an installed Chrome or Edge first (`executable_path`), falling back to Playwright's own Chromium only when no installed browser is found. If Playwright is missing, no installed Chrome/Edge exists, or Chromium is not installed, it raises `ReportRenderError` with instructions to ask the user before installing or downloading anything, and writes nothing. HTML rendering works without Playwright.
 
 Dependencies: `core/scripts/requirements.txt` (`playwright`, `pypdf`). Neither has been installed in this revision.

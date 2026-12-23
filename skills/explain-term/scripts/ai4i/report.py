@@ -7,13 +7,18 @@ report.py owns the report-level contract on top of validate.py and charts.py:
 - optional fields: sections, charts, terms;
 - all dynamic text is HTML-escaped;
 - the short Arabic disclaimer opens and closes every rendered report;
-- PDF conversion uses Playwright Chromium and is an optional dependency.
+- PDF conversion uses Playwright to drive an installed Chrome or Edge first, and
+  only falls back to Playwright Chromium when no installed browser is found.
+  Ask the user before downloading Chromium.
 """
 
 from __future__ import annotations
 
 import base64
 import json
+import os
+import shutil
+import sys
 from decimal import Decimal, InvalidOperation
 from html import escape
 from pathlib import Path
@@ -413,21 +418,76 @@ def render_html(payload: Any) -> str:
     )
 
 
+def _candidate_browser_paths() -> list[Path]:
+    """Return common Google Chrome and Microsoft Edge executable paths."""
+    if sys.platform == "win32":
+        roots = [
+            Path(value)
+            for value in (
+                os.environ.get("PROGRAMFILES"),
+                os.environ.get("PROGRAMFILES(X86)"),
+                os.environ.get("LOCALAPPDATA"),
+            )
+            if value
+        ]
+        chrome = [
+            root / "Google" / "Chrome" / "Application" / "chrome.exe"
+            for root in roots
+        ]
+        edge = [
+            root / "Microsoft" / "Edge" / "Application" / "msedge.exe"
+            for root in roots
+        ]
+        return [*chrome, *edge]
+    if sys.platform == "darwin":
+        return [
+            Path("/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"),
+            Path("/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge"),
+        ]
+    candidates: list[Path] = []
+    for name in (
+        "google-chrome",
+        "google-chrome-stable",
+        "microsoft-edge",
+        "microsoft-edge-stable",
+    ):
+        found = shutil.which(name)
+        if found:
+            candidates.append(Path(found))
+    return candidates
+
+
+def installed_browser_path() -> Path | None:
+    """Return an installed Chrome or Edge executable, or None."""
+    return next(
+        (path for path in _candidate_browser_paths() if path.is_file()), None
+    )
+
+
 def render_pdf(payload: Any, out_path: str | Path) -> Path:
-    """Validate, render HTML, and write the PDF through Playwright Chromium."""
+    """Validate, render HTML, and write the PDF through installed Chrome/Edge."""
     html = render_html(payload)
     target = Path(out_path)
     try:
         from playwright.sync_api import sync_playwright
     except ImportError as exc:
         raise ReportRenderError(
-            "PDF rendering needs Playwright. Run: python -m pip install -r "
-            "requirements.txt && python -m playwright install chromium"
+            "PDF rendering needs Playwright. Ask the user before installing it "
+            "or downloading Chromium. With permission run: python -m pip install "
+            "-r requirements.txt, and only if no Chrome or Edge is installed: "
+            "python -m playwright install chromium"
         ) from exc
+
+    executable = installed_browser_path()
     try:
         target.parent.mkdir(parents=True, exist_ok=True)
         with sync_playwright() as playwright:
-            browser = playwright.chromium.launch()
+            options = (
+                {"executable_path": str(executable)}
+                if executable is not None
+                else {}
+            )
+            browser = playwright.chromium.launch(**options)
             try:
                 page = browser.new_page()
                 page.set_content(html, wait_until="load")
@@ -445,9 +505,15 @@ def render_pdf(payload: Any, out_path: str | Path) -> Path:
             finally:
                 browser.close()
     except Exception as exc:
+        if executable is None:
+            raise ReportRenderError(
+                "No installed Chrome or Edge found, and Playwright Chromium could "
+                "not start. Ask the user before downloading Chromium; if they "
+                "agree run: python -m playwright install chromium. Details: "
+                + str(exc)
+            ) from exc
         raise ReportRenderError(
-            "PDF rendering with Playwright Chromium failed. If Chromium is "
-            "missing, run: python -m playwright install chromium. Details: "
+            f"PDF rendering with installed browser {executable} failed. Details: "
             + str(exc)
         ) from exc
     return target

@@ -69,4 +69,4 @@ def test_refusal_does_not_offer_routing_or_extra_help():
     assert refusal.count(".") == 4
     assert "EGX33" not in refusal
     assert "ذَهب" not in refusal and "أسهم" not in refusal
-    assert "وبرشحش" in refusal and "مش" not in refusal
+    assert "ومبرشحش" in refusal and "مش" not in refusal

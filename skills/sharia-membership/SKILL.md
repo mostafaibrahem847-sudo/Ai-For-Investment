@@ -85,7 +85,8 @@ English plus the required exact Arabic strings.
    `python scripts/render_report.py --data report.json --out report.pdf`. The
    report opens and closes with the exact disclaimer from
    `references/disclaimer.txt`; missing/old/conflicting data goes in the data gaps
-   section. If Playwright/Chromium is unavailable, deliver the validated JSON and
+   section. The renderer uses installed Chrome or Edge first; ask the user before
+   downloading Chromium. If rendering cannot run, deliver the validated JSON and
    the exact error without claiming a PDF exists.
 
 ## Self-contained skill files

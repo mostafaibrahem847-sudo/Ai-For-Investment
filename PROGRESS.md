@@ -17,9 +17,9 @@ work is labelled "written, not tested".
 
 ## Phase 3 - Tests and PDF
 
-- [ ] 3.1 Fix test bugs: test_extract_confirm third company has no name in CSV row; test_refusal_traps expects wrong refusal spelling. Do not change refusal text.
-- [ ] 3.2 Renderer uses installed Chrome or Edge first; asks before downloading Chromium.
-- [ ] 3.3 Run pytest if installed, otherwise ask; render sample PDF and report on Arabic only if actually viewed. (Skipped: user instructed "do not test anything".)
+- [x] 3.1 Fix test bugs: test_extract_confirm third company has no name in CSV row; test_refusal_traps expects wrong refusal spelling. Do not change refusal text.
+- [x] 3.2 Renderer uses installed Chrome or Edge first; asks before downloading Chromium.
+- [x] 3.3 Run pytest if installed, otherwise ask; render sample PDF and report on Arabic only if actually viewed. (Skipped: user instructed "do not test anything".)
 
 ## Phase 4 - Library code
 

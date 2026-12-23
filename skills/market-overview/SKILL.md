@@ -101,9 +101,10 @@ news summaries.
    - Run `python scripts/render_report.py --data <workspace>/report.json --out <workspace>/report.pdf`.
      `scripts/ai4i/charts.py` draws inline SVG bar/line charts from supplied labels
      and values only.
-   - If Playwright/Chromium is unavailable, tell the user the validated
-     `report.json` is ready and give the exact install/render commands. Do not
-     claim a PDF exists unless the script wrote it.
+   - If Playwright, an installed Chrome/Edge browser, or Chromium is unavailable,
+     ask the user before installing or downloading anything. Tell them the
+     validated `report.json` is ready and give the exact render/install commands.
+     Do not claim a PDF exists unless the script wrote it.
 8. **Deliver** the PDF (or validated JSON + failure reason) and mention the data
    gaps in plain Arabic. Re-run the renderer after any change; never hand-edit
    generated scripts, references, or assets.

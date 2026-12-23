@@ -88,9 +88,10 @@ strings.
 7. **Validate and render.** Validate with `scripts/ai4i/validate.py`, then run
    `python scripts/render_report.py --data <workspace>/report.json --out <workspace>/report.pdf`.
    The report starts and ends with the exact disclaimer from
-   `references/disclaimer.txt`. If Playwright/Chromium is missing, deliver the
-   validated JSON with the reported error and install/render commands; never claim
-   a PDF exists unless the script wrote it.
+   `references/disclaimer.txt`. The renderer uses installed Chrome or Edge first;
+   ask the user before downloading Chromium. If rendering cannot run, deliver the
+   validated JSON with the reported error and render commands; never claim a PDF
+   exists unless the script wrote it.
 8. **Deliver** in simple Egyptian Arabic with the PDF (or validated JSON plus the
    failure reason) and the data gaps summary.
 

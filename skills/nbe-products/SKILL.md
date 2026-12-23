@@ -76,9 +76,10 @@ simple Egyptian Arabic; this file is English plus the required exact Arabic stri
 7. **Validate and render.** Check with `scripts/ai4i/validate.py`. Run
    `python scripts/render_report.py --data <workspace>/report.json --out <workspace>/report.pdf`.
    The renderer opens and closes the report with the exact short disclaimer from
-   `references/disclaimer.txt`. If Playwright/Chromium is missing, deliver the
-   validated JSON with the reported error and the exact render/install commands;
-   never claim a PDF was written unless it exists.
+   `references/disclaimer.txt`. The renderer uses installed Chrome or Edge first;
+   ask the user before downloading Chromium. If rendering cannot run, deliver the
+   validated JSON with the reported error and the exact render commands; never
+   claim a PDF was written unless it exists.
 8. **Reply in simple Egyptian Arabic**, with the PDF (or validated JSON + failure
    reason) and a short mention of the data gaps. No buy/sell/hold wording.
 

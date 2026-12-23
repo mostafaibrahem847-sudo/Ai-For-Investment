@@ -261,6 +261,93 @@ def test_report_must_be_an_object():
     assert "report must be an object" in excinfo.value.errors
 
 
+def test_installed_browser_path_prefers_existing_chrome_or_edge(tmp_path, monkeypatch):
+    chrome = tmp_path / "chrome.exe"
+    chrome.write_bytes(b"")
+    edge = tmp_path / "msedge.exe"
+    edge.write_bytes(b"")
+    monkeypatch.setattr(
+        report,
+        "_candidate_browser_paths",
+        lambda: [tmp_path / "missing.exe", chrome, edge],
+    )
+    assert report.installed_browser_path() == chrome
+    monkeypatch.setattr(
+        report, "_candidate_browser_paths", lambda: [tmp_path / "missing.exe"]
+    )
+    assert report.installed_browser_path() is None
+
+
+def _patch_fake_playwright(monkeypatch, launch):
+    import types
+
+    class FakePlaywright:
+        def __init__(self):
+            self.chromium = types.SimpleNamespace(launch=launch)
+
+    class SyncPlaywright:
+        def __enter__(self):
+            return FakePlaywright()
+
+        def __exit__(self, *args):
+            return False
+
+    sync_api = types.ModuleType("playwright.sync_api")
+    sync_api.sync_playwright = lambda: SyncPlaywright()
+    package = types.ModuleType("playwright")
+    package.__path__ = []
+    package.sync_api = sync_api
+    monkeypatch.setitem(sys.modules, "playwright", package)
+    monkeypatch.setitem(sys.modules, "playwright.sync_api", sync_api)
+
+
+def test_render_pdf_uses_installed_chrome_first(tmp_path, monkeypatch):
+    browser_path = tmp_path / "chrome.exe"
+    browser_path.write_bytes(b"")
+    seen: dict[str, str] = {}
+
+    class Page:
+        def set_content(self, html, wait_until=None):
+            assert "<!DOCTYPE html>" in html
+
+        def pdf(self, **kwargs):
+            Path(kwargs["path"]).write_bytes(b"%PDF-fake")
+
+    class Browser:
+        def new_page(self):
+            return Page()
+
+        def close(self):
+            pass
+
+    def launch(**kwargs):
+        seen.update(kwargs)
+        return Browser()
+
+    _patch_fake_playwright(monkeypatch, launch)
+    monkeypatch.setattr(report, "installed_browser_path", lambda: browser_path)
+    target = tmp_path / "out.pdf"
+    result = report.render_pdf(sample_payload(), target)
+    assert result == target
+    assert seen == {"executable_path": str(browser_path)}
+    assert target.read_bytes().startswith(b"%PDF-")
+
+
+def test_render_pdf_asks_before_downloading_chromium(tmp_path, monkeypatch):
+    def launch(**kwargs):
+        raise RuntimeError("Executable doesn't exist")
+
+    _patch_fake_playwright(monkeypatch, launch)
+    monkeypatch.setattr(report, "installed_browser_path", lambda: None)
+    target = tmp_path / "out.pdf"
+    with pytest.raises(report.ReportRenderError) as excinfo:
+        report.render_pdf(sample_payload(), target)
+    message = str(excinfo.value)
+    assert "Ask the user" in message
+    assert "playwright install chromium" in message
+    assert not target.exists()
+
+
 def test_render_pdf_without_playwright_reports_install_instructions(tmp_path, monkeypatch):
     monkeypatch.setitem(sys.modules, "playwright", None)
     monkeypatch.setitem(sys.modules, "playwright.sync_api", None)
