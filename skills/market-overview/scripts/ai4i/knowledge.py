@@ -340,7 +340,7 @@ def _origins(library_dir: str | Path | None) -> list[tuple[str, Path, dict[str, 
     notes_base = shipped_knowledge_dir()
     notes_index = notes_base / "index.json"
     if notes_index.is_file():
-        found.append(("notes", notes_base, _read_index(notes_index)))
+        found.append(("notes", notes_base / "notes", _read_index(notes_index)))
     library = resolve_library_dir(library_dir)
     library_index = library / INDEX_DIR_NAME / INDEX_FILE_NAME
     if library_index.is_file():

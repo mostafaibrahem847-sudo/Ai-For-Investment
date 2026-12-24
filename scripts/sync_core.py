@@ -118,6 +118,8 @@ def sync(check: bool = False) -> list[str]:
                 for path in sorted(dest_dir.rglob("*"), reverse=True):
                     if path.is_dir() and not any(path.iterdir()):
                         path.rmdir()
+                if not any(dest_dir.iterdir()):
+                    dest_dir.rmdir()
     return problems
 
 

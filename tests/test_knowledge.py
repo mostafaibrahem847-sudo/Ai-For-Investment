@@ -149,10 +149,11 @@ def test_search_cross_language_arabic_query_finds_english_book(tmp_path):
 
     hits = knowledge.search("اشرحلي الفائدة المركبة", library)
     assert hits
-    assert hits[0]["book_id"] == "english"
-    assert hits[0]["origin"] == "library"
-    assert hits[0]["section_index"] == 0
-    assert hits[0]["score"] > 0
+    library_hits = [hit for hit in hits if hit["origin"] == "library"]
+    assert library_hits
+    assert library_hits[0]["book_id"] == "english"
+    assert library_hits[0]["section_index"] == 0
+    assert library_hits[0]["score"] > 0
 
     english_hits = knowledge.search("volatility", library)
     assert any(hit["book_id"] == "arabic" for hit in english_hits)
@@ -195,7 +196,12 @@ def test_shipped_notes_cover_all_21_concepts_and_index_matches(tmp_path):
         assert book["aliases"]
         assert book["keywords"]
         assert book["sections"]
-        assert all(section["text"].strip() for section in book["sections"])
+        assert all(
+            section["heading"].strip()
+            and section["chars"] > 0
+            and section["snippet"].strip()
+            for section in book["sections"]
+        )
 
     hits = knowledge.search(
         "اشرحلي الفائدة المركبة", tmp_path / "no-library", limit=5
