@@ -35,7 +35,7 @@ running tests or render checks and are labelled "written, not tested".
 
 ## Phase 6 - Testing
 
-- [ ] 6.1 Run pytest and paste the real output.
+- [x] 6.1 Run pytest and paste the real output. (2026-12-24: 3 failed, 360 passed in 4.81s.)
 - [ ] 6.2 Fix failures. Fix the code, not the tests, unless the test itself is wrong, and explain each case. Never change the refusal or disclaimer text.
 - [ ] 6.3 Run scripts/sync_core.py --check.
 - [ ] 6.4 Add the fonts, sync, render the sample report to PDF outside the repo, and convert the pages to images. Give the PDF path so the user can check the Arabic. Say it looks correct only if actually viewed.
