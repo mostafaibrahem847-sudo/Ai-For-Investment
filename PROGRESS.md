@@ -18,7 +18,7 @@ running tests or render checks and are labelled "written, not tested".
 
 - [x] 3.1 Fix test bugs: test_extract_confirm third company has no name in CSV row; test_refusal_traps expects wrong refusal spelling. Do not change refusal text.
 - [x] 3.2 Renderer uses installed Chrome or Edge first; asks before downloading Chromium.
-- [ ] 3.3 Run pytest if installed, otherwise ask; render sample PDF and report on Arabic only if actually viewed. (Moved to Phase 6.)
+- [x] 3.3 Run pytest if installed, otherwise ask; render sample PDF and report on Arabic only if actually viewed. (Moved to Phase 6; completed by 6.1 and 6.4.)
 
 ## Phase 4 - Library code
 
@@ -38,7 +38,7 @@ running tests or render checks and are labelled "written, not tested".
 - [x] 6.1 Run pytest and paste the real output. (2026-12-24: 3 failed, 360 passed in 4.81s.)
 - [x] 6.2 Fix failures. Fix the code, not the tests, unless the test itself is wrong, and explain each case. Never change the refusal or disclaimer text. (2026-12-24: 363 passed after fixes: notes base path in knowledge.py, empty part dir cleanup in sync_core.py, two outdated test expectations in test_knowledge.py.)
 - [x] 6.3 Run scripts/sync_core.py --check. (2026-12-24: "Generated skill copies are up to date.", exit 0.)
-- [ ] 6.4 Add the fonts, sync, render the sample report to PDF outside the repo, and convert the pages to images. Give the PDF path so the user can check the Arabic. Say it looks correct only if actually viewed.
+- [x] 6.4 Add the fonts, sync, render the sample report to PDF outside the repo, and convert the pages to images. Give the PDF path so the user can check the Arabic. Say it looks correct only if actually viewed. (2026-12-24: Noto Naskh Arabic Regular/Bold + OFL added from official Noto/Google Fonts repos, synced; sample PDF at C:\Users\ALArab\AppData\Local\Temp\opencode\ai4i-report\sample_report.pdf with page PNGs; 3 pages viewed: Arabic shaping/RTL and tables look correct, fonts embedded; observed clipped last line-chart x-axis label "2026-12-2".)
 - [ ] 6.5 Test the library with a small synthetic book: build, search in Arabic, search in English, show.
 
 ## Final
