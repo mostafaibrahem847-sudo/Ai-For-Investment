@@ -1,7 +1,8 @@
 # Progress
 
-Status: Phase 6 testing in progress (2026-12-24). Earlier phases were written without
-running tests or render checks and are labelled "written, not tested".
+Status: Phase 6 testing complete (2026-12-24); pytest 363 passed, sync --check clean,
+sample PDF rendered and viewed. Earlier "written, not tested" notes are superseded by
+the results in Phase 6.
 
 ## Phase 1 - Rules and wording
 
@@ -39,7 +40,7 @@ running tests or render checks and are labelled "written, not tested".
 - [x] 6.2 Fix failures. Fix the code, not the tests, unless the test itself is wrong, and explain each case. Never change the refusal or disclaimer text. (2026-12-24: 363 passed after fixes: notes base path in knowledge.py, empty part dir cleanup in sync_core.py, two outdated test expectations in test_knowledge.py.)
 - [x] 6.3 Run scripts/sync_core.py --check. (2026-12-24: "Generated skill copies are up to date.", exit 0.)
 - [x] 6.4 Add the fonts, sync, render the sample report to PDF outside the repo, and convert the pages to images. Give the PDF path so the user can check the Arabic. Say it looks correct only if actually viewed. (2026-12-24: Noto Naskh Arabic Regular/Bold + OFL added from official Noto/Google Fonts repos, synced; sample PDF at C:\Users\ALArab\AppData\Local\Temp\opencode\ai4i-report\sample_report.pdf with page PNGs; 3 pages viewed: Arabic shaping/RTL and tables look correct, fonts embedded; observed clipped last line-chart x-axis label "2026-12-2".)
-- [ ] 6.5 Test the library with a small synthetic book: build, search in Arabic, search in English, show.
+- [x] 6.5 Test the library with a small synthetic book: build, search in Arabic, search in English, show. (2026-12-24: synthetic book in temp found by both "اشرحلي الفائدة المركبة" and "compound interest"; show returned section 0.)
 
 ## Final
 
