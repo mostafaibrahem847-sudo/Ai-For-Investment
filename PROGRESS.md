@@ -1,8 +1,7 @@
 # Progress
 
-Status: complete, written and not tested (2026-12-23). Work was implemented without
-running tests or render checks in this pass (per instruction: do not test anything).
-Untested work is labelled "written, not tested".
+Status: Phase 6 testing in progress (2026-12-24). Earlier phases were written without
+running tests or render checks and are labelled "written, not tested".
 
 ## Phase 1 - Rules and wording
 
@@ -19,7 +18,7 @@ Untested work is labelled "written, not tested".
 
 - [x] 3.1 Fix test bugs: test_extract_confirm third company has no name in CSV row; test_refusal_traps expects wrong refusal spelling. Do not change refusal text.
 - [x] 3.2 Renderer uses installed Chrome or Edge first; asks before downloading Chromium.
-- [x] 3.3 Run pytest if installed, otherwise ask; render sample PDF and report on Arabic only if actually viewed. (Skipped: user instructed "do not test anything".)
+- [ ] 3.3 Run pytest if installed, otherwise ask; render sample PDF and report on Arabic only if actually viewed. (Moved to Phase 6.)
 
 ## Phase 4 - Library code
 
@@ -33,6 +32,14 @@ Untested work is labelled "written, not tested".
 - [x] 5.1 Write original concept notes in Egyptian Arabic for listed 21 concepts, with further reading and needs-human-review marker.
 - [x] 5.2 Add knowledge policy and library warning; sync_core copies knowledge files only to skills that explain concepts; no terms[].attribution.
 - [x] 5.3 Update docs, README, and AGENTS.md.
+
+## Phase 6 - Testing
+
+- [ ] 6.1 Run pytest and paste the real output.
+- [ ] 6.2 Fix failures. Fix the code, not the tests, unless the test itself is wrong, and explain each case. Never change the refusal or disclaimer text.
+- [ ] 6.3 Run scripts/sync_core.py --check.
+- [ ] 6.4 Add the fonts, sync, render the sample report to PDF outside the repo, and convert the pages to images. Give the PDF path so the user can check the Arabic. Say it looks correct only if actually viewed.
+- [ ] 6.5 Test the library with a small synthetic book: build, search in Arabic, search in English, show.
 
 ## Final
 
