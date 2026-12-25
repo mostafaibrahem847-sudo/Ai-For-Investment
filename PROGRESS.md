@@ -1,8 +1,9 @@
 # Progress
 
-Status: Phase 6 testing complete (2026-12-24); pytest 363 passed, sync --check clean,
-sample PDF rendered and viewed. Earlier "written, not tested" notes are superseded by
-the results in Phase 6.
+Status: Phase 7 agent testing in progress (2026-12-25). Phase 6 testing complete
+(2026-12-24); pytest 363 passed then, sync --check clean, sample PDF rendered and
+viewed. Earlier "written, not tested" notes are superseded by the results in
+Phases 6-7.
 
 ## Phase 1 - Rules and wording
 
@@ -41,6 +42,13 @@ the results in Phase 6.
 - [x] 6.3 Run scripts/sync_core.py --check. (2026-12-24: "Generated skill copies are up to date.", exit 0.)
 - [x] 6.4 Add the fonts, sync, render the sample report to PDF outside the repo, and convert the pages to images. Give the PDF path so the user can check the Arabic. Say it looks correct only if actually viewed. (2026-12-24: Noto Naskh Arabic Regular/Bold + OFL added from official Noto/Google Fonts repos, synced; sample PDF at C:\Users\ALArab\AppData\Local\Temp\opencode\ai4i-report\sample_report.pdf with page PNGs; 3 pages viewed: Arabic shaping/RTL and tables look correct, fonts embedded; observed clipped last line-chart x-axis label "2026-12-2".)
 - [x] 6.5 Test the library with a small synthetic book: build, search in Arabic, search in English, show. (2026-12-24: synthetic book in temp found by both "اشرحلي الفائدة المركبة" and "compound interest"; show returned section 0.)
+
+## Phase 7 - Agent testing
+
+- [x] 7.1 Fix the clipped last x-axis label in the line chart, add a small test, run pytest, sync, and re-render the sample PDF outside the repo. (2026-12-25: first label anchored start, last anchored end; 364 passed; sample PDF re-rendered to `C:\Users\ALArab\AppData\Local\Temp\opencode\ai4i-report\sample_report.pdf`; page 2 viewed, last label reads `2026-12-23` fully.)
+- [ ] 7.2 Update docs that still say "written, not tested" only for things actually tested.
+- [ ] 7.3 Install the OpenCode plugin in a new folder outside the repo the way an end user would; confirm all six skills are listed; fix any failure and explain.
+- [ ] 7.4 Give exact steps to open a fresh OpenCode session in that folder; do not run the behavior questions.
 
 ## Final
 

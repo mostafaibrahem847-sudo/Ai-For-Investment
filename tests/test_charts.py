@@ -76,6 +76,25 @@ def test_line_chart_single_point_works():
     root = parse_svg(markup)
     circles = [node for node in root.iter() if node.tag.endswith("circle")]
     assert len(circles) == 1
+    labels = [node for node in root.iter() if node.tag.endswith("text") and node.text == "يوم"]
+    assert labels[0].attrib["text-anchor"] == "middle"
+
+
+def test_line_chart_edge_labels_anchor_inside_the_svg():
+    markup = line_chart_svg(
+        ["2026-11-30", "2026-12-23", "2026-12-27"],
+        [12.5, 12.1, 11.9],
+    )
+    root = parse_svg(markup)
+    labels = {
+        node.text: node
+        for node in root.iter()
+        if node.tag.endswith("text") and node.text in {"2026-11-30", "2026-12-23", "2026-12-27"}
+    }
+    assert labels["2026-11-30"].attrib["text-anchor"] == "start"
+    assert labels["2026-12-23"].attrib["text-anchor"] == "middle"
+    assert labels["2026-12-27"].attrib["text-anchor"] == "end"
+    assert float(labels["2026-12-27"].attrib["x"]) <= 640 - 22
 
 
 def test_chart_escapes_xml_text():

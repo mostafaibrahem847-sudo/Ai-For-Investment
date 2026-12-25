@@ -238,6 +238,11 @@ def line_chart_svg(
         f'<polyline points="{polyline}" fill="none" stroke="#1f4e79" '
         f'stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>'
     )
+    anchors = (
+        ["middle"]
+        if len(texts) == 1
+        else ["start"] + ["middle"] * (len(texts) - 2) + ["end"]
+    )
     for index, (label, value) in enumerate(zip(texts, numbers)):
         x, y = points[index]
         parts.append(
@@ -249,7 +254,7 @@ def line_chart_svg(
         )
         parts.append(
             f'<text x="{x:.2f}" y="{safe_height - 16}" font-size="11" '
-            f'text-anchor="middle" fill="#334155">{_esc(label)}</text>'
+            f'text-anchor="{anchors[index]}" fill="#334155">{_esc(label)}</text>'
         )
     parts.append("</svg>")
     return "".join(parts)
