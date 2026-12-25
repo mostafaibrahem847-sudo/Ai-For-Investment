@@ -23,7 +23,7 @@ Generated copies of `scripts/`, `references/`, and `assets/` live inside each sk
 3. **Narrative sections** - each `sections[]` entry: `heading`, `paragraphs`, `bullets`.
 4. **Figures and sources table** - all `figures[]`: label, value, unit, figure date, source link, status text plus note or reason. Status `missing` shows an em dash and never a number.
 5. **Charts** - one figure per `charts[]` entry: inline SVG plus a caption naming the unit, the source with link, and the chart date.
-6. **Data gaps** - generated from `validate.data_gaps(figures)`, so old, conflicting, and missing entries always appear together here. When there are none, the section says so.
+6. **Data gaps** - generated from `validate.data_gaps(figures)`, so old, conflicting, and missing entries always appear together here. When there are none, the section says so. When a source was blocked (for example a CBE `Request Rejected` WAF page), the summary or a section states that clearly with the page link and error, and the figures stay missing with the block reason.
 7. **Risks and what the data does not tell us** - the required `risks` bullets.
 8. **Terms** - optional table of `terms[]` explaining difficult words in simple Egyptian Arabic.
 9. **Sources** - id, title (linked), full link, access date for every source.

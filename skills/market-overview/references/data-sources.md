@@ -1,6 +1,6 @@
 # Data-source policy
 
-Status: policy written; fetcher rules unit-tested with fake openers (2026-12-25). No live source fetch was run; robots.txt observations are from the 2026-12-22 research capture.
+Status: policy written; fetcher rules unit-tested with fake openers. One live CBE request on 2026-12-25 returned a "Request Rejected" WAF page with HTTP 200; the fetcher now detects and refuses it. No block was bypassed and no live data was obtained.
 
 This is the reference copy carried by every skill. The full audit, links, and observed responses are in `docs/data-sources.md`.
 
@@ -9,7 +9,7 @@ This is the reference copy carried by every skill. The full audit, links, and ob
 | Source | How it is used | Limits |
 | --- | --- | --- |
 | User-supplied files (PDF, screenshot, pasted text, CSV) | Optional. Extract proposed values with `scripts/ai4i/extract.py`, show them, and use only values the user confirms. | Unreadable values stay empty. User files stay in the session workspace outside the repository. |
-| Central Bank of Egypt (CBE) public pages | Live fetch only when the user explicitly asks for CBE data. A market-overview request counts as a request for CBE unless the user opts out. Run `python scripts/cbe_fetch.py <https://www.cbe.org.eg/...>` one URL per call. | `robots.txt` is checked live; no crawling, no caching, no disk writes, no `/sitecore`; cite "Central Bank of Egypt" with the URL and fetch date. Disable with `AI4I_CBE_FETCH=0`. |
+| Central Bank of Egypt (CBE) public pages | Live fetch only when the user explicitly asks for CBE data. A market-overview request counts as a request for CBE unless the user opts out. Run `python scripts/cbe_fetch.py <https://www.cbe.org.eg/...>` one URL per call. | `robots.txt` is checked live; WAF rejection pages (for example `Request Rejected`) are treated as blocked; no crawling, no caching, no disk writes, no `/sitecore`; cite "Central Bank of Egypt" with the URL and fetch date. Disable with `AI4I_CBE_FETCH=0`. |
 | News headlines | Manual text and links supplied or quoted by the user only. | No automated news scraping. |
 
 ## Off in v1
@@ -30,4 +30,16 @@ This is the reference copy carried by every skill. The full audit, links, and ob
 
 ## When a source is blocked or unavailable
 
-Continue with the rest of the report and record the affected figure as `missing` with its reason (for example, "CBE robots.txt disallows this URL"). Offer the user the option to supply the file or page text instead. Never bypass the block.
+Never bypass a block, spoof a browser, solve a challenge, or retry a blocked URL.
+
+- **Blocked CBE page** (a `Request Rejected` WAF page, `robots.txt` disallow, or an
+  HTTP 403/429 error): state clearly in the report's summary or a section, and in
+  the data gaps, that the CBE page was blocked, with the page link and the exact
+  error. Record the affected figures as `missing` with the block reason. In the
+  reply, ask the user for a CBE file or pasted text: give the page link and say
+  what to copy (the section, table, or figure with its date, or a saved page
+  PDF/screenshot), then extract and confirm the supplied values as usual.
+- **Other blocked or unavailable sources:** continue the rest of the report and
+  record the affected figure as `missing` with its reason (for example, "CBE
+  robots.txt disallows this URL"). Offer the user the option to supply the file or
+  page text instead. Never bypass the block.

@@ -1,8 +1,12 @@
 # Data sources
 
 Status: policy written; fetcher rules unit-tested with fake openers (2026-12-25).
-No live fetch was run for this revision, and live `robots.txt` behavior was not
-re-checked. Source checks below are from the research capture recorded on
+One live CBE request was run on 2026-12-25 during Phase 8: `cbe_fetch.py`
+requested `https://www.cbe.org.eg/en/economic-research/statistics`, and CBE
+returned HTTP 200 with a `Request Rejected` WAF page (support ID
+`6c6d95ec-e0f7-4625-acae-58e9d1fb036e`). The request was not retried and no
+block was bypassed. Live `robots.txt` content itself was not logged for this
+revision. Source checks below are from the research capture recorded on
 2026-12-22 (saved under the research notes, not committed). Nothing here is legal
 advice; terms readings are conditional and should be re-checked before enabling
 any automated access.
@@ -27,7 +31,7 @@ any automated access.
 | --- | --- | --- | --- | --- | --- |
 | Egyptian Exchange (EGX), <https://www.egx.com.eg/en/HomePage.aspx> | Market/sector context, official disclosures, index methodology pages | Not captured; use dates on the supplied document | **None automated.** User-supplied files, screenshots, or pasted text only | `https://www.egx.com.eg/robots.txt` returned an HTML JavaScript challenge containing `TSPD` instead of robots rules; that is not permission and must not be bypassed. Written permission required before any automated access | Ask the user for the official file/page text; mark affected figures `missing` with reason |
 | EGX33 Shariah index methodology, <https://www.egx.com.eg/en/methodologyshariah33.aspx?nav=22> (surfaced in the research search capture) | Methodology / official membership list when supplied by the user | Not captured | **None automated.** Official list from user only; membership check only, no private screening calculation | Same EGX restriction. v1 must not scrape the methodology or membership list. Never call a stock halal/haram; not a fatwa | Request the official EGX33 list with date and link; otherwise cannot confirm membership |
-| Central Bank of Egypt (CBE), <https://www.cbe.org.eg/> | Public macro and banking statistics pages | Not captured; record fetch date | Live fetch on explicit user request via `core/scripts/cbe_fetch.py`, one URL per call; a market-overview request counts unless the user opts out | `https://www.cbe.org.eg/robots.txt` returned `User-agent: *` / `Disallow: /sitecore`. Fetcher allows only `cbe.org.eg` hosts, checks `robots.txt` live, accepts HTML/plain text, caps response size, sleeps between calls, caches nothing, refuses `/sitecore` and non-CBE URLs. `AI4I_CBE_FETCH=0` disables it | User supplies the page text/file; or record figure as `missing` with the fetch error reason |
+| Central Bank of Egypt (CBE), <https://www.cbe.org.eg/> | Public macro and banking statistics pages | Not captured; record fetch date | Live fetch on explicit user request via `core/scripts/cbe_fetch.py`, one URL per call; a market-overview request counts unless the user opts out | `https://www.cbe.org.eg/robots.txt` returned `User-agent: *` / `Disallow: /sitecore` in the 2026-12-22 research capture. Live check 2026-12-25: the statistics page returned HTTP 200 with a `Request Rejected` WAF page (support ID `6c6d95ec-e0f7-4625-acae-58e9d1fb036e`), treated as blocked. Fetcher allows only `cbe.org.eg` hosts, checks `robots.txt` live, detects WAF rejection pages, accepts HTML/plain text, caps response size, sleeps between calls, caches nothing, refuses `/sitecore` and non-CBE URLs. `AI4I_CBE_FETCH=0` disables it | Report the block clearly with the page link and exact error; ask the user to supply the page file or pasted text with the page URL and say what to copy (section/table/figure and date); otherwise record the figure as `missing` with the block reason |
 | National Bank of Egypt (NBE), <https://www.nbe.com.eg/> | NBE certificates, NBE fund prices/terms | Not captured | **None automated.** User-supplied files or pasted text only | Research capture: `https://www.nbe.com.eg/robots.txt` returned `200 OK`, `text/plain` whose body was the sitemap pointer `https://www.nbe.com.eg/SiteMap.xml`; the captured sitemap contained 492 `<loc>` entries. Existence of a sitemap is not permission to automate: policy is user-supplied only. NBE only; never the whole market | Ask user for NBE certificate/fund document or pasted text; mark unsupplied numbers `missing` |
 | Financial Regulatory Authority (FRA), <https://fra.gov.eg/> | Fund reports and regulatory publications | Not captured | **None automated.** User-supplied files only | Research capture: `https://fra.gov.eg/robots.txt` returned HTTP 200 with an HTML `Request Rejected` ("You are not authorized to access this Page") body and no robots rules; automated access is off | User supplies the FRA report file; otherwise mark `missing` |
 | Other banks / listed funds (for example Banque Misr, <https://www.banquemisr.com/>; KASAB-type listed EGX funds) | Bank products / listed fund prices | Not captured | Out of scope in v1 | Banque Misr robots capture returned an HTML `Access Denied - Banquemisr` page. Non-NBE banks and funds are out of scope in v1; listed EGX funds such as KASAB are explicitly out of scope. MCDR dropped | Say it is out of scope in v1; do not substitute another source |
@@ -42,7 +46,9 @@ any automated access.
 - `fetch_cbe_page(url)` accepts one CBE public page URL per call; host must be
   `www.cbe.org.eg` or `cbe.org.eg` over `https`.
 - `robots.txt` is loaded and checked live for every call; disallowed paths raise
-  `CBEFetchError` and are never fetched.
+  `CBEFetchError` and are never fetched. A WAF `Request Rejected` page returned
+  with HTTP 200 (seen live on 2026-12-25) is detected and raised as a block, not
+  returned as page text.
 - Only `text/html` and `text/plain` are accepted; responses are capped at
   `MAX_BYTES = 2_000_000`; the default timeout is 15 seconds.
 - Redirects must stay on allowed CBE hosts.
@@ -78,11 +84,17 @@ any automated access.
 
 ## Blocked or missing data
 
-If a source is blocked, unavailable, too old, or conflicting, the skill continues
-the rest of the report and:
+If a source is blocked, unavailable, too old, or conflicting, the skill never
+bypasses the block, spoofs a browser, or retries a blocked URL. It:
 
 1. records the affected figure as `old`, `conflict`, or `missing` with the reason
    or note next to it and in the data gaps section;
 2. when sources conflict, shows both values with their sources and dates;
-3. offers the user the option to supply the file or page text instead;
-4. never bypasses the block, guesses a number, or commits fetched/user data.
+3. for a blocked CBE page, states clearly in the report's summary or a section
+   that CBE was blocked, with the page link and exact error, and asks the user for
+   a CBE file or pasted text — giving the page link and what to copy (the
+   section, table, or figure with its date, or a saved page PDF/screenshot) —
+   then extract and confirm the supplied values as usual;
+4. for other sources, offers the user the option to supply the file or page text
+   instead;
+5. never guesses a number or commits fetched/user data.

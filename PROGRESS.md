@@ -52,8 +52,8 @@ Phases 6-7.
 
 ## Phase 8 - CBE rejection
 
-- [ ] 8.1 Reproduce the CBE block with a single request and record the exact response; do not bypass any block, spoof a browser, or retry aggressively.
-- [ ] 8.2 If blocked, say so clearly in the report and ask the user for a CBE file or pasted text, with the page link and what to copy; extract and confirm as usual.
+- [x] 8.1 Reproduce the CBE block with a single request and record the exact response; do not bypass any block, spoof a browser, or retry aggressively. (2026-12-25: one live request via `python core/scripts/cbe_fetch.py "https://www.cbe.org.eg/en/economic-research/statistics"`. CBE returned HTTP 200, `content_type: text/html`, body `<html><head><title>Request Rejected</title></head>\n<body>The requested URL was rejected. Please consult with your administrator.<br/><br/>\nYour support ID is 6c6d95ec-e0f7-4625-acae-58e9d1fb036e<br/><br/><a href='javascript:history.back();'>[Go Back]</a></body></html>\n`. Not retried, no bypass. `cbe_fetch.py` previously returned this block page as success; it now detects `Request Rejected` WAF pages in both `robots.txt` and page bodies and raises `CBEFetchError` with the support ID, and the CLI exits 1. Covered by fake-opener tests using the exact captured body; no second live request was made.)
+- [x] 8.2 If blocked, say so clearly in the report and ask the user for a CBE file or pasted text, with the page link and what to copy; extract and confirm as usual. (2026-12-25: `core/references/data-sources.md`, `core/references/report-layout.md`, `docs/data-sources.md`, and `skills/market-overview/SKILL.md` now require stating the CBE block with the page link and exact error in the report summary/section and data gaps, marking affected figures `missing` with the block reason, and asking the user for a CBE file or pasted text with the page link and what to copy: the section, table, or figure with its date, or a saved page PDF/screenshot; supplied values are extracted and confirmed as usual. `tests/test_missing_conflict_blocked.py` checks these markers and that the fetcher refuses a blocked page.)
 
 ## Phase 9 - Output folder
 

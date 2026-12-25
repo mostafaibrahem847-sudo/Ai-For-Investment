@@ -401,6 +401,47 @@ def test_fetch_rejects_unknown_charset_and_undecodable_bytes():
     assert "Could not decode CBE page text" in str(excinfo.value)
 
 
+BLOCKED_PAGE_BODY = (
+    b"<html><head><title>Request Rejected</title></head>\n"
+    b"<body>The requested URL was rejected. Please consult with your administrator."
+    b"<br/><br/>\nYour support ID is 6c6d95ec-e0f7-4625-acae-58e9d1fb036e<br/><br/>"
+    b"<a href='javascript:history.back();'>[Go Back]</a></body></html>\n"
+)
+
+
+def test_fetch_treats_request_rejected_waf_page_as_blocked_without_retry():
+    page = FakeResponse(BLOCKED_PAGE_BODY, status=200, url=PAGE_URL)
+    opener, calls = make_opener(page=page)
+    with pytest.raises(CBEFetchError) as excinfo:
+        fetch_cbe_page(
+            PAGE_URL,
+            opener=opener,
+            sleep=lambda seconds: None,
+            pause_seconds=0,
+        )
+    message = str(excinfo.value)
+    assert "blocked by a Request Rejected WAF page" in message
+    assert "6c6d95ec-e0f7-4625-acae-58e9d1fb036e" in message
+    assert "pasted text" in message and "page link" in message
+    assert calls == [ROBOTS_URL, PAGE_URL]
+
+
+def test_fetch_treats_blocked_robots_page_as_blocked():
+    robots = FakeResponse(
+        BLOCKED_PAGE_BODY, content_type="text/html", url=ROBOTS_URL
+    )
+    opener, calls = make_opener(robots=robots)
+    with pytest.raises(CBEFetchError) as excinfo:
+        fetch_cbe_page(
+            PAGE_URL,
+            opener=opener,
+            sleep=lambda seconds: None,
+            pause_seconds=0,
+        )
+    assert "robots.txt returned a Request Rejected WAF page" in str(excinfo.value)
+    assert calls == [ROBOTS_URL]
+
+
 def test_redirect_handler_blocks_non_cbe_and_sitecore_targets():
     handler = _SafeRedirectHandler()
     with pytest.raises(CBEFetchError):

@@ -57,10 +57,17 @@ news summaries.
    - CBE: when the user asks for market data or a market overview and has not opted
      out, fetch a few public CBE pages live, one URL per call:
      `python scripts/cbe_fetch.py <https://www.cbe.org.eg/...>`. It checks
-     `robots.txt` live, caches nothing, and refuses non-CBE hosts. If
-     `AI4I_CBE_FETCH=0`, or `robots.txt` disallows the page, do not bypass it:
-     mark the affected figures `missing` with the reason and continue. Cite
-     "Central Bank of Egypt" with the URL and fetch date.
+     `robots.txt` live, treats WAF rejection pages (for example `Request Rejected`)
+     as blocked, caches nothing, and refuses non-CBE hosts. If
+     `AI4I_CBE_FETCH=0`, `robots.txt` disallows the page, or the page is blocked
+     (a WAF page or HTTP 403/429), do not bypass, spoof a browser, or retry it:
+     record the affected figures as `missing` with the block reason, and state
+     clearly in the report's summary or a section and in the data gaps that the
+     CBE page was blocked, with the page link and the exact error. In the reply,
+     ask the user for a CBE file or pasted text: give the page link and say
+     what to copy (the section, table, or figure with its date, or a saved page
+     PDF/screenshot), then extract and confirm the supplied values as usual. Cite
+     "Central Bank of Egypt" with the URL and fetch date when data is obtained.
    - News: only headlines and links supplied or quoted by the user, kept as text.
      No scraping.
    - Never use EGX/NBE/FRA automated access, unofficial price sources (Yahoo,

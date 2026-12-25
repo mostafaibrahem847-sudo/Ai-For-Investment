@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Conditional live fetcher for a few public Central Bank of Egypt pages.
 
-Status: unit-tested with fake openers only (2026-12-25); no live fetch was run.
+Status: unit-tested with fake openers; one live request on 2026-12-25
+returned a WAF "Request Rejected" page with HTTP 200, which the fetcher now
+detects and refuses. No block was bypassed and no live data was obtained.
 
 Policy:
 - run only when the user explicitly asks for CBE data;
@@ -18,6 +20,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import sys
 import time
 from datetime import datetime, timezone
@@ -38,7 +41,25 @@ ALLOWED_CONTENT_TYPES = frozenset({"text/html", "text/plain"})
 
 
 class CBEFetchError(RuntimeError):
-    """Raised when a CBE fetch is disabled, disallowed, or fails."""
+    """Raised when a CBE fetch is disabled, disallowed, blocked, or fails."""
+
+
+BLOCK_MARKERS = (
+    "the requested url was rejected",
+    "<title>request rejected</title>",
+    "please consult with your administrator",
+)
+_SUPPORT_ID_RE = re.compile(r"support id is\s*([0-9a-f-]+)", re.IGNORECASE)
+
+
+def blocked_page_reason(text: str) -> str | None:
+    """Return a short label when CBE served a WAF rejection page as HTML."""
+    lowered = text[:20000].lower()
+    if not any(marker in lowered for marker in BLOCK_MARKERS):
+        return None
+    match = _SUPPORT_ID_RE.search(text[:20000])
+    suffix = f" (support ID {match.group(1)})" if match else ""
+    return f"Request Rejected WAF page{suffix}"
 
 
 def is_enabled(environ: Mapping[str, str] | None = None) -> bool:
@@ -144,8 +165,12 @@ def _load_robots(opener: Callable[[str, float], Any], timeout: float) -> RobotFi
         raise CBEFetchError(
             f"Could not read CBE robots.txt; refusing to fetch: {exc}"
         ) from exc
+    decoded = body.decode("utf-8", errors="replace")
+    reason = blocked_page_reason(decoded)
+    if reason:
+        raise CBEFetchError(f"CBE robots.txt returned a {reason}; refusing to fetch")
     parser = RobotFileParser()
-    parser.parse(body.decode("utf-8", errors="replace").splitlines())
+    parser.parse(decoded.splitlines())
     return parser
 
 
@@ -197,6 +222,14 @@ def fetch_cbe_page(
         raise CBEFetchError(f"Unsupported CBE charset: {charset}") from exc
     except UnicodeDecodeError as exc:
         raise CBEFetchError("Could not decode CBE page text") from exc
+
+    blocked = blocked_page_reason(text)
+    if blocked:
+        raise CBEFetchError(
+            f"CBE page was blocked by a {blocked}; report the block and ask the "
+            "user to supply the CBE page file or pasted text with the page link "
+            "(never bypass the block)"
+        )
 
     fetched_at = (
         now() if now is not None else datetime.now(timezone.utc)

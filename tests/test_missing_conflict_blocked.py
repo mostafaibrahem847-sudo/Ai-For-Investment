@@ -150,3 +150,23 @@ def test_blocked_cbe_source_becomes_a_missing_figure_not_a_number():
     assert len(gaps) == 1
     assert gaps[0]["value"] is None
     assert "refusing to fetch" in gaps[0]["reason"]
+
+
+def test_skill_and_policy_describe_blocked_cbe_flow():
+    repo = __import__("pathlib").Path(__file__).resolve().parents[1]
+    for relative in (
+        "skills/market-overview/SKILL.md",
+        "core/references/data-sources.md",
+        "docs/data-sources.md",
+    ):
+        text = (repo / relative).read_text(encoding="utf-8")
+        for marker in (
+            "Request Rejected",
+            "page link",
+            "what to copy",
+            "extract and confirm",
+        ):
+            assert marker in text, f"{relative} is missing {marker!r}"
+        for forbidden in ("spoof a browser",):
+            if forbidden in text:
+                assert "do not bypass" in text.lower() or "never bypass" in text.lower()
