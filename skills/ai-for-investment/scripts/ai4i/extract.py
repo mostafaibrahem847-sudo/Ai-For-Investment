@@ -1,6 +1,6 @@
 """Extraction of proposed numbers from user-supplied files and pasted text.
 
-Status: written, not tested (2026-12-23).
+Status: pytest passing (2026-12-25).
 
 Nothing extracted here is usable until the user confirms it. Unreadable text
 stays empty (value None) and can never be confirmed as a number.

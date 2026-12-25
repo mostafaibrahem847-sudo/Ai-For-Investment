@@ -1,6 +1,6 @@
 """Deterministic financial and descriptive technical calculators.
 
-Status: written, not tested (2026-12-23).
+Status: pytest passing (2026-12-25).
 
 No function here recommends, scores, ranks, or times a trade. Undefined inputs
 raise CalculationError so callers show a data gap instead of a fabricated number.

@@ -1,6 +1,6 @@
 """Unit tests for the conditional CBE fetcher using fake openers only.
 
-Status: written, not tested (2026-12-23).
+Status: pytest passing with fake openers only (2026-12-25).
 
 No test in this file touches the network. Every response is a local fake.
 """

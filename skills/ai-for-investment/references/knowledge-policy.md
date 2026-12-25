@@ -1,6 +1,6 @@
 # Knowledge policy
 
-Status: written, not tested (2026-12-23).
+Status: notes and scripts covered by pytest with synthetic data (2026-12-25); live agent behavior not tested. All 21 shipped notes remain `needs-human-review`.
 
 This policy covers the shipped concept notes (`core/knowledge/notes/`) and the
 optional local Markdown library (`scripts/ai4i/knowledge.py`,

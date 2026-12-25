@@ -1,9 +1,10 @@
 # Agent formats and packaging
 
-Status: written, not tested (2026-12-23). No agent installations, plugin loads, or
-format validators were run for this revision. This page records the official
-documentation the manifests and entry points were written from. Verify current
-docs before publishing.
+Status: format research notes; Python suite passes (2026-12-25). Agent
+installations, plugin loads, and format validators for Claude Code, Codex, and Pi
+were not run for this revision; OpenCode load testing is tracked in Phase 7.3. This
+page records the official documentation the manifests and entry points were written
+from. Verify current docs before publishing.
 
 ## Shared format: Agent Skills
 
@@ -142,10 +143,11 @@ pi install git:github.com/mostafaibrahem847-sudo/Ai-For-Investment
 
 ## What was not verified
 
-- No plugin install or load test was run for OpenCode, Claude Code, Codex, or Pi.
-- Only static file existence and Python script behaviour can be checked locally in
-  this untested pass; TypeScript type-checking of the adapter was not run because no
-  Node dependencies were installed.
+- No plugin install or load test was run for OpenCode, Claude Code, Codex, or Pi
+  (OpenCode is tracked in Phase 7.3).
+- Python script behaviour is covered by pytest (364 passed on 2026-12-25), but
+  TypeScript type-checking of the adapter was not run because no Node
+  dependencies were installed.
 - `claude plugin validate .` and the expected root `CLAUDE.md` warning were not
   executed.
 - OpenCode's handling of bundled skill files after npm installation is an open

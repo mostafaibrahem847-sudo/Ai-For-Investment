@@ -46,7 +46,7 @@ Phases 6-7.
 ## Phase 7 - Agent testing
 
 - [x] 7.1 Fix the clipped last x-axis label in the line chart, add a small test, run pytest, sync, and re-render the sample PDF outside the repo. (2026-12-25: first label anchored start, last anchored end; 364 passed; sample PDF re-rendered to `C:\Users\ALArab\AppData\Local\Temp\opencode\ai4i-report\sample_report.pdf`; page 2 viewed, last label reads `2026-12-23` fully.)
-- [ ] 7.2 Update docs that still say "written, not tested" only for things actually tested.
+- [x] 7.2 Update docs that still say "written, not tested" only for things actually tested. (2026-12-25: stale status lines in README, docs, AGENTS.md, CLAUDE.md, core references/assets/scripts, sync_core.py, and test headers now report verified pytest 364 passed, sync check clean, and visually checked sample PDF. Agent installs and live behavior remain marked unverified; synced and re-ran pytest.)
 - [ ] 7.3 Install the OpenCode plugin in a new folder outside the repo the way an end user would; confirm all six skills are listed; fix any failure and explain.
 - [ ] 7.4 Give exact steps to open a fresh OpenCode session in that folder; do not run the behavior questions.
 

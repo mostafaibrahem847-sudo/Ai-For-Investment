@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Conditional live fetcher for a few public Central Bank of Egypt pages.
 
-Status: written, not tested (2026-12-23).
+Status: unit-tested with fake openers only (2026-12-25); no live fetch was run.
 
 Policy:
 - run only when the user explicitly asks for CBE data;

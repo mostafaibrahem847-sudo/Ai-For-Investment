@@ -1,9 +1,6 @@
 # Test plan
 
-Status: written, not tested (2026-12-23). No pytest run, package install, browser
-download, or live fetch was performed for this revision. The test files below are
-written and compile-checked only where a local Python was available; nothing here
-should be reported as passing until it is actually run.
+Status: unit/PDF suite passing (2026-12-25: `python -m pytest -q` -> 364 passed; `python scripts/sync_core.py --check` clean; sample PDF rendered and inspected). The suite uses synthetic fixtures and fake network openers only; no live source fetch, agent install, or live LLM evaluation is covered here. Open items are listed under "Limits and remaining verification".
 
 ## How to run
 
@@ -45,7 +42,7 @@ tests inject fake openers and sleep functions.
 | Report contract & HTML | `tests/test_report.py` | Fixture validates; RTL `lang="ar" dir="rtl"`; disclaimer is first and last content twice; sections, figures, charts, gaps, terms, sources; both conflict values; missing shows dash + reason; HTML escaping incl. `$`; 24 invalid-field cases; missing Playwright raises install error without writing a PDF |
 | Render CLI | `tests/test_report_cli.py` | Missing file, bad JSON, invalid payload return 1 without output; success delegates and returns 0; required args |
 | PDF output | `tests/test_pdf.py` | Skips if Playwright/pypdf missing; otherwise renders fixture PDF, checks `%PDF-` header, size, page count, Latin brand line |
-| Agent packaging | Not automated | Installs/loads for OpenCode, Claude Code, Codex, Pi are not tested; manifests and adapter are checked by reading and later static checks only |
+| Agent packaging | Not automated | OpenCode adapter load test is Phase 7.3; Claude Code, Codex, and Pi installs are unverified (see `docs/agent-formats.md`) |
 
 ## Fixtures
 
@@ -64,25 +61,26 @@ All under `tests/fixtures/` are synthetic (see its `README.md`):
 `.gitignore` explicitly allows `tests/fixtures/**`; still, never place real user
 files or fetched data there.
 
-## Limits and pending verification
+## Limits and remaining verification
 
 - **Refusal and routing tests are static contract tests.** There is no live LLM
   call in this repository; they verify the trap set, the exact refusal/disclaimer
   text, and the skill instructions. Live model evaluation against all 28 traps and
   routing cases is still required before claiming agent behaviour works.
-- **PDF visual check is pending.** After installing Playwright/Chromium (and
-  optionally Noto Naskh Arabic fonts into `core/assets/fonts/` and re-syncing), open
-  the generated PDF or page images and check Arabic shaping, RTL order, tables,
-  charts, and page breaks by eye. No font is bundled yet; CSS falls back to
-  installed Arabic-capable fonts.
-- **Generated copy checks** are meaningful only after `sync_core.py` is run; the
-  suite expects the copies committed with the skills to be in sync.
-- **Plugin install tests** for OpenCode, Claude Code, Codex, and Pi are pending
-  and documented in `docs/agent-formats.md`.
-- **Existing Phase 3 tests** were written earlier and are also marked written, not
-  tested; this revision did not run them.
-- **Knowledge tests and notes** were written or edited in this revision and were
-  not run. All 21 shipped notes are marked `needs-human-review`; their wording and
-  suitability as educational copy remain a human-review item.
-- **`sync_core.py` build and `--check`** are pending independent verification; the
-  build command was run only to regenerate committed copies.
+- **PDF visual check.** The sample report was rendered with Playwright using
+  installed Microsoft Edge and the included Noto Naskh Arabic fonts on 2026-12-24;
+  all three pages were viewed and looked correct. After the line-chart edge-label
+  fix, page 2 was re-viewed on 2026-12-25 and the last x-axis label (`2026-12-23`)
+  was fully visible. Re-check by eye after any template, chart, or font change.
+- **Generated copy checks** are meaningful only after `sync_core.py` runs; the
+  suite expects the committed copies to match `core/` and passed on 2026-12-25.
+- **Plugin install tests** for Claude Code, Codex, and Pi are still unverified;
+  OpenCode adapter loading is tested in Phase 7.3 and recorded in
+  `docs/agent-formats.md`.
+- **Unit tests cover the Phase 3-6 Python scripts.** The CBE fetcher tests use fake
+  openers only; no live CBE fetch was run.
+- **Knowledge tests and notes** pass with synthetic Markdown books only. All 21
+  shipped notes are marked `needs-human-review`; their wording and suitability as
+  educational copy remain a human-review item.
+- **`sync_core.py`** build and `--check` passed on 2026-12-25; `--check` printed
+  `Generated skill copies are up to date.`

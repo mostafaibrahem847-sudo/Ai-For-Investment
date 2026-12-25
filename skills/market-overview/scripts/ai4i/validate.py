@@ -1,6 +1,6 @@
 """Validation of sources and sourced figures for AI For Investment reports.
 
-Status: written, not tested (2026-12-23).
+Status: pytest passing (2026-12-25).
 
 Rules enforced here:
 - every reported number has a source, link, and date;

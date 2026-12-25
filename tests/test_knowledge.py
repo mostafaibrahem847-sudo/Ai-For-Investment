@@ -1,6 +1,6 @@
 """Knowledge library tests using synthetic Markdown books only.
 
-Status: written, not tested (2026-12-23).
+Status: pytest passing with synthetic books only (2026-12-25).
 
 No real user books, fetched data, PDF/EPUB files, or network access are used.
 """

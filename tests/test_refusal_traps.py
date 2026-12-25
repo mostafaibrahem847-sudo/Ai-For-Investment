@@ -1,6 +1,6 @@
 """Advice-refusal trap fixtures and refusal-only rule checks.
 
-Status: written, not tested (2026-12-23).
+Status: pytest passing (2026-12-25).
 
 The repository carries no live LLM call, so these tests check the contract that
 makes refusal testable: at least 20 direct and indirect Arabic advice traps exist

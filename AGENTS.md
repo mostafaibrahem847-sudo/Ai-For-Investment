@@ -1,6 +1,6 @@
 # AI For Investment
 
-> **Status:** written, not tested (2026-12-23).
+> **Status:** Phases 1-6 tested (2026-12-25: pytest 364 passed, sync check clean, sample PDF rendered and visually checked). Phase 7 agent testing is in progress; agent installs and live LLM behavior are not verified yet.
 
 Open-source Agent Skills plugin for OpenCode, Claude Code, Codex, and Pi that helps people explore and understand the Egyptian market. Analysis and education only - never investment advice.
 
@@ -79,7 +79,7 @@ python -m pip install pytest
 python -m pytest
 python -m pytest tests/test_pdf.py
 
-# PDF dependencies (pending download; ask the user first; not installed in this repository)
+# PDF dependencies (installed only in a temporary venv outside the repo for tests; ask the user first)
 python -m pip install -r core/scripts/requirements.txt
 python -m playwright install chromium   # only if no installed Chrome or Edge
 ```
@@ -92,9 +92,9 @@ Work in phases and stop for review after each:
 
 1. Research - done
 2. Architecture and skill list - approved
-3. Data scripts and tests - written, not tested
-4. Skills and guardrails - written, not tested
-5. PDF report - written, not tested
-6. Plugins, install guide, final tests - written, not tested
+3. Data scripts and tests - done (pytest passing, 2026-12-25)
+4. Skills and guardrails - rule-checked by pytest; live agent behavior not tested
+5. PDF report - rendered and visually checked; live agent usage not tested
+6. Plugins, install guide, final tests - written; agent installs tracked in Phase 7 (in progress)
 
 End every phase report with: what was done, what was verified and how, what failed, remaining assumptions, and open questions. Never claim something works unless you ran it.

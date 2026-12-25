@@ -1,6 +1,6 @@
 # Data-source policy
 
-Status: written, not tested (2026-12-23).
+Status: policy written; fetcher rules unit-tested with fake openers (2026-12-25). No live source fetch was run; robots.txt observations are from the 2026-12-22 research capture.
 
 This is the reference copy carried by every skill. The full audit, links, and observed responses are in `docs/data-sources.md`.
 

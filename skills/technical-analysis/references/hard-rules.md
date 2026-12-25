@@ -1,6 +1,6 @@
 # Hard rules
 
-Status: written, not tested (2026-12-23).
+Status: checked by pytest in all six skills (2026-12-25); live model behavior not tested.
 
 Every skill carries these rules in its own `SKILL.md`, including the exact Arabic refusal and disclaimer below. `core/references/refusal.txt` and `core/references/disclaimer.txt` are the byte-exact sources for the Arabic strings; never paraphrase them in a `SKILL.md`.
 

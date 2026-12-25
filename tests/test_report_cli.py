@@ -1,6 +1,6 @@
 """CLI tests for core/scripts/render_report.py.
 
-Status: written, not tested (2026-12-23).
+Status: pytest passing (2026-12-25).
 
 The success-path test replaces render_report_file so no Playwright install is
 needed; the real PDF conversion is covered by tests/test_pdf.py.

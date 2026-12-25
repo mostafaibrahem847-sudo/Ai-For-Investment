@@ -1,6 +1,6 @@
 # AI For Investment
 
-> **Status:** written, not tested (2026-12-23). No tests, agent installations, package installs, PDF renders, or live data fetches have been run for this revision.
+> **Status:** Phases 1-6 tested (2026-12-25: pytest 364 passed, sync check clean, sample PDF rendered with embedded Noto Naskh Arabic and visually checked). OpenCode, Claude Code, Codex, and Pi installs, live CBE fetches, and live LLM behavior are not verified yet; see `PROGRESS.md`.
 
 Open-source Agent Skills that help people explore and understand the Egyptian market through sourced, plain Egyptian Arabic reports. **Analysis and education only - never investment advice.**
 
@@ -44,9 +44,9 @@ python scripts/sync_core.py
 python scripts/sync_core.py --check
 ```
 
-## Dependencies and pending downloads
+## Dependencies
 
-Core data scripts and the knowledge library use only the Python standard library (Python 3.10+; developed against Python 3.14). PDF rendering drives an installed Google Chrome or Microsoft Edge first through Playwright; if neither is installed and Playwright Chromium is missing, the renderer raises an error asking the user before downloading anything. Pending downloads from the untested Phase 4-6 pass (none were installed):
+Core data scripts and the knowledge library use only the Python standard library (Python 3.10+; developed against Python 3.14). PDF rendering drives an installed Google Chrome or Microsoft Edge first through Playwright; if neither is installed and Playwright Chromium is missing, the renderer raises an error asking the user before downloading anything. The 2026-12-25 test run used a temporary virtual environment outside this repo (pytest 9.2.0, playwright 1.66.1, pypdf 7.4.2) and converted with installed Microsoft Edge; nothing was installed into the repository. To set up your own environment:
 
 ```powershell
 python -m pytest --version   # install if missing: python -m pip install pytest
@@ -58,13 +58,15 @@ python -m playwright install chromium
 
 `core/scripts/requirements.txt` lists `playwright` (HTML-to-PDF through installed Chrome/Edge or Chromium) and `pypdf` (PDF test inspection).
 
-Fonts are pending manual download and are **not included** in the repository:
+## Fonts
+
+Noto Naskh Arabic Regular and Bold plus their licence are included under the SIL Open Font License 1.1:
 
 - `core/assets/fonts/NotoNaskhArabic-Regular.ttf`
 - `core/assets/fonts/NotoNaskhArabic-Bold.ttf`
 - `core/assets/fonts/OFL.txt`
 
-Download Noto Naskh Arabic under the SIL Open Font License 1.1 from the official Noto fonts distribution, place the two `.ttf` files and `OFL.txt` in `core/assets/fonts/`, then run `python scripts/sync_core.py`. Until then the CSS falls back to installed Arabic-capable fonts (`Segoe UI`, `Tahoma`, `sans-serif`). This has not been visually verified.
+`report.py` embeds the fonts in the report HTML and no font download is needed. The rendered sample PDF was visually checked on 2026-12-24 (all three pages) and page 2 again on 2026-12-25 after the line-chart label fix; Arabic shaping, RTL layout, tables, and charts looked correct. Re-render and inspect by eye after changing fonts or templates.
 
 ## Generate a report PDF
 
@@ -111,7 +113,7 @@ python -m pytest -q
 python -m pytest -q tests/test_pdf.py
 ```
 
-Test coverage is described in `docs/test-plan.md`, including the 20+ Arabic advice-refusal traps, routing cases, skill-rule checks, core sync (including knowledge files shipping only to concept skills), data validation/conflict tests, CBE fetch tests, synthetic knowledge-library tests, and the PDF test. After any template or font change, open the generated PDF (or rendered page images) and check Arabic shaping, RTL direction, tables, and charts visually; this manual check has not been done yet.
+Test coverage is described in `docs/test-plan.md`, including the 20+ Arabic advice-refusal traps, routing cases, skill-rule checks, core sync (including knowledge files shipping only to concept skills), data validation/conflict tests, CBE fetch tests (fake openers only), synthetic knowledge-library tests, and the PDF test. The suite passed on 2026-12-25 (364 passed) and the sample PDF was visually checked on 2026-12-24 and page 2 again on 2026-12-25; after any template, chart, or font change, re-render and inspect Arabic shaping, RTL direction, tables, and charts by eye.
 
 ## Data-source policy
 

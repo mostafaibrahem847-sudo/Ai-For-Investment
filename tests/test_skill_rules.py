@@ -1,6 +1,6 @@
 """Skill-rule contract tests for all six skills.
 
-Status: written, not tested (2026-12-23).
+Status: pytest passing (2026-12-25).
 
 Every skill must carry all eight hard rules, the exact Arabic refusal, and the
 exact Arabic disclaimer, and its frontmatter must satisfy the Agent Skills limits.

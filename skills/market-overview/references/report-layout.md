@@ -1,6 +1,6 @@
 # Report layout
 
-Status: written, not tested (2026-12-23).
+Status: rendered PDF visually checked (2026-12-25); layout and rendering covered by pytest.
 
 How `core/scripts/ai4i/report.py` turns a validated `report.json` into an Arabic RTL HTML document and PDF.
 
@@ -9,7 +9,7 @@ How `core/scripts/ai4i/report.py` turns a validated `report.json` into an Arabic
 | File | Role |
 | --- | --- |
 | `core/assets/report.html` | HTML skeleton with `$title`, `$as_of`, `$css`, `$content`, `$disclaimer_top`, `$disclaimer_bottom` placeholders. |
-| `core/assets/report.css` | RTL print stylesheet. Font stack falls back to installed Arabic-capable fonts until Noto Naskh Arabic is added under `core/assets/fonts/`. |
+| `core/assets/report.css` | RTL print stylesheet. Fonts are Noto Naskh Arabic Regular/Bold in `core/assets/fonts/` (SIL OFL 1.1). |
 | `core/references/disclaimer.txt` | Short Arabic disclaimer, placed at the very start and the very end of every report. |
 | `core/scripts/ai4i/charts.py` | Inline SVG bar and line charts (no external chart library). |
 | `core/scripts/render_report.py` | CLI: `python scripts/render_report.py --data report.json --out report.pdf`. |
@@ -38,18 +38,19 @@ Generated copies of `scripts/`, `references/`, and `assets/` live inside each sk
 - Palette is neutral (slate/navy on white, amber-tinted disclaimer box). No green/red buy or sell coloring.
 - Every number shown on the page comes from `figures[]` or `charts[]`; nothing is computed by the model.
 
-## Fonts (pending manual download)
+## Fonts
 
-`core/assets/fonts/` is empty except for a README. To embed Noto Naskh Arabic:
-
-1. Download `NotoNaskhArabic-Regular.ttf`, `NotoNaskhArabic-Bold.ttf`, and `OFL.txt` under the SIL Open Font License 1.1 from the official Noto fonts distribution.
-2. Place them in `core/assets/fonts/`.
-3. Run `python scripts/sync_core.py` and regenerate the PDF.
-
-Until then the template uses the fallback stack and the Arabic rendering has not been visually verified. After any template or font change, open the PDF (or rendered page images) and check Arabic shaping, RTL direction, tables, and charts by eye.
+`core/assets/fonts/` contains `NotoNaskhArabic-Regular.ttf`, `NotoNaskhArabic-Bold.ttf`,
+and `OFL.txt` under the SIL Open Font License 1.1; `core/assets/fonts/README.md` records
+their official sources. `report.py` embeds the two TTF files as base64 in the report
+HTML, so no font download is needed at render time. After changing fonts or the
+template, run `python scripts/sync_core.py`, re-render the PDF, and open the PDF (or
+rendered page images) to check Arabic shaping, RTL direction, tables, and charts by eye.
 
 ## PDF conversion
 
 `report.render_pdf(payload, out_path)` validates the document, renders the HTML, and converts it with Playwright driving an installed Chrome or Edge first (`executable_path`), falling back to Playwright's own Chromium only when no installed browser is found. If Playwright is missing, no installed Chrome/Edge exists, or Chromium is not installed, it raises `ReportRenderError` with instructions to ask the user before installing or downloading anything, and writes nothing. HTML rendering works without Playwright.
 
-Dependencies: `core/scripts/requirements.txt` (`playwright`, `pypdf`). Neither has been installed in this revision.
+Dependencies: `core/scripts/requirements.txt` (`playwright`, `pypdf`). Both were installed
+in a temporary virtual environment outside the repo for the 2026-12-25 test run and
+are not vendored here.

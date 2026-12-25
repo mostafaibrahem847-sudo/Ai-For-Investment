@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """CLI: validate report.json and render the Arabic PDF report.
 
-Status: written, not tested (2026-12-23).
+Status: pytest passing (2026-12-25).
 
 Usage:
     python scripts/render_report.py --data report.json --out report.pdf

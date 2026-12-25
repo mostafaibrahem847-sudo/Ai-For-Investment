@@ -1,6 +1,6 @@
 """Routing fixture checks against the router skill.
 
-Status: written, not tested (2026-12-23).
+Status: pytest passing (2026-12-25).
 
 These are static contract tests: every fixture destination must be a real skill
 (or explicitly out of scope) and the router must name every specialist skill and

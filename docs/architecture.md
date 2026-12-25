@@ -1,6 +1,6 @@
 # Architecture
 
-Status: written, not tested (2026-12-23).
+Status: unit/PDF tested (2026-12-25: pytest 364 passed, 3-page sample PDF visually checked). Agent installs and live LLM behavior are tracked in Phase 7 and are not verified here.
 
 AI For Investment is one shared core plus six self-contained Agent Skills and thin
 per-agent packaging. Repository docs are English only. Reports and replies to end
@@ -13,7 +13,7 @@ core/
   references/   hard rules, exact refusal + disclaimer, data policy, knowledge policy, schemas, layout
   scripts/      ai4i/ package, cbe_fetch.py, render_report.py, knowledge.py, requirements.txt
   knowledge/    shipped concept notes (21) and generated index.json
-  assets/       report.html, report.css, fonts/ (pending manual download)
+  assets/       report.html, report.css, fonts/ (Noto Naskh Arabic Regular/Bold + OFL.txt)
 skills/<id>/
   SKILL.md      hand-written skill instructions
   references/   generated copy of core/references/
@@ -106,7 +106,8 @@ copies.
 
 Core scripts use only the Python standard library. PDF conversion needs `playwright`
 and PDF tests use `pypdf`; both are listed in `core/scripts/requirements.txt` and
-neither was installed during this untested pass.
+were installed in a temporary venv outside the repo for the 2026-12-25 test run
+(not vendored here).
 
 ## Failure behaviour
 

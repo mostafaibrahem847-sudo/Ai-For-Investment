@@ -1,5 +1,5 @@
 # PDF report and test dependencies.
-# Status: written, not tested (2026-12-23) - not installed in this revision.
+# Installed in a temporary venv outside the repo for the 2026-12-25 test run; ask the user before installing.
 # Install only after asking the user:
 #   python -m pip install -r requirements.txt
 #   python -m playwright install chromium   (only if no installed Chrome or Edge)

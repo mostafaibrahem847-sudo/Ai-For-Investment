@@ -1,6 +1,6 @@
 """Source manifest helpers.
 
-Status: written, not tested (2026-12-23).
+Status: pytest passing (2026-12-25).
 
 The core builds manifest.csv; the skill asks the user only for provenance
 that cannot be inferred from the supplied file.

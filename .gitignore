@@ -1,4 +1,4 @@
-# Status: written, not tested (2026-12-23).
+# Ignore rules for local data, generated outputs, caches, and secrets.
 
 # User-supplied files and local exports (never commit fetched or private data)
 user-files/

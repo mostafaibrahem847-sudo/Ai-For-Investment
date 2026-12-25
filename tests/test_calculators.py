@@ -1,6 +1,6 @@
 """Known-answer and invalid-input tests for ai4i.calculators.
 
-Status: written, not tested (2026-12-23).
+Status: pytest passing (2026-12-25).
 """
 
 from __future__ import annotations

@@ -1,10 +1,11 @@
 # Data sources
 
-Status: written, not tested (2026-12-23). Source checks below are from the research
-capture recorded on 2026-12-22 (saved under the research notes, not committed).
-No live fetch was run for this revision. Nothing here is legal advice; terms
-readings are conditional and should be re-checked before enabling any automated
-access.
+Status: policy written; fetcher rules unit-tested with fake openers (2026-12-25).
+No live fetch was run for this revision, and live `robots.txt` behavior was not
+re-checked. Source checks below are from the research capture recorded on
+2026-12-22 (saved under the research notes, not committed). Nothing here is legal
+advice; terms readings are conditional and should be re-checked before enabling
+any automated access.
 
 ## Policy summary
 

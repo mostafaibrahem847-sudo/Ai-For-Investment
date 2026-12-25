@@ -1,6 +1,6 @@
 """Inline SVG bar and line charts for AI For Investment reports.
 
-Status: written, not tested (2026-12-23).
+Status: pytest passing and rendered in the visually checked sample PDF (2026-12-25).
 
 Charts draw only the supplied numbers and labels with neutral colors. No
 external chart library, no scores, no ranking colors.

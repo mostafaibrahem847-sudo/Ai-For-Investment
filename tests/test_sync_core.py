@@ -1,6 +1,6 @@
 """Tests for scripts/sync_core.py generated-copy syncing.
 
-Status: written, not tested (2026-12-23).
+Status: pytest passing (2026-12-25).
 """
 
 from __future__ import annotations

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """CLI: build, search, and show a local Markdown knowledge library.
 
-Status: written, not tested (2026-12-23).
+Status: pytest passing with synthetic books only (2026-12-25); live agent behavior not tested.
 
 Usage:
     python scripts/knowledge.py build [--library DIR]

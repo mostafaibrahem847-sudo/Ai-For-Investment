@@ -1,6 +1,6 @@
 # Skills
 
-Status: written, not tested (2026-12-23).
+Status: structure and rule contracts checked by pytest (2026-12-25); live agent behavior not tested.
 
 Six skills ship in v1. Each `skills/<id>/SKILL.md` is self-contained: it carries
 all eight hard rules, the exact Arabic refusal from `core/references/refusal.txt`,
