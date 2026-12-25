@@ -11,7 +11,7 @@ users are simple Egyptian Arabic.
 ```text
 core/
   references/   hard rules, exact refusal + disclaimer, data policy, knowledge policy, schemas, layout
-  scripts/      ai4i/ package, cbe_fetch.py, render_report.py, knowledge.py, requirements.txt
+  scripts/      ai4i/ package, cbe_fetch.py, render_report.py, build_report.py, knowledge.py, requirements.txt
   knowledge/    shipped concept notes (21) and generated index.json
   assets/       report.html, report.css, fonts/ (Noto Naskh Arabic Regular/Bold + OFL.txt)
 skills/<id>/
@@ -82,7 +82,11 @@ copies.
    `ai4i/charts.py`, and puts the disclaimer from `disclaimer.txt` at the very
    start and very end. `render_pdf` converts the HTML through Playwright using an
    installed Chrome or Edge first (and asks before downloading Chromium).
-   `core/scripts/render_report.py` is the CLI.
+   `core/scripts/render_report.py` renders a PDF to an explicit path.
+   `core/scripts/build_report.py` (via `ai4i/report_package.py`) creates the
+   full `<workspace>/<report-name-date>/` folder outside any git repository
+   with `html/index.html`, `pdf/`, `report.json`, and `manifest.csv`, and prints
+   the full folder path.
 
 ## Python package boundaries
 
@@ -101,6 +105,8 @@ copies.
 - `cbe_fetch.py` - conditional live CBE fetch; one URL per call; live `robots.txt`
   check; no cache; disabled by `AI4I_CBE_FETCH=0`; refuses non-CBE hosts.
 - `render_report.py` - CLI wrapper around `report.render_report_file`.
+- `ai4i/report_package.py` - output folder builder; refuses git workspaces; writes data, manifest, HTML, PDF.
+- `build_report.py` - CLI wrapper around `report_package.build_report_package`; prints the full folder path.
 - `knowledge.py` - CLI wrapper around `ai4i.knowledge` (`build`, `build-notes`,
   `search`, `show`).
 

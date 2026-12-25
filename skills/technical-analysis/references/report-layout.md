@@ -2,7 +2,7 @@
 
 Status: rendered PDF visually checked (2026-12-25); layout and rendering covered by pytest.
 
-How `core/scripts/ai4i/report.py` turns a validated `report.json` into an Arabic RTL HTML document and PDF.
+How `core/scripts/ai4i/report.py` turns a validated `report.json` into an Arabic RTL HTML document and PDF, and how `core/scripts/ai4i/report_package.py` builds the output folder.
 
 ## Files
 
@@ -13,8 +13,32 @@ How `core/scripts/ai4i/report.py` turns a validated `report.json` into an Arabic
 | `core/references/disclaimer.txt` | Short Arabic disclaimer, placed at the very start and the very end of every report. |
 | `core/scripts/ai4i/charts.py` | Inline SVG bar and line charts (no external chart library). |
 | `core/scripts/render_report.py` | CLI: `python scripts/render_report.py --data report.json --out report.pdf`. |
+| `core/scripts/ai4i/report_package.py` | Builds `<workspace>/<report-name-date>/` with `html/index.html`, `pdf/<name>.pdf`, `report.json`, and `manifest.csv`. |
+| `core/scripts/build_report.py` | CLI: `python scripts/build_report.py --data report.json --workspace <workspace> [--manifest manifest.csv] [--name name]`; prints the full folder path. |
 
 Generated copies of `scripts/`, `references/`, and `assets/` live inside each skill. Edit `core/` and run `python scripts/sync_core.py`.
+
+## Output folder
+
+Each report gets one folder outside the repository:
+
+```text
+<workspace>/<report-name-date>/
+  report.json
+  manifest.csv
+  html/index.html
+  pdf/<report-name-date>.pdf
+```
+
+`<workspace>` is `--workspace`, else `AI4I_WORKSPACE`, else `~/.ai4i/reports`. A
+workspace or output folder inside any git repository is refused before anything
+is written. The slug is the report title (or `--name`) cleaned of unsafe filename
+characters plus `as_of`; an existing suffix is not repeated. `manifest.csv` is
+always written (header only when no manifest rows were supplied). `report.json`
+is validated before the folder is created. If PDF rendering fails, the HTML and
+data stay in the folder and the error names that folder. The CLI prints the full
+folder, HTML, and PDF paths, and that full folder path is what the end-user reply
+states.
 
 ## Page order
 

@@ -57,8 +57,8 @@ Phases 6-7.
 
 ## Phase 9 - Output folder
 
-- [ ] 9.1 Each report creates one folder outside the repo: `<workspace>/<report-name-date>/` containing `html/` (with `index.html`), `pdf/`, and the data and manifest files.
-- [ ] 9.2 Tell the user the full folder path.
+- [x] 9.1 Each report creates one folder outside the repo: `<workspace>/<report-name-date>/` containing `html/` (with `index.html`), `pdf/`, and the data and manifest files. (2026-12-25: `core/scripts/ai4i/report_package.py` + `core/scripts/build_report.py` create `<workspace>/<report-name-date>/` with `report.json`, `manifest.csv`, `html/index.html`, `pdf/<name>.pdf`; workspace from `--workspace`, `AI4I_WORKSPACE`, or `~/.ai4i/reports`; inside-git paths refused; invalid report writes nothing; PDF failure keeps HTML/data and names the folder. `tests/test_report_package.py`; pytest 377 passed.)
+- [x] 9.2 Tell the user the full folder path. (2026-12-25: `build_report.py` prints `Report folder: <full path>`, `HTML: ...`, `PDF: ...`; docs require the end-user reply to state the full folder path; tested in `test_cli_prints_full_folder_path`.)
 
 ## Phase 10 - Interactive HTML
 

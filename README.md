@@ -68,13 +68,15 @@ Noto Naskh Arabic Regular and Bold plus their licence are included under the SIL
 
 `report.py` embeds the fonts in the report HTML and no font download is needed. The rendered sample PDF was visually checked on 2026-12-24 (all three pages) and page 2 again on 2026-12-25 after the line-chart label fix; Arabic shaping, RTL layout, tables, and charts looked correct. Re-render and inspect by eye after changing fonts or templates.
 
-## Generate a report PDF
+## Generate a report folder
 
 Skills build a validated `report.json` in a session workspace outside this repository, then run:
 
 ```powershell
-python scripts/render_report.py --data report.json --out report.pdf
+python scripts/build_report.py --data report.json --workspace <workspace> [--manifest manifest.csv] [--name name]
 ```
+
+This creates `<workspace>/<report-name-date>/` containing `report.json`, `manifest.csv`, `html/index.html`, and `pdf/<report-name-date>.pdf`, and prints the full folder path. Default workspace is `AI4I_WORKSPACE` or `~/.ai4i/reports`; a workspace inside any git repository is refused. To render only a PDF, use `python scripts/render_report.py --data report.json --out report.pdf`.
 
 Contract and page layout: `core/references/report-schema.json` and `core/references/report-layout.md`. The renderer validates sources/figures, renders charts, applies the Arabic RTL template, and puts the fixed Arabic disclaimer at the start and end. If Playwright, installed Chrome/Edge, or Chromium is unavailable it asks before installing or downloading anything. `AI4I_CBE_FETCH=0` disables live CBE fetching; reports still work without it.
 

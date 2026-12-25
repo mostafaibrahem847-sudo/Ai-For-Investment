@@ -56,6 +56,7 @@ Every skill carries all of these rules in its own `SKILL.md`, including the exac
 - `core/scripts/ai4i/charts.py` - inline SVG bar and line charts.
 - `core/scripts/ai4i/report.py` - validates report JSON, renders HTML, converts to PDF through Playwright using installed Chrome or Edge first (asks before downloading Chromium).
 - `core/scripts/render_report.py` - CLI: `python scripts/render_report.py --data report.json --out report.pdf`.
+- `core/scripts/ai4i/report_package.py` + `core/scripts/build_report.py` - builds `<workspace>/<report-name-date>/` outside any git repo with `html/index.html`, `pdf/`, `report.json`, and `manifest.csv`; prints the full folder path.
 - `core/scripts/cbe_fetch.py` - conditional live CBE fetcher; one URL per call, `robots.txt` checked live, no cache.
 - `core/scripts/ai4i/knowledge.py` + `core/scripts/knowledge.py` - build/search/show shipped notes and an optional local Markdown library; refuse library paths inside git repositories.
 
