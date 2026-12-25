@@ -23,10 +23,14 @@
       "./skills"
     ]
   },
+  "exports": {
+    ".": "./adapters/opencode/index.ts"
+  },
   "files": [
     "skills",
     "core",
     "docs",
+    "adapters",
     "README.md",
     "LICENSE"
   ]
