@@ -3,8 +3,9 @@ import { join } from "node:path"
 import { fileURLToPath } from "node:url"
 import { Plugin, Skill } from "@opencode/plugin"
 
-// OpenCode adapter: exposes skills/<id>/SKILL.md from the repository checkout.
-// Status: written, not tested (2026-12-23).
+// OpenCode adapter: exposes skills/<id>/SKILL.md. The root package exports this
+// file with skills/ included so installed packages resolve ../../skills.
+// Status: load-tested with OpenCode 2.6.7 (2026-12-25); six skills listed.
 
 const SKILLS_DIR = fileURLToPath(new URL("../../skills", import.meta.url))
 

@@ -1,10 +1,11 @@
 # Agent formats and packaging
 
-Status: format research notes; Python suite passes (2026-12-25). Agent
-installations, plugin loads, and format validators for Claude Code, Codex, and Pi
-were not run for this revision; OpenCode load testing is tracked in Phase 7.3. This
-page records the official documentation the manifests and entry points were written
-from. Verify current docs before publishing.
+Status: format research notes; Python suite passes (2026-12-25) and the OpenCode
+plugin install/load path was tested with OpenCode 2.6.7 on 2026-12-25 (all six
+skills listed). Claude Code, Codex, and Pi installations and format validators
+were not run for this revision. This page records the official documentation the
+manifests and entry points were written from. Verify current docs before
+publishing.
 
 ## Shared format: Agent Skills
 
@@ -73,25 +74,28 @@ export default Plugin.define({
 ```
 
 `adapters/opencode/index.ts` implements that shape. It reads each
-`skills/<id>/SKILL.md` frontmatter and file content, skips an id already present in
-the editor, and is loaded from a local plugin directory. The adapter package uses
-`"type": "module"`, `"exports": { ".": "./index.ts" }`, and a dependency on
-`@opencode/plugin: latest`, matching the plugin package layout in the OpenCode
-build docs.
+`skills/<id>/SKILL.md` frontmatter and file content and skips an id already
+present in the editor. The adapter's own `package.json` uses `"type": "module"`,
+`"exports": { ".": "./index.ts" }`, and a dependency on `@opencode/plugin: latest`;
+the root `package.json` exports the same entry point (`"exports": { ".":
+"./adapters/opencode/index.ts" }`) and includes both `adapters` and `skills` in
+`files`.
 
-Expected local use (not tested): add the adapter directory to `opencode.json(c)`:
+Tested install (OpenCode 2.6.7, 2026-12-25, isolated config):
 
-```json
-{
-  "plugins": ["./adapters/opencode"]
-}
+```powershell
+opencode plugin add "github:mostafaibrahem847-sudo/Ai-For-Investment#main"
 ```
 
-Path resolution: `new URL("../../skills", import.meta.url)` resolves two levels
-above `adapters/opencode/index.ts` to the repository's `skills/` folder. That works
-from a repository checkout. A published or copied npm install would not carry the
-top-level `skills/` folder, so bundling or resolving installed skills is an open
-item.
+The root package installs with `adapters/opencode/index.ts` and `skills/`; the
+adapter's `new URL("../../skills", import.meta.url)` resolves to the installed
+package's `skills/` folder and also works from a repository checkout. The plugin
+reported `active` and `/api/skill` listed all six skill ids. Installing the
+`adapters/opencode` subdirectory directly (`::path:adapters/opencode`) failed with
+`ENOENT ... skills` because npm packs only that subdirectory's files; that was why
+the root package export was added. Tested alternatives: a project-local package
+copy under `.opencode/plugins/ai-for-investment/` (auto-discovered, all six skills
+listed) or, in a checkout's `opencode.json(c)`, `"plugins": ["./adapters/opencode"]`.
 
 ## Claude Code
 
@@ -131,7 +135,7 @@ user/project skill directories and supports Agent Skills locations such as
 `~/.agents/skills/` and `.agents/skills/`. Pi packages declare skills in
 `package.json`: our root manifest has keyword `"pi-package"` and
 `"pi": { "skills": ["./skills"] }`, plus `files` covering `skills`, `core`, `docs`,
-`README.md`, and `LICENSE`.
+`adapters`, `README.md`, and `LICENSE`.
 
 Expected local use (not tested):
 
@@ -141,14 +145,15 @@ pi install .
 pi install git:github.com/mostafaibrahem847-sudo/Ai-For-Investment
 ```
 
-## What was not verified
+## Verification notes
 
-- No plugin install or load test was run for OpenCode, Claude Code, Codex, or Pi
-  (OpenCode is tracked in Phase 7.3).
+- OpenCode install/load was tested on 2026-12-25 with OpenCode 2.6.7: remote
+  package install via `opencode plugin add` and project-local `.opencode/plugins/`
+  discovery both reported the plugin `active` and listed all six skills.
+- No plugin install or load test was run for Claude Code, Codex, or Pi.
 - Python script behaviour is covered by pytest (364 passed on 2026-12-25), but
   TypeScript type-checking of the adapter was not run because no Node
   dependencies were installed.
 - `claude plugin validate .` and the expected root `CLAUDE.md` warning were not
   executed.
-- OpenCode's handling of bundled skill files after npm installation is an open
-  question; the adapter assumes a repository checkout.
+- OpenCode live model behaviour (asking the skill questions) was not tested here.

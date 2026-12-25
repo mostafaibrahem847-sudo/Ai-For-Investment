@@ -1,6 +1,6 @@
 # Architecture
 
-Status: unit/PDF tested (2026-12-25: pytest 364 passed, 3-page sample PDF visually checked). Agent installs and live LLM behavior are tracked in Phase 7 and are not verified here.
+Status: unit/PDF tested (2026-12-25: pytest 364 passed, 3-page sample PDF visually checked). OpenCode plugin install/load tested with OpenCode 2.6.7 on 2026-12-25 (all six skills listed); Claude Code, Codex, and Pi installs and live LLM behavior are not verified here.
 
 AI For Investment is one shared core plus six self-contained Agent Skills and thin
 per-agent packaging. Repository docs are English only. Reports and replies to end
@@ -24,7 +24,7 @@ scripts/sync_core.py   copies core/ into skills; --check verifies
 adapters/opencode/     thin OpenCode skill-registration plugin
 plugin.json            portable Agent Plugins manifest (Codex and compatible clients)
 .claude-plugin/plugin.json   Claude Code plugin manifest
-package.json           Pi package manifest (pi.skills -> ./skills)
+package.json           Pi and OpenCode package manifest (pi.skills -> ./skills; exports adapters/opencode)
 tests/                 pytest suite and synthetic fixtures
 docs/                  this file, skills, knowledge, agent formats, data sources, test plan
 ```

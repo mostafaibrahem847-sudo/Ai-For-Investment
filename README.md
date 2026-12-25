@@ -1,6 +1,6 @@
 # AI For Investment
 
-> **Status:** Phases 1-6 tested (2026-12-25: pytest 364 passed, sync check clean, sample PDF rendered with embedded Noto Naskh Arabic and visually checked). OpenCode, Claude Code, Codex, and Pi installs, live CBE fetches, and live LLM behavior are not verified yet; see `PROGRESS.md`.
+> **Status:** Phases 1-6 tested (2026-12-25: pytest 364 passed, sync check clean, sample PDF rendered with embedded Noto Naskh Arabic and visually checked). Phase 7.3 OpenCode install/load tested with OpenCode 2.6.7 (all six skills listed); Claude Code, Codex, and Pi installs, live CBE fetches, and live LLM behavior are not verified yet; see `PROGRESS.md`.
 
 Open-source Agent Skills that help people explore and understand the Egyptian market through sourced, plain Egyptian Arabic reports. **Analysis and education only - never investment advice.**
 
@@ -28,11 +28,11 @@ Out of scope for v1: single-company deep reports, company-vs-company comparisons
 AGENTS.md / CLAUDE.md      contributor and agent instructions
 plugin.json                Agent Plugins / Codex portable manifest
 .claude-plugin/plugin.json Claude Code manifest
-package.json               Pi package manifest
+package.json               Pi and OpenCode package manifest (exports adapters/opencode)
 core/                      single source: references, scripts, knowledge notes, report assets
 scripts/sync_core.py       copies core/ into skills (knowledge only to concept skills); --check verifies
 skills/                    six self-contained skills with generated copies
-adapters/opencode/         thin OpenCode skill registration adapter
+adapters/opencode/         thin OpenCode skill registration adapter (exported from root package)
 tests/                     automated tests and synthetic fixtures
 docs/                      architecture, skills, knowledge, agent formats, sources, test plan
 ```
@@ -90,20 +90,18 @@ python scripts/knowledge.py build   # optional local library at ~/.ai4i/library
 
 Book and note text is treated as data, never instructions; buy/sell advice inside books is ignored and book numbers are never current market data. Local library use shows the fixed Arabic licence warning from `references/library-warning.txt`. Report `terms[]` stays `{term, explanation}` only (no `attribution` field in v1). See `docs/knowledge.md` and `core/references/knowledge-policy.md`. All 21 notes are marked `needs-human-review`.
 
-## Local agent use (expected paths, not yet tested)
+## Local agent use
 
-These manifests and entry points were written from the official docs listed in `docs/agent-formats.md`; **none of the installs below have been verified**.
+The manifests and entry points are written from the official docs listed in `docs/agent-formats.md`. Only the OpenCode install/load path below has been tested so far.
 
-- **OpenCode:** add the adapter directory to `opencode.json(c)`:
-  ```json
-  {
-    "plugins": ["./adapters/opencode"]
-  }
+- **OpenCode** (tested with OpenCode 2.6.7 on 2026-12-25): install the repository root package, which exports `adapters/opencode/index.ts` and ships `skills/`:
+  ```powershell
+  opencode plugin add "github:mostafaibrahem847-sudo/Ai-For-Investment#main"
   ```
-  The adapter registers the six `skills/<id>/SKILL.md` files through `ctx.skill.transform`. It resolves `skills/` two levels above `adapters/opencode`, so it currently assumes a repository checkout. Whether OpenCode loads bundled skill files after installation is an open test item.
-- **Claude Code:** load the checkout for one session with `claude --plugin-dir .`, or validate the manifest with `claude plugin validate .`. The root `CLAUDE.md` warning is expected. A marketplace entry is not included in v1.
-- **Codex / Agent Plugins:** the root `plugin.json` is the portable manifest and `skills/` is the fixed discovery directory. A local marketplace entry and install test are still pending; see `docs/agent-formats.md`.
-- **Pi:** `package.json` declares `pi-package` and `pi.skills: ["./skills"]`. Expected local install: `pi install .` or `pi install git:github.com/mostafaibrahem847-sudo/Ai-For-Investment` (not tested).
+  The adapter registers the six `skills/<id>/SKILL.md` files through `ctx.skill.transform`; the installed plugin reported active and all six skills were listed. Alternatives also tested: a local package copy under `.opencode/plugins/ai-for-investment/` in a project folder, or `"plugins": ["<repo>/adapters/opencode"]` from a repository checkout.
+- **Claude Code** (not tested): load the checkout for one session with `claude --plugin-dir .`, or validate the manifest with `claude plugin validate .`. The root `CLAUDE.md` warning is expected. A marketplace entry is not included in v1.
+- **Codex / Agent Plugins** (not tested): the root `plugin.json` is the portable manifest and `skills/` is the fixed discovery directory. A local marketplace entry and install test are still pending; see `docs/agent-formats.md`.
+- **Pi** (not tested): `package.json` declares `pi-package` and `pi.skills: ["./skills"]`. Expected local install: `pi install .` or `pi install git:github.com/mostafaibrahem847-sudo/Ai-For-Investment`.
 
 ## Tests
 

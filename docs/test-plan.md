@@ -42,7 +42,7 @@ tests inject fake openers and sleep functions.
 | Report contract & HTML | `tests/test_report.py` | Fixture validates; RTL `lang="ar" dir="rtl"`; disclaimer is first and last content twice; sections, figures, charts, gaps, terms, sources; both conflict values; missing shows dash + reason; HTML escaping incl. `$`; 24 invalid-field cases; missing Playwright raises install error without writing a PDF |
 | Render CLI | `tests/test_report_cli.py` | Missing file, bad JSON, invalid payload return 1 without output; success delegates and returns 0; required args |
 | PDF output | `tests/test_pdf.py` | Skips if Playwright/pypdf missing; otherwise renders fixture PDF, checks `%PDF-` header, size, page count, Latin brand line |
-| Agent packaging | Not automated | OpenCode adapter load test is Phase 7.3; Claude Code, Codex, and Pi installs are unverified (see `docs/agent-formats.md`) |
+| Agent packaging | Not automated | OpenCode install/load checked manually in Phase 7.3 (2026-12-25, OpenCode 2.6.7, plugin active, six skills listed); Claude Code, Codex, and Pi installs are unverified (see `docs/agent-formats.md`) |
 
 ## Fixtures
 
@@ -75,8 +75,8 @@ files or fetched data there.
 - **Generated copy checks** are meaningful only after `sync_core.py` runs; the
   suite expects the committed copies to match `core/` and passed on 2026-12-25.
 - **Plugin install tests** for Claude Code, Codex, and Pi are still unverified;
-  OpenCode adapter loading is tested in Phase 7.3 and recorded in
-  `docs/agent-formats.md`.
+  OpenCode install/load was tested on 2026-12-25 with OpenCode 2.6.7 and is
+  recorded in `docs/agent-formats.md`.
 - **Unit tests cover the Phase 3-6 Python scripts.** The CBE fetcher tests use fake
   openers only; no live CBE fetch was run.
 - **Knowledge tests and notes** pass with synthetic Markdown books only. All 21
