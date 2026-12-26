@@ -1,6 +1,6 @@
 """Validate report JSON, render the Arabic HTML report, and convert to PDF.
 
-Status: pytest passing; PDF rendered with installed Microsoft Edge and Noto Naskh Arabic, visually checked (2026-12-25).
+Status: pytest passing; interactive HTML report clicked through and viewed in installed Chrome (2026-12-26).
 
 report.py owns the report-level contract on top of validate.py and charts.py:
 - required fields: title, as_of, summary, figures, sources, risks;

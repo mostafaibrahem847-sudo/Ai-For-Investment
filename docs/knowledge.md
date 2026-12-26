@@ -1,6 +1,6 @@
 # Knowledge library and concept notes
 
-Status: knowledge library and notes checked by pytest with synthetic books only (2026-12-25); live LLM behavior not tested. All 21 shipped notes remain marked `needs-human-review`.
+Status: knowledge library and notes checked by pytest with synthetic books only (2026-12-26); live LLM behavior not tested. All 21 shipped notes remain marked `needs-human-review`.
 
 ## What ships
 
@@ -76,4 +76,4 @@ size/paragraph splitting, one-file-per-book indexing, Arabic/English cross-langu
 git-repo refusal, the `AI4I_LIBRARY_DIR` override, missing/empty library handling,
 the 21 shipped notes and committed index metadata, the fixed library warning, and
 text-as-data storage. `tests/test_sync_core.py` checks that knowledge files ship
-only to concept skills. Both passed in the full suite on 2026-12-25 (364 passed).
+only to concept skills. Both passed in the full suite on 2026-12-26 (436 passed).

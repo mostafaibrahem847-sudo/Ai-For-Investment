@@ -5,7 +5,7 @@ description: Checks whether a stock is listed in the official EGX33 Sharia index
 
 # Sharia membership (official EGX33 list only)
 
-Status: written; optional report folder follows the interactive HTML + PDF pipeline (browser check tracked in Phase 13).
+Status: written; optional report folder uses the interactive HTML + PDF pipeline, viewed in installed Chrome (2026-12-26); live agent behavior not tested.
 
 Answers official EGX33 membership questions using **a user-supplied official EGX33
 list only**, with the list date and source link. Not a fatwa; not a private

@@ -1,6 +1,6 @@
 """Build one report output folder outside the repository.
 
-Status: pytest passing (2026-12-25).
+Status: pytest passing (2026-12-26); HTML report folder built and viewed in Chrome.
 
 Folder layout:
     <workspace>/<report-name-date>/

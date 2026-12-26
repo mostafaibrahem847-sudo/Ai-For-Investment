@@ -1,6 +1,6 @@
 """Inline SVG bar, line, and pie charts for AI For Investment reports.
 
-Status: pytest passing; bar/line rendered in the visually checked sample PDF (2026-12-25); pie and multi-series verified by pytest (interactive browser check pending).
+Status: pytest passing; interactive charts exercised in installed Chrome and pie/multi-series screenshots viewed (2026-12-26).
 
 Charts draw only the supplied numbers and labels with neutral colors. No
 external chart library, no scores, no ranking colors. Pie charts are only for

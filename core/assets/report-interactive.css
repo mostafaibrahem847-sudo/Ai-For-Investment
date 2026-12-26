@@ -1,5 +1,5 @@
 /* AI For Investment - screen styles for the self-contained interactive report.
-   Status: covered by pytest (2026-12-25); browser screenshot check pending.
+   Status: covered by pytest and viewed in installed Chrome (2026-12-26).
    No external resources; everything is inline or relative. */
 
 @media screen {
@@ -220,6 +220,8 @@
   th,
   td {
     padding: 6px;
+    overflow-wrap: normal;
+    word-break: normal;
   }
 }
 

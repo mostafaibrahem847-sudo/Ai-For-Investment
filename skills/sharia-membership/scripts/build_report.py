@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """CLI: build one report output folder with interactive HTML, PDF, data, manifest.
 
-Status: pytest passing (2026-12-25).
+Status: pytest passing (2026-12-26); report folder built and HTML viewed in Chrome.
 
 Usage:
     python scripts/build_report.py --data report.json --workspace <workspace> [--manifest manifest.csv] [--name name]

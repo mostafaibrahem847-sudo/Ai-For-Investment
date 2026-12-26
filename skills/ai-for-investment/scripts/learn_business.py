@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Validate a business curriculum JSON and render a self-contained learning page.
 
-Status: pytest passing (2026-12-25); browser interaction check tracked separately.
+Status: pytest passing; quiz, unlock, and skip flows exercised and viewed in installed Chrome (2026-12-26); blocked-storage fallback covered by Playwright test.
 
 Usage:
     python scripts/learn_business.py --data curriculum.json --out <workspace>/learn-business.html

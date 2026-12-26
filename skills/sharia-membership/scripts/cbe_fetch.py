@@ -32,7 +32,7 @@ from urllib.robotparser import RobotFileParser
 
 CBE_ORIGIN = "https://www.cbe.org.eg"
 ALLOWED_HOSTS = frozenset({"www.cbe.org.eg", "cbe.org.eg"})
-USER_AGENT = "ai-for-investment/0.1 (CBE public pages, user-requested)"
+USER_AGENT = "ai-for-investment/0.2 (CBE public pages, user-requested)"
 DISABLED_VALUES = frozenset({"0", "false", "off", "no"})
 MAX_BYTES = 2_000_000
 DEFAULT_TIMEOUT = 15.0

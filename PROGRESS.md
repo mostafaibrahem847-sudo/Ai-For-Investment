@@ -1,10 +1,11 @@
 # Progress
 
-Status: v0.2 in progress (2026-12-26). Phases 1-11 complete: pytest 431 passed,
-sync --check clean, sample PDF rendered and visually checked, learn-business quiz
-flow exercised in installed Edge via Playwright. Interactive-report browser check
-and screenshots, plus Phases 12-13, pending. Earlier "written, not tested" notes
-are superseded by the results in Phases 6-13.
+Status: v0.2.0 complete (2026-12-26). Phases 1-13 complete: pytest 436 passed,
+sync --check clean, earlier 3-page sample PDF visually checked, report HTML and
+learn-business page clicked through and viewed in installed Chrome at desktop
+and mobile sizes; the enriched 5-page sample PDF was generated and page-count
+checked, not visually re-checked. Earlier "written, not tested" notes are
+superseded by the results in Phases 6-13.
 
 ## Phase 1 - Rules and wording
 
@@ -79,8 +80,8 @@ are superseded by the results in Phases 6-13.
 
 ## Phase 13 - Verify and release
 
-- [ ] 13.1 Tests for the folder layout, pie chart, offline HTML (no external URLs in assets), RTL, quiz scoring, and missing data.
-- [ ] 13.2 Open the HTML in the installed Chrome or Edge, click through it, take screenshots. Claim it works only for what was actually viewed.
+- [x] 13.1 Tests for the folder layout, pie chart, offline HTML (no external URLs in assets), RTL, quiz scoring, and missing data. (2026-12-26: added `test_html_assets_have_no_external_urls_or_resource_tags` in `tests/test_interactive_report.py`, which scans every shipped `core/assets` HTML/CSS/JS file for `http(s)://`, `@import`, `url(http`, `<script src`, and `<link`, and `test_report_skills_build_one_folder_with_html_and_pdf` in `tests/test_skill_rules.py`, which checks the four report skills reference `build_report.py`, `html/index.html`, `pdf/`, `--workspace`, and the full folder path instead of `render_report.py`. Existing tests already covered folder layout (`tests/test_report_package.py`), pie/allocation rejection (`tests/test_charts.py`, `tests/test_interactive_report.py`), RTL and missing-data gaps, and quiz scoring/unlock/skip (`tests/test_learn_business.py`). Full suite: 436 passed.)
+- [x] 13.2 Open the HTML in the installed Chrome or Edge, click through it, take screenshots. Claim it works only for what was actually viewed. (2026-12-26: built a synthetic report folder at `C:\Users\ALArab\AppData\Local\Temp\opencode\ai4i-phase13\workspace\نظرة-على-السوق-المصري-بيانات-تجريبية-2026-12-23\` from the fixture plus temporary pie, multi-series, and diagram examples, and the learning page at `C:\Users\ALArab\AppData\Local\Temp\opencode\ai4i-phase13\learn-business.html`. Opened both via Playwright in installed Chrome at 1280x1000 and mobile 390x844. Clicked chart points, hid/showed a series, clicked and keyboard-activated diagram nodes, passed beginner quizzes to unlock intermediate, and skipped the locked advanced level; no console/page errors, no external requests, and zero horizontal mobile overflow. Added screen-only table cell wrapping to `core/assets/report-interactive.css` after the first mobile screenshot showed clipped table cells. Screenshots saved in `C:\Users\ALArab\AppData\Local\Temp\opencode\ai4i-screens\`: `report-desktop-top.png`, `report-pie-chart.png`, `report-multiseries-active.png`, `report-multiseries-series-hidden.png`, `report-diagram.png`, `report-mobile-top.png`, `report-mobile-charts.png`, `learn-top.png`, `learn-quiz-passed.png`, `learn-intermediate-unlocked.png`, `learn-advanced-skipped.png`, `learn-mobile-top.png`. Viewed: the report desktop top, pie, multi-series active/hidden, diagram, mobile top/charts, and learning page top, quiz passed, intermediate unlocked, advanced skipped, mobile top. Also generated the enriched 5-page sample PDF and checked `%PDF-` and page count, but did not view its pages; the multi-series re-shown state was asserted in script but not screenshotted/viewed. All checked pages used synthetic temporary data.)
 - [ ] 13.3 Bump the version, push, update the global OpenCode plugin. Finish with what was done, what was verified, what failed, and screenshot paths.
 
 ## Final

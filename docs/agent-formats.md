@@ -1,9 +1,9 @@
 # Agent formats and packaging
 
-Status: format research notes; Python suite passes (2026-12-26: 431 passed) and the OpenCode
-plugin install/load path was tested with OpenCode 2.6.7 on 2026-12-25 (all skills
-then shipped, six; `learn-business` was added in Phase 11 and has not been
-re-installed in OpenCode yet). Claude Code, Codex, and Pi installations and format
+Status: format research notes; Python suite passes (2026-12-26: 436 passed). The
+OpenCode plugin install/load path was tested with OpenCode 2.6.7 on 2026-12-25
+(six skills listed then), and the global plugin update was verified on 2026-12-26
+with all seven skills listed. Claude Code, Codex, and Pi installations and format
 validators were not run for this revision. This page records the official
 documentation the manifests and entry points were written from. Verify current
 docs before publishing.
@@ -92,12 +92,12 @@ opencode plugin add "github:mostafaibrahem847-sudo/Ai-For-Investment#main"
 The root package installs with `adapters/opencode/index.ts` and `skills/`; the
 adapter's `new URL("../../skills", import.meta.url)` resolves to the installed
 package's `skills/` folder and also works from a repository checkout. The plugin
-reported `active` and `/api/skill` listed all six skill ids. Installing the
-`adapters/opencode` subdirectory directly (`::path:adapters/opencode`) failed with
+reported `active` and `/api/skill` listed all six skill ids shipped at that time.
+Installing the `adapters/opencode` subdirectory directly (`::path:adapters/opencode`) failed with
 `ENOENT ... skills` because npm packs only that subdirectory's files; that was why
 the root package export was added. Tested alternatives: a project-local package
 copy under `.opencode/plugins/ai-for-investment/` (auto-discovered, all six skills
-listed) or, in a checkout's `opencode.json(c)`, `"plugins": ["./adapters/opencode"]`.
+listed then) or, in a checkout's `opencode.json(c)`, `"plugins": ["./adapters/opencode"]`.
 
 ## Claude Code
 
@@ -111,7 +111,7 @@ Research docs:
 
 Claude Code plugins carry `.claude-plugin/plugin.json` at the plugin root with
 component directories (`skills/` here). The root `.claude-plugin/plugin.json` names
-`ai-for-investment`, version `0.1.0`, MIT license, and the author. Expected local
+`ai-for-investment`, version `0.2.0`, MIT license, and the author. Expected local
 use (not tested):
 
 ```powershell
@@ -151,9 +151,11 @@ pi install git:github.com/mostafaibrahem847-sudo/Ai-For-Investment
 
 - OpenCode install/load was tested on 2026-12-25 with OpenCode 2.6.7: remote
   package install via `opencode plugin add` and project-local `.opencode/plugins/`
-  discovery both reported the plugin `active` and listed all six skills.
+  discovery both reported the plugin `active` and listed all six skills shipped
+  then. The global OpenCode plugin was updated on 2026-12-26 and listed all seven
+  skills, including `learn-business`.
 - No plugin install or load test was run for Claude Code, Codex, or Pi.
-- Python script behaviour is covered by pytest (364 passed on 2026-12-25), but
+- Python script behaviour is covered by pytest (436 passed on 2026-12-26), but
   TypeScript type-checking of the adapter was not run because no Node
   dependencies were installed.
 - `claude plugin validate .` and the expected root `CLAUDE.md` warning were not

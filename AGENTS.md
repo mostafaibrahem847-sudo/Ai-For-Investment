@@ -1,6 +1,6 @@
 # AI For Investment
 
-> **Status:** v0.2 in progress; Phases 1-11 complete (2026-12-26: pytest 431 passed, sync check clean, sample PDF visually checked, learn-business quiz flow exercised in installed Edge via Playwright). Phases 12-13 pending; see `PROGRESS.md`. Agent installs for Claude Code, Codex, and Pi and live LLM behavior are not verified yet.
+> **Status:** v0.2.0 complete (2026-12-26: pytest 436 passed, sync check clean, sample PDF visually checked, report HTML and learn-business page clicked through and viewed in installed Chrome at desktop and mobile sizes). Agent installs for Claude Code, Codex, and Pi and live LLM behavior are not verified yet; see `PROGRESS.md`.
 
 Open-source Agent Skills plugin for OpenCode, Claude Code, Codex, and Pi that helps people explore and understand the Egyptian market. Analysis and education only - never investment advice.
 
@@ -100,6 +100,6 @@ Work in phases and stop for review after each:
 3. Data scripts and tests - done (pytest passing, 2026-12-25)
 4. Skills and guardrails - rule-checked by pytest; live agent behavior not tested
 5. PDF report - rendered and visually checked; live agent usage not tested
-6. Plugins, install guide, final tests - written; agent installs tracked in Phase 7 (in progress)
+6. Plugins, install guide, final tests - done (OpenCode install/update verified; Claude Code, Codex, and Pi installs unverified)
 
 End every phase report with: what was done, what was verified and how, what failed, remaining assumptions, and open questions. Never claim something works unless you ran it.

@@ -1,6 +1,6 @@
 # Architecture
 
-Status: unit/PDF tested (2026-12-26: pytest 431 passed, learn-business quiz flow exercised in installed Edge via Playwright, 3-page sample PDF visually checked; interactive report browser check and screenshots tracked in Phase 13). OpenCode plugin install/load tested with OpenCode 2.6.7 on 2026-12-25; Claude Code, Codex, and Pi installs and live LLM behavior are not verified here.
+Status: v0.2.0 tested (2026-12-26: pytest 436 passed, interactive report and learn-business pages clicked through and viewed in installed Chrome at desktop and mobile sizes, 3-page sample PDF visually checked; the enriched 5-page sample PDF was generated and page-count checked, not visually re-checked). OpenCode plugin install/update tested with OpenCode 2.6.7; Claude Code, Codex, and Pi installs and live LLM behavior are not verified here.
 
 AI For Investment is one shared core plus seven self-contained Agent Skills and thin
 per-agent packaging. Repository docs are English only. Reports and replies to end

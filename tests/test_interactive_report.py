@@ -289,6 +289,25 @@ def test_interactive_html_escapes_dynamic_text_and_script_breakouts():
     assert 'x&quot; onmouseover=&quot;alert(1)' in html
 
 
+def test_html_assets_have_no_external_urls_or_resource_tags():
+    assets = REPO / "core" / "assets"
+    for name in (
+        "report.html",
+        "report.css",
+        "report-interactive.html",
+        "report-interactive.css",
+        "report-interactive.js",
+        "learn-business.html",
+        "learn-business.css",
+        "learn-business.js",
+    ):
+        text = (assets / name).read_text(encoding="utf-8")
+        lowered = text.lower()
+        assert "http://" not in lowered and "https://" not in lowered, name
+        assert "@import" not in lowered and "url(http" not in lowered, name
+        assert "<script src" not in lowered and "<link" not in lowered, name
+
+
 def test_report_package_writes_interactive_html(tmp_path):
     from ai4i.report_package import build_report_package
 

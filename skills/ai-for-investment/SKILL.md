@@ -5,7 +5,7 @@ description: Router for the AI For Investment skills for the Egyptian market. Us
 
 # AI For Investment - router
 
-Status: written, tested by rule checks (2026-12-26).
+Status: written; rule and routing checks by pytest (2026-12-26); live agent behavior not tested.
 
 This is the entry skill. It answers the user's message itself when the request is
 an advice request, otherwise it routes the request to one specialist skill in this

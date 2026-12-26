@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Copy shared core/ files into every skill, or verify the copies with --check.
 
-Status: pytest passing; --check clean (2026-12-25).
+Status: pytest passing; --check clean (2026-12-26).
 
 Each skill is self-contained: skills/<id>/scripts, skills/<id>/references, and
 skills/<id>/assets are generated from core/. Concept/report-term skills also get

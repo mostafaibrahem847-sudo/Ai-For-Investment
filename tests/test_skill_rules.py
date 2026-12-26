@@ -135,6 +135,20 @@ def test_skill_has_generated_core_copies(skill_dir: str):
     assert (skill / "assets" / "report.html").is_file()
 
 
+@pytest.mark.parametrize(
+    "skill_dir",
+    ["market-overview", "nbe-products", "technical-analysis", "sharia-membership"],
+)
+def test_report_skills_build_one_folder_with_html_and_pdf(skill_dir: str):
+    text = read(SKILLS_DIR / skill_dir / "SKILL.md")
+    assert "build_report.py" in text
+    assert "html/index.html" in text
+    assert "pdf/" in text
+    assert "full folder path" in text
+    assert "--workspace" in text
+    assert "render_report.py" not in text
+
+
 def test_router_puts_refusal_before_routing():
     text = read(SKILLS_DIR / "ai-for-investment" / "SKILL.md")
     assert text.index("### Exact refusal") < text.index("## Routing order")

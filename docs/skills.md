@@ -1,6 +1,6 @@
 # Skills
 
-Status: structure, rule, and curriculum contracts checked by pytest (2026-12-26: 431 passed); live agent behavior not tested.
+Status: structure, rule, and curriculum contracts checked by pytest (2026-12-26: 436 passed); report HTML and learn-business page clicked through in installed Chrome; live agent behavior not tested.
 
 Seven skills ship in v1. Each `skills/<id>/SKILL.md` is self-contained: it carries
 all eight hard rules, the exact Arabic refusal from `core/references/refusal.txt`,

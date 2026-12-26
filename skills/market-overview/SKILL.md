@@ -5,7 +5,7 @@ description: Builds a sourced Egyptian market or sector overview report folder (
 
 # Market overview
 
-Status: written; interactive report browser check tracked in Phase 13.
+Status: written; interactive report viewed and clicked through in installed Chrome (2026-12-26); live agent behavior not tested.
 
 Produces one report folder outside the repository with a validated, sourced
 interactive offline HTML page and a PDF, in simple Egyptian Arabic. All replies to

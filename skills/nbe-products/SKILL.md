@@ -5,7 +5,7 @@ description: Explains National Bank of Egypt (NBE) certificates and NBE fund pri
 
 # NBE products
 
-Status: written; interactive report browser check tracked in Phase 13.
+Status: written; interactive report viewed and clicked through in installed Chrome (2026-12-26); live agent behavior not tested.
 
 Explains NBE certificates and NBE fund prices from user-supplied files (or
 user-supplied text or screenshots) only, with one report folder outside the

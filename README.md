@@ -1,6 +1,6 @@
 # AI For Investment
 
-> **Status:** v0.2 Phases 1-11 complete (2026-12-26: pytest 431 passed, sync check clean, sample PDF rendered with embedded Noto Naskh Arabic and visually checked). Phase 7.3 OpenCode install/load tested with OpenCode 2.6.7; Claude Code, Codex, and Pi installs, live CBE fetches, and live LLM behavior are not verified yet; see `PROGRESS.md`.
+> **Status:** v0.2.0 complete (2026-12-26: pytest 436 passed, sync check clean, earlier 3-page sample PDF visually checked, report HTML and learn-business page clicked through and viewed in installed Chrome at desktop and mobile sizes; the enriched 5-page sample PDF was generated and page-count checked, not visually re-checked). OpenCode plugin update verified; Claude Code, Codex, and Pi installs, live LLM behavior, and live agent behavior are not verified yet; one live CBE request was blocked by its WAF and treated as blocked data. See `PROGRESS.md`.
 
 Open-source Agent Skills that help people explore and understand the Egyptian market through sourced, plain Egyptian Arabic reports. **Analysis and education only - never investment advice.**
 
@@ -124,7 +124,7 @@ python -m pytest -q
 python -m pytest -q tests/test_pdf.py
 ```
 
-Test coverage is described in `docs/test-plan.md`, including the 20+ Arabic advice-refusal traps, routing cases, skill-rule checks, core sync (including knowledge files shipping only to concept skills), data validation/conflict tests, CBE fetch tests (fake openers only), synthetic knowledge-library tests, interactive report tests, the learn-business quiz/browser tests, and the PDF test. The suite passed on 2026-12-26 (431 passed) and the sample PDF was visually checked on 2026-12-24 and page 2 again on 2026-12-25; after any template, chart, or font change, re-render and inspect Arabic shaping, RTL direction, tables, and charts by eye.
+Test coverage is described in `docs/test-plan.md`, including the 20+ Arabic advice-refusal traps, routing cases, skill-rule checks, core sync (including knowledge files shipping only to concept skills), data validation/conflict tests, CBE fetch tests (fake openers only), synthetic knowledge-library tests, report folder tests, interactive report tests, learn-business curriculum/quiz/browser tests, and the PDF test. The suite passed on 2026-12-26 (436 passed); on the same day the interactive report and learn-business pages were clicked through and viewed in installed Chrome at desktop and mobile sizes. The 3-page sample PDF was visually checked on 2026-12-24 and page 2 again on 2026-12-25; the enriched 5-page sample PDF was generated and page-count checked but not visually re-checked. After any template, chart, or font change, re-render and inspect Arabic shaping, RTL direction, tables, and charts by eye.
 
 ## Data-source policy
 

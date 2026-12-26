@@ -5,7 +5,7 @@ description: Explains one financial or Egyptian-market term in simple Egyptian A
 
 # Explain term
 
-Status: written, not tested (2026-12-23).
+Status: written; structural checks by pytest (2026-12-26); chat-only, live agent behavior not tested.
 
 Explains **one** financial term in simple Egyptian Arabic, with a short clearly
 labelled hypothetical example. End-user replies are simple Egyptian Arabic; this

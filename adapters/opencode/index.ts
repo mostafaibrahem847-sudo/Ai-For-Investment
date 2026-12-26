@@ -5,7 +5,8 @@ import { Plugin, Skill } from "@opencode/plugin"
 
 // OpenCode adapter: exposes skills/<id>/SKILL.md. The root package exports this
 // file with skills/ included so installed packages resolve ../../skills.
-// Status: load-tested with OpenCode 2.6.7 (2026-12-25); six skills listed.
+// Status: install/load-tested with OpenCode 2.6.7 (2026-12-25, six skills then);
+// global plugin update verified with seven skills (2026-12-26).
 
 const SKILLS_DIR = fileURLToPath(new URL("../../skills", import.meta.url))
 
