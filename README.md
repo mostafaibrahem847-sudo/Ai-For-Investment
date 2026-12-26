@@ -14,11 +14,11 @@ Open-source Agent Skills that help people explore and understand the Egyptian ma
 | Skill | What it does |
 | --- | --- |
 | `ai-for-investment` | Router. Refuses buy/sell/allocate questions with the exact Arabic refusal, then routes to the right specialist skill. |
-| `market-overview` | Egyptian market or sector overview, neutral comparison of stocks/gold/silver/certificates/funds, official headlines as links, optional CBE fetch. Produces a PDF. |
-| `nbe-products` | Explains NBE certificates and NBE fund prices from user-supplied files. **NBE only - not the whole market.** Produces a PDF. |
+| `market-overview` | Egyptian market or sector overview, neutral comparison of stocks/gold/silver/certificates/funds, official headlines as links, optional CBE fetch. Produces a report folder (interactive offline HTML + PDF). |
+| `nbe-products` | Explains NBE certificates and NBE fund prices from user-supplied files. **NBE only - not the whole market.** Produces a report folder (interactive offline HTML + PDF). |
 | `sharia-membership` | Checks whether a stock is in the official EGX33 Shariah index using a user-supplied official list only. Not a fatwa; no private screening calculation. |
-| `technical-analysis` | Descriptive-only review of a user-supplied price history file with scripted indicators. No signals, no live prices. Produces a PDF. |
-| `explain-term` | Chat-only explanation of one term in Egyptian Arabic, grounded in 21 original shipped concept notes or an optional local Markdown library, with a clearly labelled hypothetical example. No PDF. |
+| `technical-analysis` | Descriptive-only review of a user-supplied price history file with scripted indicators. No signals, no live prices. Produces a report folder (interactive offline HTML + PDF). |
+| `explain-term` | Chat-only explanation of one term in Egyptian Arabic, grounded in 21 original shipped concept notes or an optional local Markdown library, with a clearly labelled hypothetical example. No report folder or PDF. |
 | `learn-business` | Three-level business basics course (8 original lessons: business model, revenue and cost, profit, cash flow, break-even, financial statements, debt, market and competition) with interactive diagrams, labelled hypothetical examples, quizzes, level unlock or skip, and saved progress in an offline HTML page. |
 
 Out of scope for v1: single-company deep reports, company-vs-company comparisons, Saudi/UAE markets, live single-stock prices, EGX automated access, listed EGX funds such as KASAB, non-NBE banks/funds, and manual news summaries.

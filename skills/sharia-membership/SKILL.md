@@ -5,7 +5,7 @@ description: Checks whether a stock is listed in the official EGX33 Sharia index
 
 # Sharia membership (official EGX33 list only)
 
-Status: written, not tested (2026-12-23).
+Status: written; optional report folder follows the interactive HTML + PDF pipeline (browser check tracked in Phase 13).
 
 Answers official EGX33 membership questions using **a user-supplied official EGX33
 list only**, with the list date and source link. Not a fatwa; not a private
@@ -81,13 +81,20 @@ English plus the required exact Arabic strings.
    - the statement that this is not a fatwa or religious ruling and that v1 does
      not run its own screening calculation.
 7. **Reports.** If the answer is delivered as a report, build `report.json` per
-   `references/report-schema.json` and render it with
-   `python scripts/render_report.py --data report.json --out report.pdf`. The
-   report opens and closes with the exact disclaimer from
-   `references/disclaimer.txt`; missing/old/conflicting data goes in the data gaps
-   section. The renderer uses installed Chrome or Edge first; ask the user before
-   downloading Chromium. If rendering cannot run, deliver the validated JSON and
-   the exact error without claiming a PDF exists.
+   `references/report-schema.json` in a workspace outside the repository, then run
+   `python scripts/build_report.py --data <workspace>/report.json --workspace <workspace>`
+   (add `--manifest <workspace>/manifest.csv` when present). It creates
+   `<workspace>/<report-name-date>/` with `report.json`, `manifest.csv`,
+   `html/index.html` (self-contained offline interactive Arabic RTL page), and
+   `pdf/<report-name-date>.pdf`, and prints the full folder path. The report opens
+   and closes with the exact disclaimer from `references/disclaimer.txt`;
+   missing/old/conflicting data goes in the data gaps section. The renderer uses
+   installed Chrome or Edge first; ask the user before downloading Chromium. If PDF
+   rendering fails, the folder still holds the working HTML and data; give the
+   exact error and name the folder without claiming a PDF exists. State the full
+   folder path in the reply. Any chart data is sourced only from the supplied
+   official list; charts never rank or score stocks, pie is never a suggested
+   allocation, and missing chart data is shown as a gap.
 
 ## Knowledge and terms
 

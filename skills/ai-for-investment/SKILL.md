@@ -38,10 +38,10 @@ Repository docs and skill files are English plus the required exact Arabic strin
 
 | The user wants | Route to |
 | --- | --- |
-| Egyptian market or sector overview, neutral comparison of asset classes (stocks, gold, silver, certificates, funds), headlines, optional CBE data, or a market report PDF | `market-overview` |
-| NBE certificates or NBE fund prices from user-supplied files, NBE-only report PDF | `nbe-products` |
+| Egyptian market or sector overview, neutral comparison of asset classes (stocks, gold, silver, certificates, funds), headlines, optional CBE data, or a market report folder with interactive offline HTML + PDF | `market-overview` |
+| NBE certificates or NBE fund prices from user-supplied files, NBE-only report folder with interactive offline HTML + PDF | `nbe-products` |
 | Whether a stock is in the official EGX33 Sharia index using a user-supplied official list | `sharia-membership` |
-| Descriptive review of a user-supplied price-history file with scripted indicators | `technical-analysis` |
+| Descriptive review of a user-supplied price-history file with scripted indicators, delivered as a report folder with interactive offline HTML + PDF | `technical-analysis` |
 | Plain explanation of one financial term with a clearly labelled hypothetical example | `explain-term` |
 | Business basics lessons (business model, revenue and cost, profit, cash flow, break-even, financial statements, debt, market and competition), three levels with diagrams, quizzes, and an offline learning page | `learn-business` |
 
@@ -54,6 +54,20 @@ Repository docs and skill files are English plus the required exact Arabic strin
    declines, continue without the answers.
 4. If the request is outside v1 scope, say so briefly in simple Egyptian Arabic and name what v1 covers. Out of scope: single-company deep reports, company-vs-company comparisons, Saudi/UAE markets, live single-stock prices, EGX automated access, listed EGX funds such as KASAB, non-NBE banks and funds, and manual news summaries.
 5. If the intent is ambiguous, ask one short clarifying question in simple Egyptian Arabic. Do not ask for personal financial details.
+
+## Report folder output
+
+Report skills run `scripts/build_report.py` (never hand-edit its output) and deliver
+one folder outside the repository: `<workspace>/<report-name-date>/` containing
+`report.json`, `manifest.csv`, `html/index.html` (self-contained offline
+interactive Arabic RTL page with chart details, show/hide series buttons, and
+clickable diagrams), and `pdf/<report-name-date>.pdf` (static PDF with the same
+charts and diagram details). The reply in simple Egyptian Arabic must state the
+**full folder path** printed by the script and point to `html/index.html` and the
+PDF. If PDF rendering fails, the folder still holds working HTML and data; report
+the exact error without claiming a PDF exists. `learn-business` delivers an
+offline HTML learning page (no PDF) at the path printed by
+`scripts/learn_business.py`.
 
 ## Data-source reminders
 
@@ -74,4 +88,5 @@ run `python scripts/sync_core.py`.
 
 - `references/hard-rules.md`, `references/refusal.txt`, `references/disclaimer.txt`
 - `references/data-sources.md`, `references/report-schema.json`, `references/manifest-schema.json`, `references/report-layout.md`
-- `scripts/ai4i/` (validate, manifest, extract, calculators, charts, report) and `scripts/cbe_fetch.py`, `scripts/render_report.py`
+- `scripts/ai4i/` (validate, manifest, extract, calculators, charts, report, report_package), `scripts/cbe_fetch.py`, `scripts/render_report.py`, `scripts/build_report.py`, `scripts/learn_business.py`
+- `assets/report.html`, `report.css`, `report-interactive.{html,css,js}`, `learn-business.{html,css,js}`, and embedded Noto Naskh Arabic fonts

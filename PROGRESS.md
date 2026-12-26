@@ -75,7 +75,7 @@ are superseded by the results in Phases 6-13.
 
 ## Phase 12 - Skills integration
 
-- [ ] 12.1 Update the router and report skills so they produce the folder with HTML and PDF.
+- [x] 12.1 Update the router and report skills so they produce the folder with HTML and PDF. (2026-12-26: router table, new "Report folder output" section, and self-contained files list updated; `market-overview`, `nbe-products`, `technical-analysis`, and `sharia-membership` now run `scripts/build_report.py --data ... --workspace ... [--manifest ...]`, deliver `<workspace>/<report-name-date>/` with `report.json`, `manifest.csv`, `html/index.html`, `pdf/<report-name-date>.pdf`, state the full folder path, and keep CBE/blocked-data markers; pie/allocation, hypothetical diagrams, and gap rules added; `explain-term` stays chat-only with no report folder or PDF; README and `docs/skills.md` outputs updated. Existing skill-rule tests pass.)
 
 ## Phase 13 - Verify and release
 

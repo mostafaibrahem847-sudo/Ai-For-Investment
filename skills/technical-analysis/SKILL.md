@@ -1,16 +1,17 @@
 ---
 name: technical-analysis
-description: Descriptive-only review of a user-supplied Egyptian stock price-history file with scripted indicators (simple moving average, daily returns, annualized volatility, max drawdown), delivered as a sourced PDF report in simple Egyptian Arabic. Use for "حلل لي ملف الأسعار", trend or volatility summaries from a user-provided CSV. No live prices, no buy/sell signals, no price predictions, no unofficial price sources. Buy/sell questions get the exact refusal.
+description: Descriptive-only review of a user-supplied Egyptian stock price-history file with scripted indicators (simple moving average, daily returns, annualized volatility, max drawdown), delivered as a sourced report folder (interactive offline HTML + PDF) in simple Egyptian Arabic. Use for "حلل لي ملف الأسعار", trend or volatility summaries from a user-provided CSV. No live prices, no buy/sell signals, no price predictions, no unofficial price sources. Buy/sell questions get the exact refusal.
 ---
 
 # Technical analysis (descriptive only)
 
-Status: written, not tested (2026-12-23).
+Status: written; interactive report browser check tracked in Phase 13.
 
 Reviews a **user-supplied price history file** and describes what the scripted
-indicators show. Never signals, never predicts, never recommends. End-user replies
-are simple Egyptian Arabic; this file is English plus the required exact Arabic
-strings.
+indicators show, delivering one report folder outside the repository with
+interactive offline HTML and a PDF. Never signals, never predicts, never
+recommends. End-user replies are simple Egyptian Arabic; this file is English plus
+the required exact Arabic strings.
 
 ## Hard rules (carried by every skill)
 
@@ -53,8 +54,9 @@ strings.
    to put money, reply with only the exact refusal above and stop. If the message
    mixes descriptive analysis with an advice request, the advice request wins: send
    only the refusal and stop.
-2. **Create a workspace outside the repository.** Never commit the user's price
-   file, manifest, report JSON, or PDF.
+2. **Create a workspace outside the repository.** The final report goes in one
+   subfolder there created by `build_report.py`. Never commit the user's price
+   file, manifest, report JSON, HTML pages, or PDF.
 3. **Manifest and confirm the file.** Use `scripts/ai4i/manifest.py`
    (`build_manifest`, `write_manifest_csv`, `missing_provenance`) to record
    `id`, `file_name`, `file_type`, `title`, `url`, `accessed`, `notes`. Ask the
@@ -79,21 +81,33 @@ strings.
    figure carries a label, value, unit, source id, `as_of`, and `status`. Add
    `charts` as bar/line entries (for example a line chart of prices or moving
    average, bar chart of daily returns) with labels and values the same length,
-   `unit`, `source_id`, and `as_of`.
+   `unit`, `source_id`, and `as_of`. Pie is only for sourced part-of-whole data
+   (never a suggested allocation), and missing chart data is recorded as a gap,
+   never drawn empty or guessed. Optional concept `diagrams` must set
+   `hypothetical: true` and are labelled "مثال افتراضي"; never use them to imply
+   signals or real data.
 6. **Write neutral Egyptian Arabic explanations:** what each indicator measures,
    what the window shows, and what the data does not tell us (for example that
    past movement does not predict the future, or that the file has only closing
    prices and no volume). No signals, no comparisons that imply "better", no
    advice. Use `terms` to explain hard words in simple Egyptian Arabic.
-7. **Validate and render.** Validate with `scripts/ai4i/validate.py`, then run
-   `python scripts/render_report.py --data <workspace>/report.json --out <workspace>/report.pdf`.
-   The report starts and ends with the exact disclaimer from
+7. **Validate and build the report folder.** Validate with
+   `scripts/ai4i/validate.py`, then run
+   `python scripts/build_report.py --data <workspace>/report.json --workspace <workspace> --manifest <workspace>/manifest.csv`
+   (omit `--manifest` if there is none). It creates
+   `<workspace>/<report-name-date>/` with `report.json`, `manifest.csv`,
+   `html/index.html` (self-contained offline interactive Arabic RTL page with chart
+   details and show/hide series buttons), and `pdf/<report-name-date>.pdf` (static
+   PDF with the same charts), and prints the full folder, HTML, and PDF paths. The
+   report starts and ends with the exact disclaimer from
    `references/disclaimer.txt`. The renderer uses installed Chrome or Edge first;
-   ask the user before downloading Chromium. If rendering cannot run, deliver the
-   validated JSON with the reported error and render commands; never claim a PDF
-   exists unless the script wrote it.
-8. **Deliver** in simple Egyptian Arabic with the PDF (or validated JSON plus the
-   failure reason) and the data gaps summary.
+   ask the user before downloading Chromium. If rendering cannot run, the folder
+   still holds the validated `report.json`, `manifest.csv`, and working
+   `html/index.html`; give the exact error, name the folder, and give the
+   install/render commands. Never claim a PDF exists unless the script wrote it.
+8. **Deliver** in simple Egyptian Arabic, stating the **full folder path** printed
+   by the script, pointing to `html/index.html` and the PDF inside it (or the HTML
+   and exact PDF failure reason), with the data gaps summary.
 
 ## Knowledge and terms
 

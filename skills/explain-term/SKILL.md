@@ -60,7 +60,7 @@ file is English plus the required exact Arabic strings.
    user-supplied official list only (the `sharia-membership` skill). Never call an
    asset halal or haram.
 7. **Chat only.** `explain-term` replies in chat only. Do not produce, offer, or
-   render a report PDF.
+   render a report folder or PDF.
 
 ## Knowledge grounding
 

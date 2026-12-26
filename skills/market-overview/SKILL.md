@@ -1,15 +1,16 @@
 ---
 name: market-overview
-description: Builds a sourced Egyptian market or sector overview PDF in simple Egyptian Arabic. Use for "نظرة على السوق المصري", "قارن بين الذهب والشهادات والأسهم", sector overviews, neutral asset-class comparisons (stocks, gold, silver, certificates, funds), user-supplied market files, optional live CBE public pages, and manual news headlines as links. Flags missing, old, or conflicting data. Never gives advice; buy/sell questions get the exact refusal. Not for single-company deep dives or company-vs-company comparisons.
+description: Builds a sourced Egyptian market or sector overview report folder (interactive offline HTML + PDF) in simple Egyptian Arabic. Use for "نظرة على السوق المصري", "قارن بين الذهب والشهادات والأسهم", sector overviews, neutral asset-class comparisons (stocks, gold, silver, certificates, funds), user-supplied market files, optional live CBE public pages, and manual news headlines as links. Flags missing, old, or conflicting data. Never gives advice; buy/sell questions get the exact refusal. Not for single-company deep dives or company-vs-company comparisons.
 ---
 
 # Market overview
 
-Status: written, not tested (2026-12-23).
+Status: written; interactive report browser check tracked in Phase 13.
 
-Produces a validated, sourced Egyptian market or sector overview report as a PDF,
-in simple Egyptian Arabic. All replies to the end user are simple Egyptian Arabic;
-this file is English plus the required exact Arabic strings.
+Produces one report folder outside the repository with a validated, sourced
+interactive offline HTML page and a PDF, in simple Egyptian Arabic. All replies to
+the end user are simple Egyptian Arabic; this file is English plus the required
+exact Arabic strings.
 
 ## Hard rules (carried by every skill)
 
@@ -48,8 +49,9 @@ news summaries.
    where to put money, send only the exact refusal above and stop. Otherwise ask one
    short clarifying question only if the market/sector or asset classes are unclear.
 2. **Create a workspace outside the repository** (for example a session workspace
-   folder under the agent's temp directory). Never commit user files, fetched pages,
-   `manifest.csv`, `report.json`, or PDFs.
+   folder under the agent's temp directory). The final report goes in one subfolder
+   there created by `build_report.py`. Never commit user files, fetched pages,
+   `manifest.csv`, `report.json`, HTML pages, or PDFs.
 3. **Collect allowed sources.**
    - User files: record them in `manifest.csv` with `scripts/ai4i/manifest.py`
      (`build_manifest`, `write_manifest_csv`). Ask the user only for a missing source
@@ -98,23 +100,40 @@ news summaries.
    - For sector reports, cover profits, revenue, debts, and disclosures only from
      user-supplied files. For comparisons, present neutral dimensions side by side
      with no score, ranking, or recommendation language.
-7. **Validate and render the PDF.**
+   - `charts` supports bar, line, and pie charts; bar/line may give multiple
+     `series`. Pie is only for sourced positive part-of-whole values (at least two
+     parts) and never a suggested allocation. Each chart needs `source_id` and
+     `as_of`. If chart data is missing, record the gap instead of drawing an empty
+     or guessed chart; the report still shows a gap message.
+   - Optional `diagrams` are concept-only and must set `hypothetical: true` with
+     nodes and valid edges; each is labelled "مثال افتراضي". Never use a diagram
+     to imply real data or a recommendation.
+7. **Validate and build the report folder.**
    - Validate before use: `scripts/ai4i/validate.py` (`validate_sources`,
      `validate_figures`, `validate_report`, `data_gaps`). Reports carry the short
-     disclaimer at the very start and end.
+     disclaimer at the very start and end. `scripts/ai4i/charts.py` draws inline
+     SVG bar, line, and pie charts from supplied values only.
    - Write neutral explanatory `summary`, `sections`, `risks`, and `terms` in
      simple Egyptian Arabic. Describe what figures show and what they do not say;
      no score, no ranking, no buy/sell/hold language.
-   - Run `python scripts/render_report.py --data <workspace>/report.json --out <workspace>/report.pdf`.
-     `scripts/ai4i/charts.py` draws inline SVG bar/line charts from supplied labels
-     and values only.
+   - Run
+     `python scripts/build_report.py --data <workspace>/report.json --workspace <workspace> --manifest <workspace>/manifest.csv`
+     (omit `--manifest` if there is none). It creates
+     `<workspace>/<report-name-date>/` containing `report.json`, `manifest.csv`,
+     `html/index.html` (self-contained offline interactive Arabic RTL page with
+     chart details, show/hide series buttons, and clickable diagrams), and
+     `pdf/<report-name-date>.pdf` (static PDF with the same charts and diagram
+     details), and prints the full folder, HTML, and PDF paths.
    - If Playwright, an installed Chrome/Edge browser, or Chromium is unavailable,
-     ask the user before installing or downloading anything. Tell them the
-     validated `report.json` is ready and give the exact render/install commands.
-     Do not claim a PDF exists unless the script wrote it.
-8. **Deliver** the PDF (or validated JSON + failure reason) and mention the data
-   gaps in plain Arabic. Re-run the renderer after any change; never hand-edit
-   generated scripts, references, or assets.
+     ask the user before installing or downloading anything. Do not bypass, spoof
+     a browser, or claim a PDF exists unless the script wrote it. If the PDF step
+     fails, the folder still holds the validated `report.json`, `manifest.csv`,
+     and working `html/index.html`; report the exact error, name the folder, and
+     give the render/install commands.
+8. **Deliver** in simple Egyptian Arabic: state the **full folder path** printed by
+   the script, point to `html/index.html` and the PDF inside it (or the HTML and
+   exact PDF failure reason), and mention the data gaps. Re-run `build_report.py`
+   after any change; never hand-edit generated scripts, references, or assets.
 
 ## Knowledge and terms
 
@@ -137,5 +156,6 @@ Follow `references/knowledge-policy.md` for `terms[]` and any concept explanatio
 Relative to this skill's directory: `scripts/` (including `ai4i/`),
 `references/` (hard rules, refusal, disclaimer, data-source and knowledge
 policies, schemas, layout), `knowledge/` (shipped concept notes and index), and
-`assets/` (HTML/CSS template and fonts README). Generated copies come from `core/`
-at the repository root via `python scripts/sync_core.py`.
+`assets/` (static and interactive report templates, learn-business templates, and
+fonts). Generated copies come from `core/` at the repository root via
+`python scripts/sync_core.py`.
