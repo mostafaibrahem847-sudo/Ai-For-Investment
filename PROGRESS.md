@@ -1,9 +1,10 @@
 # Progress
 
-Status: Phase 7 agent testing in progress (2026-12-25). Phase 6 testing complete
-(2026-12-24); pytest 363 passed then, sync --check clean, sample PDF rendered and
-viewed. Earlier "written, not tested" notes are superseded by the results in
-Phases 6-7.
+Status: v0.2 in progress (2026-12-26). Phases 1-11 complete: pytest 431 passed,
+sync --check clean, sample PDF rendered and visually checked, learn-business quiz
+flow exercised in installed Edge via Playwright. Interactive-report browser check
+and screenshots, plus Phases 12-13, pending. Earlier "written, not tested" notes
+are superseded by the results in Phases 6-13.
 
 ## Phase 1 - Rules and wording
 
@@ -68,9 +69,9 @@ Phases 6-7.
 
 ## Phase 11 - Learn business series
 
-- [ ] 11.1 New skill `learn-business`, routed from the main router. Three levels: beginner, intermediate, advanced. Lessons start with: business model, revenue and cost, profit, cash flow, break-even, financial statements, debt, market and competition.
-- [ ] 11.2 Each lesson: short explanation, interactive diagram, hypothetical example, 3-5 quiz questions, further reading. Original content only, no copied book text, each lesson marked `needs-human-review`.
-- [ ] 11.3 Levels unlock by quiz score, with an option to skip. Save progress in the browser, and still work if storage is unavailable.
+- [x] 11.1 New skill `learn-business`, routed from the main router. Three levels: beginner, intermediate, advanced. Lessons start with: business model, revenue and cost, profit, cash flow, break-even, financial statements, debt, market and competition. (2026-12-26: `skills/learn-business/SKILL.md` + `curriculum.json` with 3 levels and 8 original lessons in that order; router table/description, routing fixture, `test_skill_rules.py`, and `test_routing.py` updated; `learn_business.py` validates levels, lessons, ids, edges, and quiz ranges before rendering.)
+- [x] 11.2 Each lesson: short explanation, interactive diagram, hypothetical example, 3-5 quiz questions, further reading. Original content only, no copied book text, each lesson marked `needs-human-review`. (2026-12-26: all 8 lessons have 2-paragraph explanation, clickable diagram nodes with details and edges, example labeled `مثال افتراضي`, 4 quiz questions with explanations, further reading names only, and `needs_human_review: true`; page shows `needs-human-review` on every lesson; no external URLs in the page; `tests/test_learn_business.py` checks structure, validation failures, offline/RTL markers.)
+- [x] 11.3 Levels unlock by quiz score, with an option to skip. Save progress in the browser, and still work if storage is unavailable. (2026-12-26: page JS `scoreQuiz` passes at >=70%; intermediate unlocks after all 3 beginner lessons pass, advanced after all 3 intermediate lessons pass; locked levels have a skip button; progress saved to `localStorage` under `ai4i-learn-business-v1` and filled from saved scores on reload; blocked storage shows a note and keeps working in memory. Playwright test in installed Edge exercised scoring, keyboard diagram activation, level unlocking, reload persistence, skip, incomplete-quiz prompt, and blocked-storage fallback; 431 passed; screenshot check still tracked in 13.2.)
 
 ## Phase 12 - Skills integration
 

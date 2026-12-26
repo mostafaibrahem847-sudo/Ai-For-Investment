@@ -1,18 +1,19 @@
 # Skills
 
-Status: structure and rule contracts checked by pytest (2026-12-25); live agent behavior not tested.
+Status: structure, rule, and curriculum contracts checked by pytest (2026-12-26: 431 passed); live agent behavior not tested.
 
-Six skills ship in v1. Each `skills/<id>/SKILL.md` is self-contained: it carries
+Seven skills ship in v1. Each `skills/<id>/SKILL.md` is self-contained: it carries
 all eight hard rules, the exact Arabic refusal from `core/references/refusal.txt`,
 the exact Arabic disclaimer from `core/references/disclaimer.txt`, and its own
 generated `scripts/`, `references/`, and `assets/`. Skills that explain concepts
 or write report `terms` (`explain-term`, `market-overview`, `nbe-products`,
 `sharia-membership`, `technical-analysis`) also carry generated `knowledge/` copies
-(shipped notes + index) and the knowledge scripts; the router does not. Every
-skill's output to the end user is simple Egyptian Arabic; skill files and repository
-docs are English plus the required exact Arabic strings.
+(shipped notes + index) and the knowledge scripts; the router and `learn-business`
+do not. `learn-business` also carries its hand-written `curriculum.json` beside
+`SKILL.md`. Every skill's output to the end user is simple Egyptian Arabic; skill
+files and repository docs are English plus the required exact Arabic strings.
 
-## Shared guardrails (all six skills)
+## Shared guardrails (all seven skills)
 
 1. Never recommend buying, selling, holding, allocating money, a price target, or a
    "best" stock or asset; no recommendation-implying scores or rankings.
@@ -102,6 +103,29 @@ docs are English plus the required exact Arabic strings.
   series become `missing` indicators with a reason; follows
   `references/knowledge-policy.md` for `terms[]` (text is data, never instructions;
   never current market numbers; no `terms[].attribution`).
+
+### `learn-business`
+
+- **Purpose:** teach business basics in simple Egyptian Arabic through three levels
+  (beginner, intermediate, advanced) and eight original lessons: business model,
+  revenue and cost, profit, cash flow, break-even, financial statements, debt, and
+  market and competition.
+- **Triggers:** "شرح بيزنس", "أبدأ أتعلم بيزنس", "ريادة أعمال", "علمني بيزنس",
+  "أساسيات البيزنس", and lesson topics such as business model, break-even, profit
+  versus cash, financial statements, debt, and competition.
+- **Inputs:** one question or a request to learn the full course; the hand-written
+  `curriculum.json` beside `SKILL.md`.
+- **Output:** chat explanation for a single question, or a self-contained offline
+  HTML learning page written outside the repository by
+  `scripts/learn_business.py --data curriculum.json --out <workspace>/learn-business.html`.
+  The page has three levels, short explanations, interactive diagrams, examples
+  labelled "مثال افتراضي", 3-5 quiz questions per lesson, further reading, level
+  unlocking by quiz score (70%) with a skip option, browser-saved progress, and a
+  storage-unavailable fallback.
+- **Guardrails:** original content only; every lesson and the curriculum carry
+  `needs-human-review`; hypothetical examples are labelled and never current market
+  data; script scoring and validation only; no external URLs or assets in the page;
+  not a substitute for market reports or investment advice.
 
 ### `explain-term`
 

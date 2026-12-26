@@ -1,0 +1,7 @@
+# PDF report and test dependencies.
+# Installed in a temporary venv outside the repo for the 2026-12-25 test run; ask the user before installing.
+# Install only after asking the user:
+#   python -m pip install -r requirements.txt
+#   python -m playwright install chromium   (only if no installed Chrome or Edge)
+playwright>=1.40
+pypdf>=4.0

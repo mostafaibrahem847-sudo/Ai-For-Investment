@@ -1,8 +1,8 @@
 # Architecture
 
-Status: unit/PDF tested (2026-12-25: pytest 364 passed, 3-page sample PDF visually checked). OpenCode plugin install/load tested with OpenCode 2.6.7 on 2026-12-25 (all six skills listed); Claude Code, Codex, and Pi installs and live LLM behavior are not verified here.
+Status: unit/PDF tested (2026-12-26: pytest 431 passed, learn-business quiz flow exercised in installed Edge via Playwright, 3-page sample PDF visually checked; interactive report browser check and screenshots tracked in Phase 13). OpenCode plugin install/load tested with OpenCode 2.6.7 on 2026-12-25; Claude Code, Codex, and Pi installs and live LLM behavior are not verified here.
 
-AI For Investment is one shared core plus six self-contained Agent Skills and thin
+AI For Investment is one shared core plus seven self-contained Agent Skills and thin
 per-agent packaging. Repository docs are English only. Reports and replies to end
 users are simple Egyptian Arabic.
 
@@ -11,11 +11,12 @@ users are simple Egyptian Arabic.
 ```text
 core/
   references/   hard rules, exact refusal + disclaimer, data policy, knowledge policy, schemas, layout
-  scripts/      ai4i/ package, cbe_fetch.py, render_report.py, build_report.py, knowledge.py, requirements.txt
+  scripts/      ai4i/ package, cbe_fetch.py, render_report.py, build_report.py, knowledge.py, learn_business.py, requirements.txt
   knowledge/    shipped concept notes (21) and generated index.json
-  assets/       report.html, report-interactive.{html,css,js}, report.css, fonts/ (Noto Naskh Arabic Regular/Bold + OFL.txt)
+  assets/       report.html, report-interactive.{html,css,js}, learn-business.{html,css,js}, report.css, fonts/ (Noto Naskh Arabic Regular/Bold + OFL.txt)
 skills/<id>/
   SKILL.md      hand-written skill instructions
+  curriculum.json  hand-written lessons for learn-business only
   references/   generated copy of core/references/
   scripts/      generated copy of core/scripts/
   assets/       generated copy of core/assets/
@@ -89,6 +90,11 @@ copies.
    `ai4i/report_package.py`) creates the full `<workspace>/<report-name-date>/`
    folder outside any git repository with `html/index.html`, `pdf/`,
    `report.json`, and `manifest.csv`, and prints the full folder path.
+9. **Learn business.** `core/scripts/learn_business.py`
+   validates `skills/learn-business/curriculum.json` and renders the offline RTL
+   learning page from `learn-business.{html,css,js}` assets outside any git
+   repository. Quiz scoring, level unlocking, and skipping run in the inline page
+   script; progress saves to `localStorage` with an in-session fallback.
 
 ## Python package boundaries
 
@@ -111,6 +117,8 @@ copies.
 - `build_report.py` - CLI wrapper around `report_package.build_report_package`; prints the full folder path.
 - `knowledge.py` - CLI wrapper around `ai4i.knowledge` (`build`, `build-notes`,
   `search`, `show`).
+- `learn_business.py` - curriculum validator and offline learning-page renderer
+  (writes outside git repositories); CLI `--data curriculum.json --out <workspace>/learn-business.html`.
 
 Core scripts use only the Python standard library. PDF conversion needs `playwright`
 and PDF tests use `pypdf`; both are listed in `core/scripts/requirements.txt` and
@@ -138,5 +146,5 @@ were installed in a temporary venv outside the repo for the 2026-12-25 test run
 Out-of-scope v2 items (single-company deep reports, company-vs-company comparisons,
 Saudi/UAE markets) should be added as new skills plus new validators/calculators,
 keeping the core rules, exact refusal/disclaimer strings, and the shared-core sync
-mechanism intact. The six skills v1 list and per-skill triggers are in
+mechanism intact. The seven skills v1 list and per-skill triggers are in
 `docs/skills.md`.

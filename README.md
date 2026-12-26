@@ -1,10 +1,10 @@
 # AI For Investment
 
-> **Status:** Phases 1-6 tested (2026-12-25: pytest 364 passed, sync check clean, sample PDF rendered with embedded Noto Naskh Arabic and visually checked). Phase 7.3 OpenCode install/load tested with OpenCode 2.6.7 (all six skills listed); Claude Code, Codex, and Pi installs, live CBE fetches, and live LLM behavior are not verified yet; see `PROGRESS.md`.
+> **Status:** v0.2 Phases 1-11 complete (2026-12-26: pytest 431 passed, sync check clean, sample PDF rendered with embedded Noto Naskh Arabic and visually checked). Phase 7.3 OpenCode install/load tested with OpenCode 2.6.7; Claude Code, Codex, and Pi installs, live CBE fetches, and live LLM behavior are not verified yet; see `PROGRESS.md`.
 
 Open-source Agent Skills that help people explore and understand the Egyptian market through sourced, plain Egyptian Arabic reports. **Analysis and education only - never investment advice.**
 
-- Works as a plugin package for **OpenCode**, **Claude Code**, **Codex**, and **Pi** from one shared set of six skills.
+- Works as a plugin package for **OpenCode**, **Claude Code**, **Codex**, and **Pi** from one shared set of seven skills.
 - Free and open source (MIT). Repository docs are English only; reports and replies to end users are simple Egyptian Arabic.
 - Every number needs a source, link, and date. Calculations are done by scripts, never by the model's mental math.
 - Missing, old, or conflicting data is shown clearly instead of being guessed or hidden.
@@ -19,6 +19,7 @@ Open-source Agent Skills that help people explore and understand the Egyptian ma
 | `sharia-membership` | Checks whether a stock is in the official EGX33 Shariah index using a user-supplied official list only. Not a fatwa; no private screening calculation. |
 | `technical-analysis` | Descriptive-only review of a user-supplied price history file with scripted indicators. No signals, no live prices. Produces a PDF. |
 | `explain-term` | Chat-only explanation of one term in Egyptian Arabic, grounded in 21 original shipped concept notes or an optional local Markdown library, with a clearly labelled hypothetical example. No PDF. |
+| `learn-business` | Three-level business basics course (8 original lessons: business model, revenue and cost, profit, cash flow, break-even, financial statements, debt, market and competition) with interactive diagrams, labelled hypothetical examples, quizzes, level unlock or skip, and saved progress in an offline HTML page. |
 
 Out of scope for v1: single-company deep reports, company-vs-company comparisons, Saudi/UAE markets, live single-stock prices, EGX automated access, listed EGX funds such as KASAB, non-NBE banks/funds, and manual news summaries.
 
@@ -31,7 +32,7 @@ plugin.json                Agent Plugins / Codex portable manifest
 package.json               Pi and OpenCode package manifest (exports adapters/opencode)
 core/                      single source: references, scripts, knowledge notes, report assets
 scripts/sync_core.py       copies core/ into skills (knowledge only to concept skills); --check verifies
-skills/                    six self-contained skills with generated copies
+skills/                    seven self-contained skills with generated copies (learn-business adds curriculum.json)
 adapters/opencode/         thin OpenCode skill registration adapter (exported from root package)
 tests/                     automated tests and synthetic fixtures
 docs/                      architecture, skills, knowledge, agent formats, sources, test plan
@@ -80,6 +81,16 @@ This creates `<workspace>/<report-name-date>/` containing `report.json`, `manife
 
 Contract and page layout: `core/references/report-schema.json` and `core/references/report-layout.md`. The renderer validates sources/figures, renders charts, applies the Arabic RTL template, and puts the fixed Arabic disclaimer at the start and end. If Playwright, installed Chrome/Edge, or Chromium is unavailable it asks before installing or downloading anything. `AI4I_CBE_FETCH=0` disables live CBE fetching; reports still work without it.
 
+## Learn business page
+
+`skills/learn-business/curriculum.json` holds the original Egyptian Arabic lessons, each marked `needs-human-review`. Render the self-contained offline learning page outside the repository:
+
+```powershell
+python skills/learn-business/scripts/learn_business.py --data skills/learn-business/curriculum.json --out <workspace>/learn-business.html
+```
+
+The page has three levels (beginner, intermediate, advanced), short explanations, clickable diagrams, examples labelled `مثال افتراضي`, 3-5 quiz questions per lesson, further reading, level unlocking at 70% or better on every previous-level quiz with a skip button, and browser-saved progress that falls back to in-session state when storage is blocked. It has no external URLs or assets.
+
 ## Knowledge notes and local library
 
 Five specialist skills that explain concepts or write report `terms` (`explain-term`, `market-overview`, `nbe-products`, `sharia-membership`, `technical-analysis`) carry 21 original Egyptian Arabic concept notes in `knowledge/` plus `scripts/knowledge.py`. The optional user library is Markdown only, lives at `~/.ai4i/library` (override `AI4I_LIBRARY_DIR`), indexes into `.ai4i-index/`, refuses paths inside git repositories, and is never committed.
@@ -100,7 +111,7 @@ The manifests and entry points are written from the official docs listed in `doc
   ```powershell
   opencode plugin add "github:mostafaibrahem847-sudo/Ai-For-Investment#main"
   ```
-  The adapter registers the six `skills/<id>/SKILL.md` files through `ctx.skill.transform`; the installed plugin reported active and all six skills were listed. Alternatives also tested: a local package copy under `.opencode/plugins/ai-for-investment/` in a project folder, or `"plugins": ["<repo>/adapters/opencode"]` from a repository checkout.
+  The adapter registers the seven `skills/<id>/SKILL.md` files through `ctx.skill.transform`; the installed plugin reported active and all skills were listed. Alternatives also tested: a local package copy under `.opencode/plugins/ai-for-investment/` in a project folder, or `"plugins": ["<repo>/adapters/opencode"]` from a repository checkout.
 - **Claude Code** (not tested): load the checkout for one session with `claude --plugin-dir .`, or validate the manifest with `claude plugin validate .`. The root `CLAUDE.md` warning is expected. A marketplace entry is not included in v1.
 - **Codex / Agent Plugins** (not tested): the root `plugin.json` is the portable manifest and `skills/` is the fixed discovery directory. A local marketplace entry and install test are still pending; see `docs/agent-formats.md`.
 - **Pi** (not tested): `package.json` declares `pi-package` and `pi.skills: ["./skills"]`. Expected local install: `pi install .` or `pi install git:github.com/mostafaibrahem847-sudo/Ai-For-Investment`.
@@ -113,7 +124,7 @@ python -m pytest -q
 python -m pytest -q tests/test_pdf.py
 ```
 
-Test coverage is described in `docs/test-plan.md`, including the 20+ Arabic advice-refusal traps, routing cases, skill-rule checks, core sync (including knowledge files shipping only to concept skills), data validation/conflict tests, CBE fetch tests (fake openers only), synthetic knowledge-library tests, and the PDF test. The suite passed on 2026-12-25 (364 passed) and the sample PDF was visually checked on 2026-12-24 and page 2 again on 2026-12-25; after any template, chart, or font change, re-render and inspect Arabic shaping, RTL direction, tables, and charts by eye.
+Test coverage is described in `docs/test-plan.md`, including the 20+ Arabic advice-refusal traps, routing cases, skill-rule checks, core sync (including knowledge files shipping only to concept skills), data validation/conflict tests, CBE fetch tests (fake openers only), synthetic knowledge-library tests, interactive report tests, the learn-business quiz/browser tests, and the PDF test. The suite passed on 2026-12-26 (431 passed) and the sample PDF was visually checked on 2026-12-24 and page 2 again on 2026-12-25; after any template, chart, or font change, re-render and inspect Arabic shaping, RTL direction, tables, and charts by eye.
 
 ## Data-source policy
 

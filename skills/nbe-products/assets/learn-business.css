@@ -1,0 +1,340 @@
+/* AI For Investment - self-contained business learning page styles.
+   No external resources; mobile-first, RTL, keyboard focus styles included. */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 18px;
+  background: #f1f5f9;
+  color: #0f172a;
+  font-family: "Segoe UI", Tahoma, "Noto Naskh Arabic", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.85;
+}
+
+.learn-header,
+.learn-footer,
+.level {
+  margin-bottom: 18px;
+  padding: 16px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.brand-line {
+  margin: 0 0 6px;
+  color: #475569;
+  font-size: 13px;
+}
+
+.disclaimer {
+  margin: 0 0 10px;
+  padding: 8px 10px;
+  border: 1px solid #fde68a;
+  border-radius: 6px;
+  background: #fffbeb;
+  color: #78350f;
+  font-size: 13px;
+}
+
+.learn-title {
+  margin: 8px 0;
+  font-size: 28px;
+  line-height: 1.4;
+}
+
+.lead {
+  margin: 0 0 8px;
+}
+
+.review-note,
+.pass-note,
+.storage-note {
+  margin: 8px 0 0;
+  padding: 8px 10px;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.review-note {
+  border: 1px dashed #94a3b8;
+  background: #f8fafc;
+  color: #334155;
+}
+
+.pass-note {
+  border: 1px solid #bfdbfe;
+  background: #eff6ff;
+  color: #1e3a8a;
+}
+
+.storage-note {
+  border: 1px solid #fcd34d;
+  background: #fffbeb;
+  color: #78350f;
+}
+
+.level[hidden],
+.level-body[hidden],
+.level-lock[hidden] {
+  display: none;
+}
+
+.level-head h2 {
+  margin: 0 0 4px;
+  font-size: 22px;
+}
+
+.level-head p {
+  margin: 0 0 10px;
+  color: #334155;
+}
+
+.level-lock {
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #f8fafc;
+}
+
+.level-lock p {
+  margin: 0 0 8px;
+}
+
+.lesson {
+  margin: 0 0 18px;
+  padding: 14px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #ffffff;
+}
+
+.lesson h3 {
+  margin: 0 0 4px;
+  font-size: 20px;
+}
+
+.lesson h4 {
+  margin: 14px 0 6px;
+  font-size: 16px;
+}
+
+.review-badge {
+  display: inline-block;
+  margin: 0 0 8px;
+  padding: 2px 8px;
+  border: 1px solid #94a3b8;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #334155;
+  font-size: 12px;
+}
+
+.lesson.is-passed .review-badge {
+  border-color: #0f766e;
+  background: #ecfdf5;
+  color: #115e59;
+}
+
+.explanation p {
+  margin: 0 0 8px;
+}
+
+.lesson-diagram {
+  margin: 12px 0;
+  padding: 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #f8fafc;
+}
+
+.diagram-title {
+  margin: 0 0 8px;
+  font-size: 15px;
+}
+
+.hypothetical {
+  display: inline-block;
+  padding: 1px 8px;
+  border: 1px solid #d97706;
+  border-radius: 999px;
+  background: #fffbeb;
+  color: #78350f;
+  font-size: 12px;
+  vertical-align: middle;
+}
+
+.diagram-nodes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.diagram-node {
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid #1f4e79;
+  border-radius: 8px;
+  background: #eff6ff;
+  color: #0f172a;
+  font: inherit;
+  cursor: pointer;
+}
+
+.diagram-detail {
+  min-height: 2.8em;
+  margin: 8px 0;
+  padding: 8px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 14px;
+}
+
+.diagram-edges {
+  margin: 8px 0 0;
+  padding-right: 22px;
+  color: #334155;
+  font-size: 14px;
+}
+
+.lesson-example {
+  margin: 12px 0;
+  padding: 10px 12px;
+  border: 1px solid #fde68a;
+  border-radius: 8px;
+  background: #fffbeb;
+}
+
+.lesson-example h4 {
+  margin-top: 0;
+}
+
+.lesson-example p {
+  margin: 0;
+}
+
+.lesson-quiz {
+  margin: 12px 0;
+  padding: 10px 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: #f8fafc;
+}
+
+.lesson-quiz h4 {
+  margin-top: 0;
+}
+
+.quiz-question {
+  margin: 0 0 12px;
+  padding: 8px 10px;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  background: #ffffff;
+}
+
+.quiz-question legend {
+  padding: 0 4px;
+  font-weight: 700;
+}
+
+.quiz-option {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  min-height: 44px;
+  padding: 6px 4px;
+  cursor: pointer;
+}
+
+.quiz-option input {
+  margin-top: 7px;
+  width: 18px;
+  height: 18px;
+  flex: 0 0 auto;
+}
+
+.quiz-explanation {
+  margin: 6px 0 0;
+  padding: 6px 8px;
+  border-right: 3px solid #94a3b8;
+  background: #f8fafc;
+  color: #334155;
+  font-size: 14px;
+}
+
+.quiz-submit,
+.skip-button {
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid #1f4e79;
+  border-radius: 8px;
+  background: #1f4e79;
+  color: #ffffff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.skip-button {
+  background: #ffffff;
+  color: #1f4e79;
+}
+
+.quiz-result {
+  min-height: 1.8em;
+  margin: 8px 0 0;
+  font-weight: 700;
+}
+
+.quiz-result[data-status="passed"] {
+  color: #115e59;
+}
+
+.quiz-result[data-status="retry"] {
+  color: #9a3412;
+}
+
+.further-reading ul {
+  margin: 4px 0 0;
+  padding-right: 22px;
+  color: #334155;
+  font-size: 14px;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid #d97706;
+  outline-offset: 2px;
+}
+
+@media (max-width: 600px) {
+  body {
+    padding: 10px;
+    font-size: 15px;
+  }
+
+  .learn-header,
+  .learn-footer,
+  .level,
+  .lesson {
+    padding: 12px;
+  }
+
+  .learn-title {
+    font-size: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+  }
+}

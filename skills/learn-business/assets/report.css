@@ -1,0 +1,222 @@
+/* AI For Investment - Arabic RTL print report stylesheet.
+   Status: rendered and visually checked in the sample PDF (2026-12-24; re-checked 2026-12-25).
+   Palette is neutral (slate/navy on white, amber disclaimer). No buy/sell colors. */
+
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  direction: rtl;
+  lang: ar;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  color: #0f172a;
+  background: #ffffff;
+  font-family: "AI4I Arabic", "Noto Naskh Arabic", "Segoe UI", Tahoma, sans-serif;
+  font-size: 11.5pt;
+  line-height: 1.75;
+  overflow-wrap: anywhere;
+}
+
+.report-header {
+  padding: 0 0 14px;
+  border-bottom: 2px solid #1f4e79;
+  margin-bottom: 18px;
+}
+
+.brand-line {
+  margin: 0 0 6px;
+  color: #475569;
+  font-size: 9.5pt;
+  letter-spacing: 0.02em;
+}
+
+.report-title {
+  margin: 4px 0 6px;
+  color: #1f4e79;
+  font-size: 21pt;
+  line-height: 1.35;
+}
+
+.report-date {
+  margin: 0;
+  color: #334155;
+  font-size: 10.5pt;
+}
+
+.disclaimer {
+  margin: 0 0 12px;
+  padding: 9px 12px;
+  background: #fffbeb;
+  border: 1px solid #d97706;
+  border-radius: 6px;
+  color: #451a03;
+  font-size: 10.5pt;
+  line-height: 1.7;
+}
+
+.disclaimer-top {
+  margin-bottom: 12px;
+}
+
+.disclaimer-bottom {
+  margin-top: 0;
+  margin-bottom: 8px;
+}
+
+.report-footer {
+  margin-top: 22px;
+  padding-top: 12px;
+  border-top: 1px solid #cbd5e1;
+}
+
+h2 {
+  margin: 22px 0 8px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid #cbd5e1;
+  color: #1f4e79;
+  font-size: 14.5pt;
+  line-height: 1.4;
+  break-after: avoid;
+}
+
+section {
+  margin-bottom: 14px;
+}
+
+p {
+  margin: 0 0 8px;
+}
+
+ul {
+  margin: 0 0 10px;
+  padding-right: 20px;
+  padding-left: 0;
+}
+
+li {
+  margin-bottom: 4px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 6px 0 14px;
+  font-size: 10pt;
+  line-height: 1.6;
+}
+
+th,
+td {
+  padding: 6px 8px;
+  border: 1px solid #cbd5e1;
+  text-align: right;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+
+th {
+  background: #f1f5f9;
+  color: #0f172a;
+  font-weight: 700;
+}
+
+tr {
+  break-inside: avoid;
+}
+
+thead {
+  display: table-header-group;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  direction: ltr;
+  text-align: right;
+  unicode-bidi: embed;
+}
+
+.date {
+  white-space: nowrap;
+  direction: ltr;
+  unicode-bidi: embed;
+}
+
+.url-cell,
+a {
+  color: #1f4e79;
+  text-decoration: underline;
+  direction: ltr;
+  unicode-bidi: embed;
+}
+
+.status {
+  display: inline-block;
+  padding: 1px 8px;
+  border: 1px solid #94a3b8;
+  border-radius: 999px;
+  background: #f8fafc;
+  color: #1e293b;
+  font-size: 9pt;
+  white-space: nowrap;
+}
+
+.status-old,
+.status-conflict {
+  border-color: #d97706;
+  background: #fffbeb;
+  color: #78350f;
+}
+
+.status-missing {
+  border-style: dashed;
+  color: #475569;
+}
+
+.status-detail {
+  display: block;
+  margin-top: 3px;
+  color: #475569;
+  font-size: 9pt;
+  line-height: 1.5;
+}
+
+figure.chart {
+  margin: 0 0 16px;
+  padding: 10px;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  break-inside: avoid;
+}
+
+figure.chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  direction: ltr;
+}
+
+figcaption {
+  margin-top: 8px;
+  color: #334155;
+  font-size: 9.5pt;
+  line-height: 1.6;
+}
+
+@media screen {
+  body {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 24px;
+  }
+}

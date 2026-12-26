@@ -1,6 +1,6 @@
 # AI For Investment
 
-> **Status:** Phases 1-6 tested (2026-12-25: pytest 364 passed, sync check clean, sample PDF rendered and visually checked). Phase 7 agent testing is in progress; agent installs and live LLM behavior are not verified yet.
+> **Status:** v0.2 in progress; Phases 1-11 complete (2026-12-26: pytest 431 passed, sync check clean, sample PDF visually checked, learn-business quiz flow exercised in installed Edge via Playwright). Phases 12-13 pending; see `PROGRESS.md`. Agent installs for Claude Code, Codex, and Pi and live LLM behavior are not verified yet.
 
 Open-source Agent Skills plugin for OpenCode, Claude Code, Codex, and Pi that helps people explore and understand the Egyptian market. Analysis and education only - never investment advice.
 
@@ -13,7 +13,7 @@ Open-source Agent Skills plugin for OpenCode, Claude Code, Codex, and Pi that he
 
 ## Structure
 
-- `skills/<id>/SKILL.md` - six self-contained skills, including the `ai-for-investment` router. Each skill carries generated `scripts/`, `references/`, and `assets/` copies of `core/`. Skills that explain concepts or write report `terms` (`explain-term`, `market-overview`, `nbe-products`, `sharia-membership`, `technical-analysis`) also carry generated `knowledge/` and the knowledge scripts; the router does not.
+- `skills/<id>/SKILL.md` - seven self-contained skills, including the `ai-for-investment` router and the `learn-business` course. Each skill carries generated `scripts/`, `references/`, and `assets/` copies of `core/`. Skills that explain concepts or write report `terms` (`explain-term`, `market-overview`, `nbe-products`, `sharia-membership`, `technical-analysis`) also carry generated `knowledge/` and the knowledge scripts; the router and `learn-business` do not. `learn-business` has its own hand-written `curriculum.json` beside `SKILL.md`.
 - `core/` - single source for shared rules, references, scripts, knowledge notes, report templates, and fonts. Not loaded by agents directly.
 - `scripts/sync_core.py` - copies `core/` into skills, routing knowledge files only to concept-explaining skills. `--check` verifies the copies.
 - `adapters/` - thin per-agent code. Manifests live at the root: `plugin.json`, `.claude-plugin/plugin.json`, `package.json`.
@@ -59,6 +59,7 @@ Every skill carries all of these rules in its own `SKILL.md`, including the exac
 - `core/scripts/ai4i/report_package.py` + `core/scripts/build_report.py` - builds `<workspace>/<report-name-date>/` outside any git repo with `html/index.html`, `pdf/`, `report.json`, and `manifest.csv`; prints the full folder path.
 - `core/scripts/cbe_fetch.py` - conditional live CBE fetcher; one URL per call, `robots.txt` checked live, no cache.
 - `core/scripts/ai4i/knowledge.py` + `core/scripts/knowledge.py` - build/search/show shipped notes and an optional local Markdown library; refuse library paths inside git repositories.
+- `core/scripts/learn_business.py` - validates `curriculum.json` and renders the offline interactive learn-business HTML page outside any git repository.
 
 Runtime data contract: `core/references/report-schema.json`, `core/references/manifest-schema.json`, `core/references/report-layout.md`, `core/references/knowledge-policy.md`.
 
@@ -74,6 +75,9 @@ python core/scripts/knowledge.py build-notes
 python scripts/knowledge.py search "<term>" --limit 5
 python scripts/knowledge.py show <book_id> --section 0
 python scripts/knowledge.py build   # optional ~/.ai4i/library or AI4I_LIBRARY_DIR
+
+# Learn business page (curriculum.json lives beside the skill's SKILL.md)
+python skills/learn-business/scripts/learn_business.py --data skills/learn-business/curriculum.json --out <workspace>/learn-business.html
 
 # Tests
 python -m pip install pytest

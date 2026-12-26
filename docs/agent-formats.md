@@ -1,11 +1,12 @@
 # Agent formats and packaging
 
-Status: format research notes; Python suite passes (2026-12-25) and the OpenCode
-plugin install/load path was tested with OpenCode 2.6.7 on 2026-12-25 (all six
-skills listed). Claude Code, Codex, and Pi installations and format validators
-were not run for this revision. This page records the official documentation the
-manifests and entry points were written from. Verify current docs before
-publishing.
+Status: format research notes; Python suite passes (2026-12-26: 431 passed) and the OpenCode
+plugin install/load path was tested with OpenCode 2.6.7 on 2026-12-25 (all skills
+then shipped, six; `learn-business` was added in Phase 11 and has not been
+re-installed in OpenCode yet). Claude Code, Codex, and Pi installations and format
+validators were not run for this revision. This page records the official
+documentation the manifests and entry points were written from. Verify current
+docs before publishing.
 
 ## Shared format: Agent Skills
 
@@ -20,8 +21,9 @@ body. Per the Agent Skills specification:
   files live beside `SKILL.md` (our generated `scripts/`, `references/`, `assets/`,
   plus `knowledge/` on concept-explaining and report-term skills).
 
-Our six skill ids (`ai-for-investment`, `market-overview`, `nbe-products`,
-`sharia-membership`, `technical-analysis`, `explain-term`) follow those rules.
+Our seven skill ids (`ai-for-investment`, `market-overview`, `nbe-products`,
+`sharia-membership`, `technical-analysis`, `explain-term`, `learn-business`)
+follow those rules.
 
 Source: <https://agentskills.io/specification>.
 

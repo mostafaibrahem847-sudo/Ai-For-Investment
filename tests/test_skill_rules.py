@@ -1,4 +1,4 @@
-"""Skill-rule contract tests for all six skills.
+"""Skill-rule contract tests for all seven skills.
 
 Status: pytest passing (2026-12-25).
 
@@ -20,6 +20,7 @@ REFERENCES = REPO / "core" / "references"
 EXPECTED_SKILLS = [
     "ai-for-investment",
     "explain-term",
+    "learn-business",
     "market-overview",
     "nbe-products",
     "sharia-membership",
@@ -73,7 +74,7 @@ def skill_files() -> list[Path]:
     return sorted(SKILLS_DIR.glob("*/SKILL.md"))
 
 
-def test_skill_directories_match_expected_six():
+def test_skill_directories_match_expected_skills():
     found = sorted(path.parent.name for path in skill_files())
     assert found == EXPECTED_SKILLS
 
@@ -143,6 +144,7 @@ def test_router_puts_refusal_before_routing():
         "sharia-membership",
         "technical-analysis",
         "explain-term",
+        "learn-business",
     ):
         assert specialist in text
     assert "Out of scope" in text

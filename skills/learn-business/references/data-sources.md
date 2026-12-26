@@ -1,0 +1,45 @@
+# Data-source policy
+
+Status: policy written; fetcher rules unit-tested with fake openers. One live CBE request on 2026-12-25 returned a "Request Rejected" WAF page with HTTP 200; the fetcher now detects and refuses it. No block was bypassed and no live data was obtained.
+
+This is the reference copy carried by every skill. The full audit, links, and observed responses are in `docs/data-sources.md`.
+
+## Allowed in v1
+
+| Source | How it is used | Limits |
+| --- | --- | --- |
+| User-supplied files (PDF, screenshot, pasted text, CSV) | Optional. Extract proposed values with `scripts/ai4i/extract.py`, show them, and use only values the user confirms. | Unreadable values stay empty. User files stay in the session workspace outside the repository. |
+| Central Bank of Egypt (CBE) public pages | Live fetch only when the user explicitly asks for CBE data. A market-overview request counts as a request for CBE unless the user opts out. Run `python scripts/cbe_fetch.py <https://www.cbe.org.eg/...>` one URL per call. | `robots.txt` is checked live; WAF rejection pages (for example `Request Rejected`) are treated as blocked; no crawling, no caching, no disk writes, no `/sitecore`; cite "Central Bank of Egypt" with the URL and fetch date. Disable with `AI4I_CBE_FETCH=0`. |
+| News headlines | Manual text and links supplied or quoted by the user only. | No automated news scraping. |
+
+## Off in v1
+
+- **EGX automated access:** off until written permission. No scraping, no bypassing the WAF challenge, no BFF endpoints, no caching, no redistribution, no live single-stock price.
+- **NBE automated access:** user-supplied files only. NBE funds only, never the whole market; MCDR is dropped; listed EGX funds such as KASAB are out of scope.
+- **FRA automated access:** user-supplied files only.
+- **Sharia membership data:** official EGX33 membership from a user-supplied official list only, with list date and link. No screening calculation of our own; say it is not a fatwa. Never call a stock halal or haram.
+- **Unofficial price sources:** no Yahoo, Stooq, Gold API, Mubasher, or similar sources for prices, gold, silver, or funds.
+- **Committed data:** never commit fetched data or user files; keep workspaces and generated PDFs outside the repository.
+
+## Confirmation flow for user files
+
+1. Build `manifest.csv` with `scripts/ai4i/manifest.py`: `id`, `file_name`, `file_type`, `title`, `url`, `accessed`, `notes`.
+2. Ask the user only for a missing source link or date that cannot be inferred from the file.
+3. Extract proposals with `scripts/ai4i/extract.py`, show the proposed values, and confirm them before any calculation.
+4. Never invent, estimate, or silently fill a missing number. Flag missing, old, or conflicting data next to the number and in the data gaps section.
+
+## When a source is blocked or unavailable
+
+Never bypass a block, spoof a browser, solve a challenge, or retry a blocked URL.
+
+- **Blocked CBE page** (a `Request Rejected` WAF page, `robots.txt` disallow, or an
+  HTTP 403/429 error): state clearly in the report's summary or a section, and in
+  the data gaps, that the CBE page was blocked, with the page link and the exact
+  error. Record the affected figures as `missing` with the block reason. In the
+  reply, ask the user for a CBE file or pasted text: give the page link and say
+  what to copy (the section, table, or figure with its date, or a saved page
+  PDF/screenshot), then extract and confirm the supplied values as usual.
+- **Other blocked or unavailable sources:** continue the rest of the report and
+  record the affected figure as `missing` with its reason (for example, "CBE
+  robots.txt disallows this URL"). Offer the user the option to supply the file or
+  page text instead. Never bypass the block.

@@ -22,6 +22,7 @@ SPECIALISTS = {
     "sharia-membership",
     "technical-analysis",
     "explain-term",
+    "learn-business",
 }
 
 

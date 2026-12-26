@@ -1,11 +1,11 @@
 ---
 name: ai-for-investment
-description: Router for the AI For Investment skills for the Egyptian market. Use for any question about investing in Egypt, the EGX, NBE certificates or funds, CBE data, EGX33 Sharia membership, technical analysis of a user-supplied price file, or explaining a financial term - including "نظرة على السوق", "شهادات البنك الأهلي", "هل السهم في EGX33", "حلل ملف الأسعار", and "اشرحلي مصطلح". Answers "should I buy / sell / hold / where do I put my money" in any wording only with the exact Arabic refusal, then stops. Routes market or sector overviews, NBE-only products, EGX33 membership checks, descriptive technical analysis, and term explanations to the right skill. Analysis and education only, never investment advice.
+description: Router for the AI For Investment skills for the Egyptian market. Use for any question about investing in Egypt, the EGX, NBE certificates or funds, CBE data, EGX33 Sharia membership, technical analysis of a user-supplied price file, explaining a financial term, or learning business basics - including "نظرة على السوق", "شهادات البنك الأهلي", "هل السهم في EGX33", "حلل ملف الأسعار", "اشرحلي مصطلح", "شرح بيزنس", "أبدأ أتعلم بيزنس", "ريادة أعمال", and "علمني أساسيات البيزنس". Answers "should I buy / sell / hold / where do I put my money" in any wording only with the exact Arabic refusal, then stops. Routes market or sector overviews, NBE-only products, EGX33 membership checks, descriptive technical analysis, term explanations, and business lessons to the right skill. Analysis and education only, never investment advice.
 ---
 
 # AI For Investment - router
 
-Status: written, not tested (2026-12-23).
+Status: written, tested by rule checks (2026-12-26).
 
 This is the entry skill. It answers the user's message itself when the request is
 an advice request, otherwise it routes the request to one specialist skill in this
@@ -43,14 +43,15 @@ Repository docs and skill files are English plus the required exact Arabic strin
 | Whether a stock is in the official EGX33 Sharia index using a user-supplied official list | `sharia-membership` |
 | Descriptive review of a user-supplied price-history file with scripted indicators | `technical-analysis` |
 | Plain explanation of one financial term with a clearly labelled hypothetical example | `explain-term` |
+| Business basics lessons (business model, revenue and cost, profit, cash flow, break-even, financial statements, debt, market and competition), three levels with diagrams, quizzes, and an offline learning page | `learn-business` |
 
 3. **Ask one or two short questions before a report.** When the request will lead
    to a report or specialist analysis, ask one or two short questions in simple
    Egyptian Arabic about the user's level (مبتدئ / متوسط / خبير) and what interests
    them most, then pass the answers to the specialist to set depth and focus. Do
-   not ask these questions before an advice refusal or a simple term explanation,
-   and never ask for personal financial details. If the user declines, continue
-   without the answers.
+   not ask these questions before an advice refusal, a simple term explanation,
+   or a business lesson, and never ask for personal financial details. If the user
+   declines, continue without the answers.
 4. If the request is outside v1 scope, say so briefly in simple Egyptian Arabic and name what v1 covers. Out of scope: single-company deep reports, company-vs-company comparisons, Saudi/UAE markets, live single-stock prices, EGX automated access, listed EGX funds such as KASAB, non-NBE banks and funds, and manual news summaries.
 5. If the intent is ambiguous, ask one short clarifying question in simple Egyptian Arabic. Do not ask for personal financial details.
 
@@ -63,7 +64,7 @@ Repository docs and skill files are English plus the required exact Arabic strin
 - News: manual headlines and links only.
 - Sharia: official EGX33 membership from a user-supplied official list only. Never call anything halal or haram and never issue a fatwa.
 - User files (PDF, screenshot, pasted text, CSV) are optional. Extract proposals, show them, and use only values the user confirms.
-- Session workspace and generated PDFs stay outside the repository.
+- Session workspace, generated PDFs, report folders, and learning pages stay outside the repository.
 
 ## Self-contained skill files
 
