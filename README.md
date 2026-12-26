@@ -76,7 +76,7 @@ Skills build a validated `report.json` in a session workspace outside this repos
 python scripts/build_report.py --data report.json --workspace <workspace> [--manifest manifest.csv] [--name name]
 ```
 
-This creates `<workspace>/<report-name-date>/` containing `report.json`, `manifest.csv`, `html/index.html`, and `pdf/<report-name-date>.pdf`, and prints the full folder path. Default workspace is `AI4I_WORKSPACE` or `~/.ai4i/reports`; a workspace inside any git repository is refused. To render only a PDF, use `python scripts/render_report.py --data report.json --out report.pdf`.
+This creates `<workspace>/<report-name-date>/` containing `report.json`, `manifest.csv`, `html/index.html` (self-contained offline interactive Arabic RTL page with hover/click/keyboard chart details, show/hide series buttons, and clickable hypothetical diagrams), and `pdf/<report-name-date>.pdf` (static, with the same charts and diagram details), and prints the full folder path. Pie charts require sourced positive part-of-whole values and reject allocation wording; no chart data shows a gap message instead of an empty chart. Default workspace is `AI4I_WORKSPACE` or `~/.ai4i/reports`; a workspace inside any git repository is refused. To render only a PDF, use `python scripts/render_report.py --data report.json --out report.pdf`.
 
 Contract and page layout: `core/references/report-schema.json` and `core/references/report-layout.md`. The renderer validates sources/figures, renders charts, applies the Arabic RTL template, and puts the fixed Arabic disclaimer at the start and end. If Playwright, installed Chrome/Edge, or Chromium is unavailable it asks before installing or downloading anything. `AI4I_CBE_FETCH=0` disables live CBE fetching; reports still work without it.
 

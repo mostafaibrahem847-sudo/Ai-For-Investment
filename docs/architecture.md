@@ -13,7 +13,7 @@ core/
   references/   hard rules, exact refusal + disclaimer, data policy, knowledge policy, schemas, layout
   scripts/      ai4i/ package, cbe_fetch.py, render_report.py, build_report.py, knowledge.py, requirements.txt
   knowledge/    shipped concept notes (21) and generated index.json
-  assets/       report.html, report.css, fonts/ (Noto Naskh Arabic Regular/Bold + OFL.txt)
+  assets/       report.html, report-interactive.{html,css,js}, report.css, fonts/ (Noto Naskh Arabic Regular/Bold + OFL.txt)
 skills/<id>/
   SKILL.md      hand-written skill instructions
   references/   generated copy of core/references/
@@ -77,16 +77,18 @@ copies.
    optional user-owned Markdown library outside the repo, treating all book/note
    text as untrusted data and never as current market data. Report `terms[]` stays
    `{term, explanation}` with no `attribution` field in v1.
-8. **Render.** `ai4i/report.py` renders escaped Arabic RTL HTML from
-   `core/assets/report.html` and `report.css`, draws inline SVG charts with
-   `ai4i/charts.py`, and puts the disclaimer from `disclaimer.txt` at the very
-   start and very end. `render_pdf` converts the HTML through Playwright using an
-   installed Chrome or Edge first (and asks before downloading Chromium).
-   `core/scripts/render_report.py` renders a PDF to an explicit path.
-   `core/scripts/build_report.py` (via `ai4i/report_package.py`) creates the
-   full `<workspace>/<report-name-date>/` folder outside any git repository
-   with `html/index.html`, `pdf/`, `report.json`, and `manifest.csv`, and prints
-   the full folder path.
+8. **Render.** `ai4i/report.py` renders escaped Arabic RTL HTML: static
+   `report.html` + `report.css` for PDF, and self-contained offline
+   `report-interactive.html` + inline CSS/JS for `html/index.html`. Inline SVG
+   bar, line, and pie charts (single or multi-series) come from `ai4i/charts.py`;
+   optional concept diagrams must be marked `hypothetical: true`. The disclaimer
+   from `disclaimer.txt` is at the very start and very end. `render_pdf`
+   converts the static HTML through Playwright using an installed Chrome or Edge
+   first (and asks before downloading Chromium). `core/scripts/render_report.py`
+   renders a PDF to an explicit path. `core/scripts/build_report.py` (via
+   `ai4i/report_package.py`) creates the full `<workspace>/<report-name-date>/`
+   folder outside any git repository with `html/index.html`, `pdf/`,
+   `report.json`, and `manifest.csv`, and prints the full folder path.
 
 ## Python package boundaries
 
@@ -98,10 +100,10 @@ copies.
 - `ai4i/knowledge.py` - local Markdown knowledge library and shipped concept notes;
   build/search/show; refuses library paths inside git repositories; treats text as
   data, never instructions. `knowledge.py` is its CLI.
-- `ai4i/report.py` - report-level validation, HTML escaping, full HTML document,
-  optional PDF conversion. `css` and `$content` are value-substituted after the
-  template is parsed, so CSS or data containing `$` is safe. Only the template is
-  a `string.Template`.
+- `ai4i/report.py` - report-level validation, HTML escaping, static PDF HTML and
+  interactive offline HTML documents, optional PDF conversion. `css`, `script`,
+  and `$content` are value-substituted after the template is parsed, so CSS or
+  data containing `$` is safe. Only the template is a `string.Template`.
 - `cbe_fetch.py` - conditional live CBE fetch; one URL per call; live `robots.txt`
   check; no cache; disabled by `AI4I_CBE_FETCH=0`; refuses non-CBE hosts.
 - `render_report.py` - CLI wrapper around `report.render_report_file`.

@@ -14,6 +14,7 @@ from ai4i.charts import (
     ChartError,
     bar_chart_svg,
     line_chart_svg,
+    pie_chart_svg,
 )
 
 
@@ -162,3 +163,122 @@ def test_empty_title_omits_heading_text():
     texts = [node.text for node in root.iter() if node.tag.endswith("text")]
     assert "أ" in texts
     assert not any(text and "(" in text for text in texts)
+
+
+def test_pie_chart_draws_slices_with_labels_and_values():
+    markup = pie_chart_svg(
+        ["أول", "تاني", "تالت"],
+        [50, 30, 20],
+        title="توزيع",
+        unit="في المية",
+    )
+    root = parse_svg(markup)
+    assert root.attrib["viewBox"] == "0 0 640 320"
+    paths = [node for node in root.iter() if node.tag.endswith("path")]
+    assert len(paths) == 3
+    assert [node.attrib["data-label"] for node in paths] == ["أول", "تاني", "تالت"]
+    assert [node.attrib["data-series"] for node in paths] == ["0", "1", "2"]
+    assert len({node.attrib["fill"] for node in paths}) == 3
+    text = all_text(markup)
+    for expected in ("توزيع (في المية)", "50", "30", "20"):
+        assert expected in text
+
+
+@pytest.mark.parametrize(
+    ("labels", "values"),
+    [
+        (["أ"], [1]),
+        (["أ", "ب"], [1, 0]),
+        (["أ", "ب"], [1, -2]),
+        (["أ", "ب"], [1, float("nan")]),
+        ("أ", [1]),
+    ],
+)
+def test_pie_chart_rejects_bad_part_of_whole_data(labels, values):
+    with pytest.raises(ChartError):
+        pie_chart_svg(labels, values)
+
+
+def test_multi_series_bar_and_line_charts_group_series():
+    bar = bar_chart_svg(
+        ["أ", "ب"],
+        None,
+        series=[("الأولى", [1, 2]), ("التانية", [3, 4])],
+    )
+    root = parse_svg(bar)
+    bars = [
+        node
+        for node in root.iter()
+        if node.tag.endswith("rect") and node.attrib.get("data-series") is not None
+    ]
+    assert len(bars) == 4
+    assert {node.attrib["data-series"] for node in bars} == {"0", "1"}
+    assert {node.attrib["data-series-name"] for node in bars} == {
+        "الأولى",
+        "التانية",
+    }
+
+    line = line_chart_svg(
+        ["أ", "ب"],
+        None,
+        series=[("الأولى", [1, 2]), ("التانية", [3, 4])],
+    )
+    root = parse_svg(line)
+    polylines = [node for node in root.iter() if node.tag.endswith("polyline")]
+    assert len(polylines) == 2
+    assert [node.attrib["data-series"] for node in polylines] == ["0", "1"]
+    circles = [
+        node
+        for node in root.iter()
+        if node.tag.endswith("circle") and node.attrib.get("data-series") is not None
+    ]
+    assert len(circles) == 4
+
+
+def test_interactive_charts_add_keyboard_focusable_points():
+    bar = bar_chart_svg(
+        ["أ", "ب"], [1, 2], series=None, interactive=True
+    )
+    root = parse_svg(bar)
+    bars = [
+        node
+        for node in root.iter()
+        if node.tag.endswith("rect") and node.attrib.get("data-label")
+    ]
+    assert len(bars) == 2
+    assert all(node.attrib.get("tabindex") == "0" for node in bars)
+    assert all(node.attrib.get("role") == "img" for node in bars)
+
+    line = line_chart_svg(["أ", "ب"], [1, 2], interactive=True)
+    root = parse_svg(line)
+    hits = [
+        node
+        for node in root.iter()
+        if node.tag.endswith("circle") and node.attrib.get("class") == "chart-hit"
+    ]
+    assert len(hits) == 2
+    assert all(node.attrib.get("tabindex") == "0" for node in hits)
+    assert all(node.attrib.get("data-label") in {"أ", "ب"} for node in hits)
+
+    pie = pie_chart_svg(["أ", "ب"], [60, 40], interactive=True)
+    root = parse_svg(pie)
+    paths = [node for node in root.iter() if node.tag.endswith("path")]
+    assert len(paths) == 2
+    assert all(node.attrib.get("tabindex") == "0" for node in paths)
+
+
+@pytest.mark.parametrize(
+    ("values", "series"),
+    [
+        ([1, 2], [("أ", [1, 2])]),
+        (None, []),
+        (None, [("", [1, 2])]),
+        (None, [("أ", [1])]),
+        (None, [("أ", [1, "2"])]),
+        (None, ["bad"]),
+    ],
+)
+@pytest.mark.parametrize("draw", [bar_chart_svg, line_chart_svg])
+def test_multi_series_rejects_bad_series(draw, values, series):
+    with pytest.raises(ChartError):
+        draw(["أ", "ب"], values, series=series)

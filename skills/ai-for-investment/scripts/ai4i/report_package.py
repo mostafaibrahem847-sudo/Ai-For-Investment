@@ -6,7 +6,7 @@ Folder layout:
     <workspace>/<report-name-date>/
         report.json
         manifest.csv
-        html/index.html
+        html/index.html   (self-contained interactive offline HTML)
         pdf/<report-name-date>.pdf
 """
 
@@ -103,7 +103,7 @@ def build_report_package(
         shutil.copyfile(source, target_data)
     manifest.write_manifest_csv(rows, folder / "manifest.csv")
     (folder / "html" / "index.html").write_text(
-        report.render_html(payload), encoding="utf-8"
+        report.render_interactive_html(payload), encoding="utf-8"
     )
     pdf_path = folder / "pdf" / f"{slug}.pdf"
     renderer = render_pdf_func or report.render_pdf

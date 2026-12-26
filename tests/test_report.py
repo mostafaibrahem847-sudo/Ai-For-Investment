@@ -95,7 +95,8 @@ def test_report_sections_figures_charts_gaps_terms_sources():
 
     # Charts: inline SVG and captions with unit, source link, date.
     assert html.count("<svg ") == 2
-    assert html.count("<figure class=\"chart\">") == 2
+    assert html.count('<figure class="chart"') == 2
+    assert html.count("<figure ") == 2
     assert "صافي ربح القطاع حسب المصدر" in html
     assert "تغير افتراضي على فترتين" in html
     assert "— المصدر: " in html
@@ -136,7 +137,9 @@ def test_report_with_no_gaps_says_so():
         "</section>", 1
     )[0]
     assert "مفيش فجوات بيانات مسجلة في التقرير ده." in gaps_section
-    assert "الرسوم البيانية" not in html
+    assert "الرسوم البيانية" in html
+    assert "مفيش بيانات كفاية للرسم البياني" in html
+    assert "<svg " not in html
 
 
 def test_report_escapes_all_dynamic_text_and_dollar_signs():
@@ -206,8 +209,8 @@ def test_load_report_file_accepts_utf8_bom(tmp_path):
         (lambda p: p.__setitem__("terms", ["نص"]), "terms[0] must be an object"),
         (lambda p: p.__setitem__("charts", "رسم"), "charts must be a list"),
         (
-            lambda p: p["charts"][0].__setitem__("type", "pie"),
-            "charts[0].type must be 'bar' or 'line'",
+            lambda p: p["charts"][0].__setitem__("type", "bubble"),
+            "charts[0].type must be 'bar', 'line', or 'pie'",
         ),
         (
             lambda p: p["charts"][0].__setitem__("values", [1]),

@@ -4,9 +4,11 @@ Status: pytest passing; PDF rendered with installed Microsoft Edge and Noto Nask
 
 report.py owns the report-level contract on top of validate.py and charts.py:
 - required fields: title, as_of, summary, figures, sources, risks;
-- optional fields: sections, charts, terms;
+- optional fields: sections, charts, diagrams, terms;
 - all dynamic text is HTML-escaped;
 - the short Arabic disclaimer opens and closes every rendered report;
+- render_html is the static PDF document; render_interactive_html is the
+  self-contained offline interactive page with inline CSS, JS, SVG, and fonts;
 - PDF conversion uses Playwright to drive an installed Chrome or Edge first, and
   only falls back to Playwright Chromium when no installed browser is found.
   Ask the user before downloading Chromium.
@@ -17,6 +19,7 @@ from __future__ import annotations
 import base64
 import json
 import os
+import re
 import shutil
 import sys
 from decimal import Decimal, InvalidOperation
@@ -46,6 +49,20 @@ STATUS_LABELS = {
     "missing": "ناقص",
 }
 CONFLICT_REASON = "فيه أكتر من قيمة متعارضة لنفس البند."
+PIE_ADVICE_MARKERS = (
+    "توزيع مقترح",
+    "توزيع استثماري مقترح",
+    "محفظة مقترحة",
+    "اقتراح توزيع",
+    "توصية توزيع",
+    "recommended allocation",
+    "suggested allocation",
+    "recommended portfolio",
+    "suggested portfolio",
+    "allocation suggestion",
+    "portfolio allocation",
+)
+PIE_ADVICE_RE = re.compile(r"(توزيع|محفظة)[^،.؛\n]{0,30}(مقترح|توصي)")
 
 
 class ReportRenderError(RuntimeError):
@@ -117,6 +134,49 @@ def _term_errors(terms: Any) -> list[str]:
     return errors
 
 
+def _check_series_errors(
+    series: Any, labels: Any, where: str
+) -> list[str]:
+    if not isinstance(series, list) or not series:
+        return [f"{where}.series must be a non-empty list"]
+    errors: list[str] = []
+    for index, item in enumerate(series):
+        item_where = f"{where}.series[{index}]"
+        if not isinstance(item, dict):
+            errors.append(f"{item_where} must be an object")
+            continue
+        if not _non_empty_str(item.get("name")):
+            errors.append(f"{item_where}.name is required")
+        values = item.get("values")
+        if not isinstance(values, list) or not values:
+            errors.append(f"{item_where}.values must be a non-empty list")
+            continue
+        if any(not is_number(value) for value in values):
+            errors.append(f"{item_where}.values must contain finite numbers")
+        if isinstance(labels, list) and len(values) != len(labels):
+            errors.append(f"{item_where}.values must match labels length")
+    return errors
+
+
+def _pie_advice_text(chart: dict[str, Any]) -> str:
+    parts: list[str] = []
+    for key in ("title", "unit"):
+        value = chart.get(key)
+        if isinstance(value, str):
+            parts.append(value)
+    labels = chart.get("labels")
+    if isinstance(labels, list):
+        parts.extend(label for label in labels if isinstance(label, str))
+    return "\n".join(parts)
+
+
+def _has_pie_advice(text: str) -> bool:
+    lowered = text.lower()
+    return any(marker in lowered for marker in PIE_ADVICE_MARKERS) or bool(
+        PIE_ADVICE_RE.search(text)
+    )
+
+
 def _chart_errors(charts_value: Any, source_ids: set[str]) -> list[str]:
     if charts_value is None:
         return []
@@ -130,21 +190,43 @@ def _chart_errors(charts_value: Any, source_ids: set[str]) -> list[str]:
             continue
         if not _non_empty_str(chart.get("title")):
             errors.append(f"{where}.title is required")
-        if chart.get("type") not in ("bar", "line"):
-            errors.append(f"{where}.type must be 'bar' or 'line'")
+        chart_type = chart.get("type")
+        if chart_type not in ("bar", "line", "pie"):
+            errors.append(f"{where}.type must be 'bar', 'line', or 'pie'")
         labels = chart.get("labels")
         values = chart.get("values")
+        series = chart.get("series")
+        labels_ok = isinstance(labels, list) and bool(labels)
         if not isinstance(labels, list) or not labels:
             errors.append(f"{where}.labels must be a non-empty list")
         elif any(not _non_empty_str(label) for label in labels):
             errors.append(f"{where}.labels must contain non-empty strings")
-        if not isinstance(values, list) or not values:
-            errors.append(f"{where}.values must be a non-empty list")
+            labels_ok = False
+        if series is not None:
+            if chart_type == "pie":
+                errors.append(f"{where}.series is not allowed for pie charts")
+            if values is not None:
+                errors.append(f"{where}: use either values or series, not both")
+            errors.extend(_check_series_errors(series, labels, where))
         else:
-            if any(not is_number(value) for value in values):
-                errors.append(f"{where}.values must contain finite numbers")
-            if isinstance(labels, list) and len(values) != len(labels):
-                errors.append(f"{where}.values must match labels length")
+            if not isinstance(values, list) or not values:
+                errors.append(f"{where}.values must be a non-empty list")
+            else:
+                if any(not is_number(value) for value in values):
+                    errors.append(f"{where}.values must contain finite numbers")
+                else:
+                    if isinstance(labels, list) and len(values) != len(labels):
+                        errors.append(f"{where}.values must match labels length")
+                    if chart_type == "pie":
+                        if len(values) < 2:
+                            errors.append(f"{where}.pie chart needs at least two parts")
+                        if any(value <= 0 for value in values):
+                            errors.append(f"{where}.pie chart values must be positive")
+                        if _has_pie_advice(_pie_advice_text(chart)):
+                            errors.append(
+                                f"{where}.pie chart must show sourced part-of-whole "
+                                "data, not a suggested portfolio allocation"
+                            )
         if not _non_empty_str(chart.get("unit")):
             errors.append(f"{where}.unit is required")
         source_id = chart.get("source_id")
@@ -154,6 +236,71 @@ def _chart_errors(charts_value: Any, source_ids: set[str]) -> list[str]:
             errors.append(f"{where}.source_id '{source_id}' is not in sources")
         if not is_iso_date(chart.get("as_of")):
             errors.append(f"{where}.as_of must be a YYYY-MM-DD date")
+    return errors
+
+
+def _diagram_errors(diagrams: Any) -> list[str]:
+    if diagrams is None:
+        return []
+    if not isinstance(diagrams, list):
+        return ["diagrams must be a list"]
+    errors: list[str] = []
+    for index, diagram in enumerate(diagrams):
+        where = f"diagrams[{index}]"
+        if not isinstance(diagram, dict):
+            errors.append(f"{where} must be an object")
+            continue
+        if not _non_empty_str(diagram.get("title")):
+            errors.append(f"{where}.title is required")
+        if diagram.get("hypothetical") is not True:
+            errors.append(
+                f"{where}.hypothetical must be true: concept diagrams use "
+                "labelled hypothetical examples"
+            )
+        nodes = diagram.get("nodes")
+        node_ids: set[str] = set()
+        if not isinstance(nodes, list) or len(nodes) < 2:
+            errors.append(f"{where}.nodes must be a list with at least two nodes")
+        else:
+            for node_index, node in enumerate(nodes):
+                node_where = f"{where}.nodes[{node_index}]"
+                if not isinstance(node, dict):
+                    errors.append(f"{node_where} must be an object")
+                    continue
+                node_id = node.get("id")
+                if not _non_empty_str(node_id):
+                    errors.append(f"{node_where}.id is required")
+                elif node_id in node_ids:
+                    errors.append(f"{node_where}.id '{node_id}' is duplicated")
+                else:
+                    node_ids.add(node_id)
+                if not _non_empty_str(node.get("label")):
+                    errors.append(f"{node_where}.label is required")
+                if node.get("detail") is not None and not _non_empty_str(
+                    node.get("detail")
+                ):
+                    errors.append(f"{node_where}.detail must be a non-empty string")
+        edges = diagram.get("edges")
+        if not isinstance(edges, list):
+            errors.append(f"{where}.edges must be a list")
+        else:
+            for edge_index, edge in enumerate(edges):
+                edge_where = f"{where}.edges[{edge_index}]"
+                if not isinstance(edge, dict):
+                    errors.append(f"{edge_where} must be an object")
+                    continue
+                for key in ("from", "to"):
+                    endpoint = edge.get(key)
+                    if not _non_empty_str(endpoint):
+                        errors.append(f"{edge_where}.{key} is required")
+                    elif endpoint not in node_ids:
+                        errors.append(
+                            f"{edge_where}.{key} '{endpoint}' is not a node id"
+                        )
+                if edge.get("label") is not None and not _non_empty_str(
+                    edge.get("label")
+                ):
+                    errors.append(f"{edge_where}.label must be a non-empty string")
     return errors
 
 
@@ -179,6 +326,7 @@ def validate_document(payload: Any) -> None:
             if isinstance(source, dict) and _non_empty_str(source.get("id")):
                 source_ids.add(source["id"])
     errors.extend(_chart_errors(payload.get("charts"), source_ids))
+    errors.extend(_diagram_errors(payload.get("diagrams")))
     if errors:
         raise ValidationError(errors)
 
@@ -264,31 +412,188 @@ def _render_figures(
     return f'<section class="figures"><h2>الأرقام والمصادر</h2>{body}</section>'
 
 
+def _chart_series_names(chart: dict[str, Any]) -> list[str]:
+    if chart["type"] == "pie":
+        return [str(label) for label in chart["labels"]]
+    series = chart.get("series")
+    if series:
+        return [str(item["name"]) for item in series]
+    return ["البيانات"]
+
+
+def _render_chart_svg(chart: dict[str, Any], interactive: bool) -> str:
+    if chart["type"] == "pie":
+        return charts.pie_chart_svg(
+            chart["labels"],
+            chart["values"],
+            title="",
+            unit="",
+            interactive=interactive,
+        )
+    series = chart.get("series")
+    series_data = (
+        [(item["name"], item["values"]) for item in series] if series else None
+    )
+    draw = charts.bar_chart_svg if chart["type"] == "bar" else charts.line_chart_svg
+    if series_data is not None:
+        return draw(
+            chart["labels"],
+            None,
+            series=series_data,
+            title="",
+            unit="",
+            interactive=interactive,
+        )
+    return draw(
+        chart["labels"],
+        chart["values"],
+        title="",
+        unit="",
+        interactive=interactive,
+    )
+
+
+def _render_chart_legend(
+    chart: dict[str, Any], chart_id: str, interactive: bool
+) -> str:
+    names = _chart_series_names(chart)
+    if chart["type"] == "pie":
+        entries = [
+            (name, _format_number(chart["values"][index]), charts.series_color(index))
+            for index, name in enumerate(names)
+        ]
+    else:
+        entries = [
+            (name, "", charts.series_color(index))
+            for index, name in enumerate(names)
+        ]
+    if interactive:
+        buttons = "".join(
+            f'<button type="button" class="legend-button" '
+            f'data-toggle-series="{index}" data-chart-target="{chart_id}" '
+            f'aria-pressed="true">'
+            f'<span class="swatch" style="background:{color}"></span>'
+            f"{_esc(name)}</button>"
+            for index, (name, _, color) in enumerate(entries)
+        )
+        return (
+            '<div class="chart-legend" role="group" '
+            f'aria-label="إظهار وإخفاء السلاسل">{buttons}</div>'
+        )
+    items = "".join(
+        f'<li><span class="swatch" style="background:{color}"></span>'
+        f"{_esc(name)}"
+        + (f": {_esc(value)} {_esc(chart['unit'])}" if value else "")
+        + "</li>"
+        for name, value, color in entries
+    )
+    return f'<ul class="chart-legend">{items}</ul>'
+
+
 def _render_charts(
     chart_items: list[dict[str, Any]] | None,
     source_by_id: dict[str, dict[str, Any]],
+    *,
+    interactive: bool = False,
 ) -> str:
+    heading = '<section class="charts" id="charts"><h2>الرسوم البيانية</h2>'
     if not chart_items:
-        return ""
-    blocks: list[str] = []
-    for chart in chart_items:
-        draw = (
-            charts.bar_chart_svg
-            if chart["type"] == "bar"
-            else charts.line_chart_svg
+        return (
+            heading
+            + '<p class="data-gap-message">مفيش بيانات كفاية للرسم البياني، '
+            "والفجوة دي مسجلة في قسم فجوات البيانات.</p></section>"
         )
-        svg = draw(chart["labels"], chart["values"], title="", unit="")
+    blocks: list[str] = []
+    for index, chart in enumerate(chart_items):
+        chart_id = f"chart-{index}"
+        svg = _render_chart_svg(chart, interactive)
+        legend = _render_chart_legend(chart, chart_id, interactive)
+        detail = (
+            '<div class="chart-detail" role="status" aria-live="polite">'
+            "حرّك أو اضغط على أي عنصر في الرسم، أو استخدم أزرار الظهور "
+            "والإخفاء، لعرض التفاصيل.</div>"
+            if interactive
+            else ""
+        )
         source = source_by_id.get(chart["source_id"])
+        figure_class = "chart chart-interactive" if interactive else "chart"
         blocks.append(
-            '<figure class="chart">'
+            f'<figure class="{figure_class}" data-chart-id="{chart_id}" '
+            f'data-chart-type="{_esc(chart["type"])}" '
+            f'data-unit="{_esc(chart["unit"])}">'
+            + detail
             + svg
+            + legend
             + f'<figcaption><strong>{_esc(chart["title"])}</strong> '
             f'({_esc(chart["unit"])}) — المصدر: {_source_link(source)} '
             f'— بتاريخ {_esc(chart["as_of"])}</figcaption>'
             + "</figure>"
         )
+    return heading + "".join(blocks) + "</section>"
+
+
+def _render_diagrams(
+    diagrams: list[dict[str, Any]] | None, *, interactive: bool = False
+) -> str:
+    if not diagrams:
+        return ""
+    blocks: list[str] = []
+    for index, diagram in enumerate(diagrams):
+        nodes = diagram["nodes"]
+        labels_by_id = {node["id"]: node["label"] for node in nodes}
+        parts = [
+            f'<figure class="diagram" data-diagram-id="diagram-{index}">',
+            f'<figcaption class="diagram-title"><strong>{_esc(diagram["title"])}'
+            '</strong> <span class="hypothetical">مثال افتراضي</span></figcaption>',
+            '<div class="diagram-nodes" role="group" '
+            'aria-label="عقد الرسم التوضيحي">',
+        ]
+        for node in nodes:
+            label = _esc(node["label"])
+            detail_text = node.get("detail") or ""
+            if interactive:
+                parts.append(
+                    f'<button type="button" class="diagram-node" '
+                    f'data-node-id="{_esc(node["id"])}" '
+                    f'data-node-label="{label}" '
+                    f'data-node-detail="{_esc(detail_text)}">{label}</button>'
+                )
+            else:
+                parts.append(f'<div class="diagram-node">{label}</div>')
+        parts.append("</div>")
+        edges = diagram.get("edges") or []
+        if edges:
+            items: list[str] = []
+            for edge in edges:
+                prefix = (
+                    f"{_esc(edge['label'])}: " if edge.get("label") else ""
+                )
+                items.append(
+                    f"<li>{prefix}{_esc(labels_by_id[edge['from']])} إلى "
+                    f"{_esc(labels_by_id[edge['to']])}</li>"
+                )
+            parts.append(
+                '<ul class="diagram-edges">' + "".join(items) + "</ul>"
+            )
+        if interactive:
+            parts.append(
+                '<div class="diagram-detail" role="status" aria-live="polite">'
+                "اضغط على أي مربع تشوف شرحه.</div>"
+            )
+        else:
+            details = [
+                f'<dt>{_esc(node["label"])}</dt><dd>{_esc(node["detail"])}</dd>'
+                for node in nodes
+                if node.get("detail")
+            ]
+            if details:
+                parts.append(
+                    '<dl class="diagram-details">' + "".join(details) + "</dl>"
+                )
+        parts.append("</figure>")
+        blocks.append("".join(parts))
     return (
-        '<section class="charts"><h2>الرسوم البيانية</h2>'
+        '<section class="diagrams"><h2>رسوم توضيحية</h2>'
         + "".join(blocks)
         + "</section>"
     )
@@ -402,6 +707,7 @@ def render_html(payload: Any) -> str:
             _render_sections(payload.get("sections")),
             _render_figures(figures, source_by_id),
             _render_charts(payload.get("charts"), source_by_id),
+            _render_diagrams(payload.get("diagrams")),
             _render_gaps(data_gaps(figures), source_by_id),
             _render_risks(payload["risks"]),
             _render_terms(payload.get("terms")),
@@ -415,6 +721,53 @@ def render_html(payload: Any) -> str:
         content=content,
         disclaimer_top=_esc(disclaimer),
         disclaimer_bottom=_esc(disclaimer),
+    )
+
+
+def render_interactive_html(payload: Any) -> str:
+    """Validate and return the self-contained offline interactive HTML report."""
+    validate_document(payload)
+    template = (ASSETS_DIR / "report-interactive.html").read_text(
+        encoding="utf-8"
+    )
+    css = "\n".join(
+        [
+            (ASSETS_DIR / "report.css").read_text(encoding="utf-8"),
+            (ASSETS_DIR / "report-interactive.css").read_text(encoding="utf-8"),
+        ]
+    )
+    fonts = _font_css(ASSETS_DIR / "fonts")
+    if fonts:
+        css = fonts + "\n" + css
+    script = (ASSETS_DIR / "report-interactive.js").read_text(encoding="utf-8")
+    disclaimer = (REFERENCES_DIR / "disclaimer.txt").read_text(
+        encoding="utf-8"
+    ).strip()
+    source_by_id = {source["id"]: source for source in payload["sources"]}
+    figures = payload["figures"]
+    content = "".join(
+        [
+            _render_summary(payload["summary"]),
+            _render_sections(payload.get("sections")),
+            _render_figures(figures, source_by_id),
+            _render_charts(
+                payload.get("charts"), source_by_id, interactive=True
+            ),
+            _render_diagrams(payload.get("diagrams"), interactive=True),
+            _render_gaps(data_gaps(figures), source_by_id),
+            _render_risks(payload["risks"]),
+            _render_terms(payload.get("terms")),
+            _render_sources(payload["sources"]),
+        ]
+    )
+    return Template(template).substitute(
+        title=_esc(payload["title"]),
+        as_of=_esc(payload["as_of"]),
+        css=css,
+        content=content,
+        disclaimer_top=_esc(disclaimer),
+        disclaimer_bottom=_esc(disclaimer),
+        script=script,
     )
 
 
