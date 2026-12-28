@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-labelledby="bannerTitle bannerDesc">
+  <title id="bannerTitle">AI For Investment</title>
+  <desc id="bannerDesc">AI For Investment. Understand the Egyptian market. Analysis and education, not advice.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0c2823"/>
+      <stop offset="0.55" stop-color="#0f3a33"/>
+      <stop offset="1" stop-color="#0e5448"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.86" cy="0.18" r="0.75">
+      <stop offset="0" stop-color="#1d7d6c" stop-opacity="0.55"/>
+      <stop offset="0.55" stop-color="#1d7d6c" stop-opacity="0.12"/>
+      <stop offset="1" stop-color="#1d7d6c" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f2c66d" stop-opacity="0.34"/>
+      <stop offset="1" stop-color="#f2c66d" stop-opacity="0"/>
+    </linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#ffffff" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+    <clipPath id="panelClip">
+      <rect x="788" y="46" width="352" height="208" rx="22"/>
+    </clipPath>
+  </defs>
+
+  <rect width="1200" height="300" rx="26" fill="url(#bg)"/>
+  <rect width="1200" height="300" rx="26" fill="url(#grid)"/>
+  <rect width="1200" height="300" rx="26" fill="url(#glow)"/>
+  <rect x="0.75" y="0.75" width="1198.5" height="298.5" rx="25.25" fill="none" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1.5"/>
+
+  <!-- Text block -->
+  <rect x="72" y="54" width="44" height="4" rx="2" fill="#f2c66d"/>
+  <text x="72" y="88" fill="#9ddccc" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" letter-spacing="2.6">AGENT SKILLS FOR THE EGYPTIAN MARKET</text>
+  <text x="70" y="158" fill="#ffffff" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="66" font-weight="700" letter-spacing="-1.2">AI For Investment</text>
+  <text x="72" y="204" fill="#d9ede6" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="25" font-weight="400">Understand the Egyptian market.</text>
+  <text x="72" y="240" fill="#f2c66d" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="25" font-weight="600">Analysis and education, not advice.</text>
+
+  <!-- Abstract market panel (decorative, no real data) -->
+  <g clip-path="url(#panelClip)">
+    <rect x="788" y="46" width="352" height="208" fill="#0b2621" fill-opacity="0.55"/>
+    <rect x="788" y="46" width="352" height="208" fill="url(#grid)" opacity="0.7"/>
+    <g stroke="#ffffff" stroke-opacity="0.10" stroke-width="1">
+      <line x1="816" y1="92" x2="1112" y2="92"/>
+      <line x1="816" y1="126" x2="1112" y2="126"/>
+      <line x1="816" y1="160" x2="1112" y2="160"/>
+      <line x1="816" y1="194" x2="1112" y2="194"/>
+    </g>
+    <path d="M 816 180 C 842 172 860 154 886 158 C 912 162 926 172 950 150 C 970 131 990 114 1016 126 C 1040 137 1058 114 1082 98 C 1098 88 1110 82 1122 76 L 1122 222 L 816 222 Z" fill="url(#area)"/>
+    <path d="M 816 180 C 842 172 860 154 886 158 C 912 162 926 172 950 150 C 970 131 990 114 1016 126 C 1040 137 1058 114 1082 98 C 1098 88 1110 82 1122 76" fill="none" stroke="#f2c66d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="886" cy="158" r="6" fill="#0f332d" stroke="#f2c66d" stroke-width="3.2"/>
+    <circle cx="1016" cy="126" r="6" fill="#0f332d" stroke="#f2c66d" stroke-width="3.2"/>
+    <circle cx="1122" cy="76" r="6.5" fill="#f2c66d"/>
+    <g fill="#63b7a5" fill-opacity="0.5">
+      <rect x="828" y="196" width="9" height="26" rx="2"/>
+      <rect x="852" y="186" width="9" height="36" rx="2"/>
+      <rect x="876" y="190" width="9" height="32" rx="2"/>
+      <rect x="900" y="174" width="9" height="48" rx="2"/>
+      <rect x="924" y="180" width="9" height="42" rx="2"/>
+      <rect x="948" y="162" width="9" height="60" rx="2"/>
+      <rect x="972" y="152" width="9" height="70" rx="2"/>
+      <rect x="996" y="158" width="9" height="64" rx="2"/>
+      <rect x="1020" y="140" width="9" height="82" rx="2"/>
+      <rect x="1044" y="130" width="9" height="92" rx="2"/>
+      <rect x="1068" y="116" width="9" height="106" rx="2"/>
+      <rect x="1092" y="100" width="9" height="122" rx="2"/>
+    </g>
+  </g>
+  <rect x="788" y="46" width="352" height="208" rx="22" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1.5"/>
+</svg>
