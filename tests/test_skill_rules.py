@@ -116,6 +116,8 @@ def test_skill_carries_hard_rules_refusal_and_disclaimer(skill_dir: str):
     assert "references/refusal.txt" in text
     assert "references/disclaimer.txt" in text
     assert "references/country-research.md" in text
+    assert "references/book-workflow.md" in text
+    assert "resources/README.md" in text
     assert "انت عايش في أنهي بلد؟" in text
     assert "### Exact refusal" in text
     assert "### Exact disclaimer" in text
@@ -135,6 +137,8 @@ def test_skill_has_generated_core_copies(skill_dir: str):
     assert (skill / "scripts" / "render_report.py").is_file()
     assert (skill / "scripts" / "ai4i" / "report.py").is_file()
     assert (skill / "assets" / "report.html").is_file()
+    assert (skill / "references" / "book-workflow.md").is_file()
+    assert read(skill / "resources" / "README.md") == read(REPO / "resources" / "README.md")
 
 
 @pytest.mark.parametrize(

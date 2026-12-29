@@ -1,11 +1,14 @@
 # Knowledge policy
 
-Status: notes and scripts covered by pytest with synthetic data (2026-12-25); live agent behavior not tested. All 21 shipped notes remain `needs-human-review`.
+Status: notes and scripts covered by pytest with synthetic data (2026-12-25); book-first workflow added 2026-12-29 (not live-tested). All 21 shipped notes remain `needs-human-review`.
 
 This policy covers the shipped concept notes (`core/knowledge/notes/`) and the
 optional local Markdown library (`scripts/ai4i/knowledge.py`,
 `scripts/knowledge.py`). It applies to every skill that explains concepts or writes
-`terms` in a report.
+`terms` in a report. For questions that a free book in the catalog can answer,
+follow `references/book-workflow.md` first: show a short original excerpt, then a
+simple Egyptian Arabic explanation. The notes and local library below are
+supplementary grounding and never replace the book-first order.
 
 ## Scope and data boundary
 
@@ -49,10 +52,13 @@ python scripts/knowledge.py show <book_id> --section <index>
   title and section heading (and author/edition when present), for example "حسب
   [العنوان]، قسم [العنوان الفرعي]". Never invent a citation or claim a book says
   something it does not show.
-- If no useful result exists, or the section does not answer the question, use a
-  general explanation in simple Egyptian Arabic and clearly label it with:
-  "ده شرح عام مش من المكتبة". Do not present fallback text as coming from a book
-  or note.
+- If no useful result exists, or the section does not answer the question, first
+  try the online fallback in `references/book-workflow.md` when a web tool is
+  available; label online answers as not from the books and cite the source. Only
+  when no book or online source answers, use a general explanation in simple
+  Egyptian Arabic and clearly label it with: "ده شرح عام مش من المكتبة". Do not
+  present fallback text as coming from a book or note, and never present a shipped
+  note or local library section as an original passage from a catalog book.
 - Keep the user's explanation in simple Egyptian Arabic, short and neutral. Any
   worked example stays hypothetical, is explicitly labelled, and uses
   `scripts/ai4i/calculators.py` if arithmetic is needed; never source it to a real

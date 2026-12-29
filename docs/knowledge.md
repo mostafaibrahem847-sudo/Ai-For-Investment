@@ -1,6 +1,6 @@
 # Knowledge library and concept notes
 
-Status: knowledge library and notes checked by pytest with synthetic books only (2026-12-29); live LLM behavior not tested. All 21 shipped notes remain marked `needs-human-review`.
+Status: knowledge library and notes checked by pytest with synthetic books only (2026-12-29); book-first workflow added 2026-12-29 and not re-tested with pytest (pytest was unavailable); live LLM behavior not tested. All 21 shipped notes remain marked `needs-human-review`.
 
 ## What ships
 
@@ -20,6 +20,10 @@ Status: knowledge library and notes checked by pytest with synthetic books only 
 - `core/references/knowledge-policy.md` defines the grounding, untrusted-data,
   library, and report-terms rules. `core/references/library-warning.txt` holds the
   fixed Arabic licence warning shown when local library content is used.
+- `resources/README.md` at the repository root is the free-books catalog (links and
+  descriptions only), and `core/references/book-workflow.md` defines the book-first
+  answer flow: free book excerpt first, then simple explanation, then online search
+  when no catalog book answers. Shipped notes and the local library are supplementary.
 
 Generated copies of `knowledge/`, `scripts/knowledge.py`, and
 `scripts/ai4i/knowledge.py` are synced only to skills that explain concepts or
@@ -77,3 +81,6 @@ git-repo refusal, the `AI4I_LIBRARY_DIR` override, missing/empty library handlin
 the 21 shipped notes and committed index metadata, the fixed library warning, and
 text-as-data storage. `tests/test_sync_core.py` checks that knowledge files ship
 only to concept skills. Both passed in the full suite on 2026-12-29 (441 passed).
+The suite now also checks `resources/` syncing and the book-workflow reference in
+every skill; those edits were made after that run and pytest was unavailable to
+re-run them here.

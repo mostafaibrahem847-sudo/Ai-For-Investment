@@ -29,6 +29,7 @@
   "files": [
     "skills",
     "core",
+    "resources",
     "docs",
     "adapters",
     "plugin.json",

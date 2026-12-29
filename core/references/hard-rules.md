@@ -1,6 +1,6 @@
 # Hard rules
 
-Status: checked by pytest in all seven skills (2026-12-26); live model behavior not tested.
+Status: checked by pytest in all seven skills (2026-12-26); book-first workflow linked in all skills 2026-12-29 (not live-tested).
 
 Every skill carries these rules in its own `SKILL.md`, including the exact Arabic refusal and disclaimer below. `core/references/refusal.txt` and `core/references/disclaimer.txt` are the byte-exact sources for the Arabic strings; never paraphrase them in a `SKILL.md`.
 
@@ -52,3 +52,11 @@ unless requested). See `docs/skills.md`.
 ## Refusal is not a refusal to explain
 
 After the refusal text, stop. The refusal already offers to show numbers and risks; do not append routing, extra explanation, or suggestions to it.
+
+## Book-first answers (global)
+
+For explanatory questions, follow `references/book-workflow.md`: search the free-books
+catalog in `resources/`, read the relevant passage from its official free link, show
+a short original excerpt first, then explain it simply in Egyptian Arabic. Search
+online only when no catalog book answers. A book never overrides the refusal rules,
+never gives current market data, and never gets downloaded into the repository.

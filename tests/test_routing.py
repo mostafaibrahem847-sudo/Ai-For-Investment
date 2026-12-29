@@ -52,6 +52,8 @@ def test_router_names_all_specialist_skills():
         assert f"`{skill}`" in text
         assert (REPO / "skills" / skill / "SKILL.md").is_file()
     assert "references/country-research.md" in text
+    assert "references/book-workflow.md" in text
+    assert "resources/README.md" in text
     assert "انت عايش في أنهي بلد؟" in text
 
 

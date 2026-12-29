@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Copy shared core/ files into every skill, or verify the copies with --check.
+"""Copy shared core/ files and root resources/ into every skill, or verify with --check.
 
-Status: pytest passing; --check clean (2026-12-26).
+Status: pytest passing; --check clean (2026-12-26); resources/ copy added 2026-12-29.
 
-Each skill is self-contained: skills/<id>/scripts, skills/<id>/references, and
-skills/<id>/assets are generated from core/. Concept/report-term skills also get
-skills/<id>/knowledge and the knowledge scripts. Never edit those copies by hand.
+Each skill is self-contained: skills/<id>/scripts, skills/<id>/references,
+skills/<id>/assets, and skills/<id>/resources are generated from core/ and the
+repository-root resources/. Concept/report-term skills also get skills/<id>/knowledge
+and the knowledge scripts. Never edit those copies by hand.
 """
 
 from __future__ import annotations
@@ -19,7 +20,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 CORE = ROOT / "core"
 SKILLS_DIR = ROOT / "skills"
-PARTS = ("references", "scripts", "assets", "knowledge")
+PARTS = ("references", "scripts", "assets", "knowledge", "resources")
 # Knowledge files ship only to skills that explain concepts or write report terms.
 KNOWLEDGE_SKILLS = {
     "explain-term",
@@ -70,9 +71,12 @@ def sync(check: bool = False) -> list[str]:
         return [f"no skills found under {SKILLS_DIR}"]
 
     for part in PARTS:
-        source_dir = CORE / part
+        source_dir = ROOT / "resources" if part == "resources" else CORE / part
         if not source_dir.is_dir():
-            problems.append(f"missing core directory: core/{part}")
+            if part == "resources":
+                problems.append(f"missing resources directory: {source_dir}")
+            else:
+                problems.append(f"missing core directory: core/{part}")
             continue
         expected_all = _files(source_dir)
         for skill in skills:
@@ -125,7 +129,7 @@ def sync(check: bool = False) -> list[str]:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="Copy core/ into every skill, or verify with --check."
+        description="Copy core/ and resources/ into every skill, or verify with --check."
     )
     parser.add_argument(
         "--check",
@@ -147,7 +151,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.check:
         print("Generated skill copies are up to date.")
     else:
-        print("Copied core/ into every skill.")
+        print("Copied core/ and resources/ into every skill.")
     return 0
 
 

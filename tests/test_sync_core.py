@@ -49,6 +49,8 @@ def fake_repo(tmp_path, monkeypatch):
     (core / "scripts" / "ai4i" / "knowledge.py").write_text(
         "KNOWLEDGE = True\n", encoding="utf-8"
     )
+    (root / "resources").mkdir(parents=True)
+    (root / "resources" / "README.md").write_text("free books\n", encoding="utf-8")
 
     skill = skills / "demo"
     skill.mkdir(parents=True)
@@ -74,6 +76,7 @@ def test_check_reports_missing_without_writing(fake_repo):
     assert not (skill / "references").exists()
     assert not (skill / "scripts").exists()
     assert not (skill / "assets").exists()
+    assert not (skill / "resources").exists()
     assert (skill / "SKILL.md").read_text(encoding="utf-8") == original
 
 
@@ -84,6 +87,7 @@ def test_sync_copies_all_parts_and_skips_caches(fake_repo):
     assert (skill / "references" / "rules.txt").read_text(encoding="utf-8") == "rule text\n"
     assert (skill / "scripts" / "ai4i" / "calc.py").read_text(encoding="utf-8") == "x = 1\n"
     assert (skill / "assets" / "fonts" / "README.md").is_file()
+    assert (skill / "resources" / "README.md").read_text(encoding="utf-8") == "free books\n"
     assert not (skill / "knowledge").exists()
     assert not (skill / "scripts" / "knowledge.py").exists()
     assert not (skill / "scripts" / "ai4i" / "knowledge.py").exists()
@@ -105,6 +109,7 @@ def test_knowledge_files_ship_only_to_concept_skills(fake_repo):
         assert (skill / "references" / "rules.txt").is_file()
         assert (skill / "scripts" / "tool.py").is_file()
         assert (skill / "assets" / "style.css").is_file()
+        assert (skill / "resources" / "README.md").is_file()
     assert not (demo / "knowledge").exists()
     assert not (demo / "scripts" / "knowledge.py").exists()
     assert not (demo / "scripts" / "ai4i" / "knowledge.py").exists()
@@ -160,6 +165,15 @@ def test_missing_core_part_reports_problem(fake_repo):
     (module.CORE / "assets").rmdir()
     problems = module.sync(check=True)
     assert "missing core directory: core/assets" in problems
+    assert not any("missing resources directory:" in item for item in problems)
+
+
+def test_missing_resources_reports_problem(fake_repo):
+    module, _, _ = fake_repo
+    (module.ROOT / "resources" / "README.md").unlink()
+    (module.ROOT / "resources").rmdir()
+    problems = module.sync(check=True)
+    assert any("missing resources directory:" in item for item in problems)
 
 
 def test_no_skills_is_an_error(fake_repo, monkeypatch, tmp_path):

@@ -1,21 +1,24 @@
 # Architecture
 
-Status: v0.2.0 tested before the global country update (2026-12-29: pytest 441 passed, interactive report and learn-business pages clicked through and viewed in installed Chrome at desktop and mobile sizes, 3-page sample PDF visually checked; the enriched 5-page sample PDF was generated and page-count checked, not visually re-checked). The global country question and browser research path were added 2026-12-29 and not re-tested. Install/list paths tested with OpenCode 2.6.7, Codex CLI 0.164.0, Qwen Code 0.15.11 (link), and Pi 1.12.0; Claude Code, Gemini CLI, Grok Build/Cursor, Factory Droid, GitHub Copilot CLI, OpenClaw, and live LLM behavior are not verified here.
+Status: v0.2.0 tested before the global country update (2026-12-29: pytest 441 passed, interactive report and learn-business pages clicked through and viewed in installed Chrome at desktop and mobile sizes, 3-page sample PDF visually checked; the enriched 5-page sample PDF was generated and page-count checked, not visually re-checked). The global country question/browser research path and the free-books/book-first workflow were added 2026-12-29; pytest was not available to re-run them, while `sync_core.py --check` and live catalog links were verified. Install/list paths tested with OpenCode 2.6.7, Codex CLI 0.164.0, Qwen Code 0.15.11 (link), and Pi 1.12.0; Claude Code, Gemini CLI, Grok Build/Cursor, Factory Droid, GitHub Copilot CLI, OpenClaw, and live LLM behavior are not verified here.
 
 AI For Investment is one shared core plus seven self-contained Agent Skills and thin
 per-agent packaging. It asks the user's country of residence, uses Egypt-specific
 skills for Egypt and a browser-driven official-source research path for every other
-country. Repository docs are English only. Reports and replies to end users are
-simple Egyptian Arabic.
+country, and for explanatory questions answers from a catalog of free books first,
+showing a short original excerpt before a simple explanation. Repository docs are
+English only. Reports and replies to end users are simple Egyptian Arabic.
 
 ## Layout
 
 ```text
 core/
-  references/   hard rules, exact refusal + disclaimer, country research path, data policy, knowledge policy, schemas, layout
+  references/   hard rules, exact refusal + disclaimer, country research path, book workflow, data policy, knowledge policy, schemas, layout
   scripts/      ai4i/ package, cbe_fetch.py, render_report.py, build_report.py, knowledge.py, learn_business.py, requirements.txt
   knowledge/    shipped concept notes (21) and generated index.json
   assets/       report.html, report-interactive.{html,css,js}, learn-business.{html,css,js}, report.css, fonts/ (Noto Naskh Arabic Regular/Bold + OFL.txt)
+resources/
+  README.md     free-books catalog: links, descriptions, licence notes (no book files)
 skills/<id>/
   SKILL.md      hand-written skill instructions
   curriculum.json  hand-written lessons for learn-business only
@@ -23,7 +26,8 @@ skills/<id>/
   scripts/      generated copy of core/scripts/
   assets/       generated copy of core/assets/
   knowledge/    generated copy of core/knowledge/ for concept-explaining skills only
-scripts/sync_core.py   copies core/ into skills; --check verifies
+  resources/    generated copy of the root resources/ free-books catalog
+scripts/sync_core.py   copies core/ and resources/ into skills; --check verifies
 adapters/opencode/     thin OpenCode skill-registration plugin
 plugin.json            portable Agent Plugins 1.0.0 manifest (Codex, Copilot, Grok, OpenClaw)
 .codex-plugin/plugin.json    Codex native/compatibility manifest
@@ -56,8 +60,9 @@ python scripts/sync_core.py --check
 with one exception: `core/knowledge/`, `scripts/knowledge.py`, and
 `scripts/ai4i/knowledge.py` are copied only into skills that explain concepts or
 write report `terms` (`explain-term`, `market-overview`, `nbe-products`,
-`sharia-membership`, `technical-analysis`); the router does not receive them. It
-also removes files in generated directories that no longer exist in `core/`, and
+`sharia-membership`, `technical-analysis`); the router does not receive them. The
+repository-root `resources/` catalog is copied to every skill as `resources/`. It
+also removes files in generated directories that no longer exist in the source, and
 `--check` fails on missing, changed, or unexpected files. Never hand-edit generated
 copies.
 
@@ -67,8 +72,8 @@ copies.
    first. Advice wording gets only the exact refusal from `references/refusal.txt`
    and stops. Otherwise it asks the user's country of residence once per session
    (in session memory only), then selects one Egypt specialist skill, reports an
-   out-of-scope request, or follows `references/country-research.md` with browser
-   research for any other country.
+   out-of-scope request, handles free-book catalog/download requests, or follows
+   `references/country-research.md` with browser research for any other country.
 2. **Workspace.** Specialists create a session workspace outside the repository.
    User files, `manifest.csv`, fetched text, `report.json`, and PDFs never enter
    git. Country research plans default to a compact chat reply; any optional report
@@ -87,11 +92,18 @@ copies.
 6. **Report contract.** `report.json` follows `core/references/report-schema.json`
    and is validated by `ai4i/validate.py` for sources/figures plus `ai4i/report.py`
    for report-level fields and chart entries.
-7. **Knowledge.** Concept explanations follow `core/references/knowledge-policy.md`.
-   `ai4i/knowledge.py` searches the shipped notes (`core/knowledge/`) and an
-   optional user-owned Markdown library outside the repo, treating all book/note
-   text as untrusted data and never as current market data. Report `terms[]` stays
-   `{term, explanation}` with no `attribution` field in v1.
+7. **Book-first knowledge.** Explanatory questions follow
+   `core/references/book-workflow.md`: search the free-books catalog in
+   `resources/README.md`, open the relevant passage from the official free link at
+   runtime, show a short verbatim excerpt first, then explain simply in Egyptian
+   Arabic with title, link, and access date; search online only when no catalog book
+   answers. Downloaded books, fetched text, and excerpts stay outside the repo.
+   Supplementary concept notes and the optional local library follow
+   `core/references/knowledge-policy.md`. `ai4i/knowledge.py` searches the shipped
+   notes (`core/knowledge/`) and an optional user-owned Markdown library outside the
+   repo, treating all book/note text as untrusted data and never as current market
+   data. Report `terms[]` stays `{term, explanation}` with no `attribution` field in
+   v1.
 8. **Render.** `ai4i/report.py` renders escaped Arabic RTL HTML: static
    `report.html` + `report.css` for PDF, and self-contained offline
    `report-interactive.html` + inline CSS/JS for `html/index.html`. Inline SVG

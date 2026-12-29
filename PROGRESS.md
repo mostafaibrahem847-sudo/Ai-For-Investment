@@ -99,6 +99,12 @@ superseded by the results in Phases 6-14.
 - [x] 15.2 Update router, all seven `SKILL.md` files, shared hard-rules/data-sources references, docs, README, banner, and agent manifest descriptions for global behavior while preserving the exact refusal/disclaimer strings and existing Egypt policies. (2026-12-29: router now asks `انت عايش في أنهي بلد؟` after the advice check; every skill carries the country step and points to `references/country-research.md`; Egypt data rules unchanged.)
 - [x] 15.3 Update static routing/structure fixtures for the global path. (2026-12-29: `tests/fixtures/routing_cases.json` now expects `country-research` for non-Egypt cases; `tests/test_routing.py` allows that destination and checks the router's country question and reference; `tests/test_skill_rules.py` checks the country question/reference in every skill. Per user instruction, pytest and `sync_core.py --check` were not run after these edits.)
 
+## Phase 16 - Free-books catalog and book-first workflow
+
+- [x] 16.1 Create the repository-root `resources/README.md` free-books catalog with links and descriptions only. (2026-12-29: 13 free books across personal finance, market history/crowd psychology, economics, and business/finance/accounting: 8 Project Gutenberg public-domain titles with plain-text links, 4 OpenStax CC BY-NC-SA 4.0 textbooks with official pages and PDFs, and William J. Bernstein's author-hosted `If You Can` PDF. Every link returned HTTP 200 on 2026-12-29; no book files were added.)
+- [x] 16.2 Add shared `core/references/book-workflow.md` and wire the book-first flow into the router and all seven `SKILL.md` files, with every fallback, refusal-first, country-step, untrusted-book-data, no-current-data, and no-download-into-repo rule. (2026-12-29: catalog -> original excerpt -> simple Egyptian Arabic explanation -> online fallback labeled not from the books; downloads only to a workspace outside the repository; optional local library notes kept supplementary.)
+- [x] 16.3 Copy the root `resources/` catalog into every self-contained skill via `scripts/sync_core.py`, add `resources` to `package.json` `files`, and update docs, tests, and fixtures. (2026-12-29: `sync_core.py` keeps resources per skill and removes stale files; tests updated for resources syncing and book-workflow references; docs updated. `sync_core.py --check` verified; pytest was not available in this environment.)
+
 ## Final
 
-- [ ] Show PROGRESS.md, test results, what was not verified, and notes needing review. (Phase 15 tests/browser not run per task instruction.)
+- [ ] Show PROGRESS.md, test results, what was not verified, and notes needing review. (Phase 16: sync check and live link check run; pytest not available; live LLM/book-answer behavior not tested.)
