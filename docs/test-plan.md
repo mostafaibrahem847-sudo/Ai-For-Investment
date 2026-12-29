@@ -1,6 +1,6 @@
 # Test plan
 
-Status: v0.2.0 suite passing (2026-12-26: `python -m pytest -q` -> 436 passed; `python scripts/sync_core.py --check` clean). Browser checks used synthetic fixtures and generated pages in installed Chrome via Playwright; the earlier 3-page sample PDF was visually checked, while the enriched 5-page sample PDF was generated and page-count checked only. No live source data was obtained, no agent install other than OpenCode was run, and there is no live LLM evaluation in this repository. Open items are listed under "Limits and remaining verification".
+Status: v0.2.0 suite passing (2026-12-29: `python -m pytest -q` -> 441 passed; `python scripts/sync_core.py --check` clean). Browser checks used synthetic fixtures and generated pages in installed Chrome via Playwright; the earlier 3-page sample PDF was visually checked, while the enriched 5-page sample PDF was generated and page-count checked only. No live source data was obtained. Install/list checks were run for OpenCode, Codex CLI, Qwen Code (link), and Pi; Claude Code, Gemini CLI, Grok Build/Cursor, Factory Droid, GitHub Copilot CLI, and OpenClaw remain documentation-only, and there is no live LLM evaluation in this repository. Open items are listed under "Limits and remaining verification".
 
 ## How to run
 
@@ -43,7 +43,7 @@ python -m pytest -q tests/test_pdf.py
 | Learn business curriculum and page | `tests/test_learn_business.py` | Three levels and eight lessons in order; offline RTL page with hypothetical labels and `needs-human-review`; quiz scoring rule (pass >=70%, unlock/skip); curriculum validation rejects bad content; writes outside repo and refuses repo path; invalid curriculum writes nothing; real-browser test covers scoring, keyboard diagram activation, unlock, reload persistence, skip, incomplete-quiz prompt, and blocked-storage fallback |
 | Render CLI | `tests/test_report_cli.py` | Missing file, bad JSON, invalid payload return 1 without output; success delegates and returns 0; required args |
 | PDF output | `tests/test_pdf.py` | Skips if Playwright/pypdf missing; otherwise renders fixture PDF, checks `%PDF-` header, size, page count, Latin brand line |
-| Agent packaging | Partly manual | OpenCode install/load checked manually in Phase 7.3 (2026-12-25, OpenCode 2.6.7, plugin active, six skills listed then); global OpenCode plugin update checked 2026-12-26 (seven skills listed). Claude Code, Codex, and Pi installs are unverified (see `docs/agent-formats.md`) |
+| Agent packaging | `tests/test_agent_manifests.py` + manual | Offline checks for valid JSON manifests, shared name/version/description, closed Agent Plugins 1.0.0 fields, Codex marketplace entry and skill directory, and `package.json` `files`/entry points. Manual install/list checks: OpenCode 2.6.7 (2026-12-25/26), Codex CLI 0.164.0, Qwen Code 0.15.11 link, and Pi 1.12.0 (2026-12-29). Claude Code, Gemini CLI, Grok Build/Cursor, Factory Droid, GitHub Copilot CLI, and OpenClaw are documentation-only (see `docs/agent-formats.md`) |
 
 ## Fixtures
 
@@ -91,12 +91,18 @@ files or fetched data there.
   multi-series re-shown state and the enriched PDF pages were not viewed. All of
   this used synthetic temporary data, not real market data or a live agent run.
 - **Generated copy checks** are meaningful only after `sync_core.py` runs; the
-  suite expects the committed copies to match `core/` and passed on 2026-12-26.
-- **Plugin install tests** for Claude Code, Codex, and Pi are still unverified;
-  OpenCode install/load was tested on 2026-12-25 with OpenCode 2.6.7 (six skills)
-  and the global plugin was updated on 2026-12-26 (seven skills). TypeScript
-  type-checking of the adapter was not run because no Node dependencies were
-  installed. `claude plugin validate .` was not run.
+  suite expects the committed copies to match `core/` and passed on 2026-12-29.
+- **Plugin install tests.** OpenCode 2.6.7 install/load was tested on 2026-12-25
+  (six skills) and its global plugin was updated on 2026-12-26 (seven skills).
+  Codex CLI 0.164.0 marketplace add, plugin install, cache skills, and
+  installed/enabled list were checked on 2026-12-29 in a temporary `CODEX_HOME`.
+  Qwen Code 0.15.11 `extensions link`/`list` was checked on 2026-12-29 in an
+  isolated home, and Pi 1.12.0 install/list was checked on 2026-12-29 with a
+  temporary `--agent-dir` (runtime skill discovery not checked). Claude Code,
+  Gemini CLI, Grok Build/Cursor, Factory Droid, GitHub Copilot CLI, and OpenClaw
+  were checked against official docs only. TypeScript type-checking of the
+  adapter was not run because no Node dependencies were installed.
+  `claude plugin validate .` was not run.
 - **CBE fetcher.** Unit tests use fake openers only. One live request was made on
   2026-12-25 (`https://www.cbe.org.eg/en/economic-research/statistics`) and CBE
   returned HTTP 200 with a `Request Rejected` WAF page; it was not retried, no
@@ -106,5 +112,5 @@ files or fetched data there.
   shipped notes and all 8 `learn-business` lessons are marked
   `needs-human-review`; their wording and suitability as educational copy remain a
   human-review item.
-- **`sync_core.py`** build and `--check` passed on 2026-12-26; `--check` printed
+- **`sync_core.py`** build and `--check` passed on 2026-12-29; `--check` printed
   `Generated skill copies are up to date.`

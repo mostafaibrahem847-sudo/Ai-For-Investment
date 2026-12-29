@@ -5,8 +5,8 @@
 <p align="center">
   <a href="#status-and-roadmap"><img src="https://img.shields.io/badge/version-0.2.0-0e6b5c?style=flat-square" alt="Version 0.2.0"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-0e6b5c?style=flat-square" alt="License: MIT"></a>
-  <a href="docs/test-plan.md"><img src="https://img.shields.io/badge/tests-436%20passed-0e6b5c?style=flat-square" alt="Tests: 436 passed"></a>
-  <a href="docs/agent-formats.md"><img src="https://img.shields.io/badge/agents-OpenCode%20%7C%20Claude%20Code%20%7C%20Codex%20%7C%20Pi-915c00?style=flat-square" alt="Agents: OpenCode, Claude Code, Codex, Pi"></a>
+  <a href="docs/test-plan.md"><img src="https://img.shields.io/badge/tests-441%20passed-0e6b5c?style=flat-square" alt="Tests: 441 passed"></a>
+  <a href="docs/agent-formats.md"><img src="https://img.shields.io/badge/agents-OpenCode%20%7C%20Codex%20%7C%20Qwen%20Code%20%7C%20Pi%20%2B%206%20more-915c00?style=flat-square" alt="Agents: OpenCode, Codex, Qwen Code, Pi, and 6 more"></a>
 </p>
 
 <p align="center">
@@ -86,14 +86,20 @@ The router checks for advice requests first. An advice request gets only the fix
 
 ## Installation
 
-Every agent reads the same seven skills from `skills/`, with its own manifest at the repository root. Only the OpenCode install and load path has been tested. The Claude Code, Codex, and Pi commands or layouts below are documented expected usage and remain unverified.
+Every harness reads the same seven skills from `skills/`, with its own manifest or entry point at the repository root. OpenCode, Codex CLI, Qwen Code, and Pi install/list paths were tested; the other harnesses below follow their official docs and were not installed in this environment.
 
 | Agent | Status | Manifest or entry point |
 | --- | --- | --- |
 | OpenCode | Tested | Root `package.json` exports `adapters/opencode/index.ts`; the plugin registers all seven skills. |
-| Claude Code | Not tested | `.claude-plugin/plugin.json`; no marketplace entry in v1. |
-| Codex / Agent Plugins | Not tested | Portable root `plugin.json` (Agent Plugins 1.1.0) plus `skills/`; no local marketplace entry or install test in v1. |
-| Pi | Not tested | Root `package.json` declares `pi-package` and `pi.skills: ["./skills"]`. |
+| Codex CLI | Tested | Root `plugin.json` (Agent Plugins 1.0.0), `.codex-plugin/plugin.json`, and repo marketplace `.agents/plugins/marketplace.json`. |
+| Qwen Code | Tested (link) | Root `qwen-extension.json` + `skills/`; needed by Qwen Code 0.15.11 (newer versions also read `plugin.json`). |
+| Pi | Tested (install/list) | Root `package.json` declares `pi-package` and `pi.skills: ["./skills"]`. |
+| Claude Code | Not tested | `.claude-plugin/plugin.json` + `skills/`. |
+| Gemini CLI | Not tested | Root `gemini-extension.json` + `skills/`. |
+| Grok Build / Cursor | Not tested | Root `plugin.json` and native `.cursor-plugin/plugin.json` + `skills/`. |
+| Factory Droid | Not tested | `.factory-plugin/plugin.json` + `skills/`. |
+| GitHub Copilot CLI | Not tested | Root `plugin.json` and legacy `.claude-plugin/plugin.json` + `skills/`. |
+| OpenClaw | Not tested | Root `plugin.json` (Agent Plugins 1.0.0 bundle) + `skills/`. |
 
 ### OpenCode (tested)
 
@@ -103,31 +109,49 @@ Tested with OpenCode 2.6.7. Remote plugin install and load were tested on 2026-1
 opencode plugin add "github:mostafaibrahem847-sudo/Ai-For-Investment#main"
 ```
 
-### Claude Code (not tested)
+### Codex CLI (tested)
 
-Run from a repository checkout:
+The root `plugin.json` uses Agent Plugins schema 1.0.0 because Codex CLI 0.164.0 rejects 1.1.0 manifests. `.codex-plugin/plugin.json` ships as the documented compatibility fallback and display metadata; `.agents/plugins/marketplace.json` exposes the checkout as a local marketplace. Tested from the repository root with Codex CLI 0.164.0 in a temporary `CODEX_HOME`:
 
 ```powershell
-claude --plugin-dir .
-claude plugin validate .
+codex plugin marketplace add . --json
+codex plugin add ai-for-investment@ai-for-investment --json
+codex plugin list --json
 ```
 
-No marketplace entry is included in v1. The root `CLAUDE.md` warning during validation is expected; skill instructions live in `skills/<id>/SKILL.md`.
+The plugin installed and listed as enabled with all seven skill directories in its cache.
 
-### Codex / Agent Plugins (not tested)
+### Qwen Code (tested link)
 
-The repository root is a portable Agent Plugins package: `plugin.json` plus the fixed `skills/` discovery directory. Codex can read the portable root manifest; no `.codex-plugin/` folder is shipped. A local marketplace entry and an install test are still pending in v1, so there is no verified Codex install command yet. See [docs/agent-formats.md](docs/agent-formats.md) for the official references used.
+Qwen Code 0.15.11 does not recognize Agent Plugins, so the root `qwen-extension.json` manifest is used. Tested in an isolated temporary home:
 
-### Pi (not tested)
+```powershell
+qwen extensions link .
+qwen extensions list
+```
 
-Expected local or Git install:
+The list showed `ai-for-investment (0.2.0)` enabled with all seven skills. Qwen docs also support `qwen extensions install <source>` for a GitHub URL or local path.
+
+### Pi (tested install/list)
+
+Tested with Pi 1.12.0 using a temporary `--agent-dir`: `pi --agent-dir <tmp> install .` installed the package and `pi --agent-dir <tmp> list` showed it. The root `package.json` declares the `pi-package` keyword and `pi.skills: ["./skills"]`; runtime skill listing was not checked.
 
 ```powershell
 pi install .
+# or from Git
 pi install git:github.com/mostafaibrahem847-sudo/Ai-For-Investment
 ```
 
-The root `package.json` declares the `pi-package` keyword and `pi.skills: ["./skills"]`.
+### Other harnesses (documented, not tested)
+
+- **Claude Code:** `.claude-plugin/plugin.json`; expected local use is `claude --plugin-dir .` and `claude plugin validate .`. The root `CLAUDE.md` warning during validation is expected; skill instructions live in `skills/<id>/SKILL.md`. No Claude marketplace entry is included in v1.
+- **Gemini CLI:** `gemini-extension.json`; documented install is `gemini extensions install <source>` or `gemini extensions link .` for local development.
+- **Grok Build / Cursor:** root `plugin.json` and native `.cursor-plugin/plugin.json`; both auto-discover `skills/`.
+- **Factory Droid:** `.factory-plugin/plugin.json`; the Droid CLI installs from a marketplace (`droid plugin marketplace add` + `droid plugin install`), and no Droid marketplace wrapper is shipped.
+- **GitHub Copilot CLI:** root `plugin.json` (Agent Plugins 1.0) with `.claude-plugin/plugin.json` as legacy fallback.
+- **OpenClaw:** root `plugin.json` Agent Plugins bundle installed with `openclaw plugins install ./<checkout>`.
+
+See [docs/agent-formats.md](docs/agent-formats.md) for every manifest, official documentation link, and verified command output.
 
 ## Usage
 
@@ -178,12 +202,15 @@ The workspace comes from `--workspace`, `AI4I_WORKSPACE`, or `~/.ai4i/reports`. 
 
 ## Status and roadmap
 
-**Current status: v0.2.0 (2026-12-26).** The test suite passes (436 tests), generated skill copies are in sync, and the interactive report and learning page were clicked through in installed Chrome at desktop and mobile sizes using synthetic data. An earlier 3-page sample PDF was visually checked; the enriched 5-page sample PDF was generated and page-count checked only. No live market data was obtained and no live LLM evaluation has been run.
+**Current status: v0.2.0 (2026-12-29).** The test suite passes (441 tests), generated skill copies are in sync, and the interactive report and learning page were clicked through in installed Chrome at desktop and mobile sizes using synthetic data. An earlier 3-page sample PDF was visually checked; the enriched 5-page sample PDF was generated and page-count checked only. No live market data was obtained and no live LLM evaluation has been run.
 
 ### Verified so far
 
 - **OpenCode:** plugin install and load tested with OpenCode 2.6.7 on 2026-12-25 (six skills shipped then); the global plugin update on 2026-12-26 listed all seven skills.
-- **Automated checks:** 436 tests pass, covering the exact refusal and disclaimer text, 28 Arabic advice traps, routing cases, data validation, calculators, charts, report folders, interactive HTML, CBE fetch behavior with fake openers, learn-business curriculum and browser flows, and PDF generation.
+- **Codex CLI:** marketplace add, plugin install, cache contents (seven skill directories), and installed/enabled list tested with Codex CLI 0.164.0 on 2026-12-29 in a temporary `CODEX_HOME`.
+- **Qwen Code:** `qwen extensions link .` and `qwen extensions list` tested with Qwen Code 0.15.11 on 2026-12-29 in an isolated home; listed enabled with all seven skills.
+- **Pi:** local `install` and `list` tested with Pi 1.12.0 on 2026-12-29 using a temporary `--agent-dir`; runtime skill discovery was not checked.
+- **Automated checks:** 441 tests pass, covering the exact refusal and disclaimer text, 28 Arabic advice traps, routing cases, data validation, calculators, charts, report folders, interactive HTML, CBE fetch behavior with fake openers, learn-business curriculum and browser flows, PDF generation, and agent manifest consistency.
 - **Browser checks:** report and learning pages clicked through in installed Chrome with synthetic data at 1280x1000 and 390x844, with no console or page errors, no external requests, and no horizontal overflow on mobile.
 - **Core sync:** `python scripts/sync_core.py --check` reports that generated skill copies are up to date.
 
@@ -196,7 +223,7 @@ The workspace comes from `--workspace`, `AI4I_WORKSPACE`, or `~/.ai4i/reports`. 
 ### Roadmap and open verification
 
 - Run live LLM evaluation of refusal and routing behavior against the 28 advice traps and routing cases, then test full agent runs end to end.
-- Verify installs and loads for Claude Code, Codex, and Pi; run `claude plugin validate .` and type-check the OpenCode adapter.
+- Verify installs and loads for Claude Code, Gemini CLI, Grok Build/Cursor, Factory Droid, GitHub Copilot CLI, and OpenClaw; run `claude plugin validate .` and type-check the OpenCode adapter.
 - Visually inspect the enriched 5-page sample PDF and the multi-series re-shown report state.
 - Re-test live CBE fetching only within the data-source policy; no block should be bypassed or retried.
 - Complete human review of the 21 concept notes and 8 business lessons.

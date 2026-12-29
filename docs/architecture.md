@@ -1,6 +1,6 @@
 # Architecture
 
-Status: v0.2.0 tested (2026-12-26: pytest 436 passed, interactive report and learn-business pages clicked through and viewed in installed Chrome at desktop and mobile sizes, 3-page sample PDF visually checked; the enriched 5-page sample PDF was generated and page-count checked, not visually re-checked). OpenCode plugin install/update tested with OpenCode 2.6.7; Claude Code, Codex, and Pi installs and live LLM behavior are not verified here.
+Status: v0.2.0 tested (2026-12-29: pytest 441 passed, interactive report and learn-business pages clicked through and viewed in installed Chrome at desktop and mobile sizes, 3-page sample PDF visually checked; the enriched 5-page sample PDF was generated and page-count checked, not visually re-checked). Install/list paths tested with OpenCode 2.6.7, Codex CLI 0.164.0, Qwen Code 0.15.11 (link), and Pi 1.12.0; Claude Code, Gemini CLI, Grok Build/Cursor, Factory Droid, GitHub Copilot CLI, OpenClaw, and live LLM behavior are not verified here.
 
 AI For Investment is one shared core plus seven self-contained Agent Skills and thin
 per-agent packaging. Repository docs are English only. Reports and replies to end
@@ -23,8 +23,14 @@ skills/<id>/
   knowledge/    generated copy of core/knowledge/ for concept-explaining skills only
 scripts/sync_core.py   copies core/ into skills; --check verifies
 adapters/opencode/     thin OpenCode skill-registration plugin
-plugin.json            portable Agent Plugins manifest (Codex and compatible clients)
-.claude-plugin/plugin.json   Claude Code plugin manifest
+plugin.json            portable Agent Plugins 1.0.0 manifest (Codex, Copilot, Grok, OpenClaw)
+.codex-plugin/plugin.json    Codex native/compatibility manifest
+.claude-plugin/plugin.json   Claude Code plugin manifest (also Copilot legacy fallback)
+.cursor-plugin/plugin.json   Grok Build / Cursor native manifest
+.factory-plugin/plugin.json  Factory Droid native manifest
+gemini-extension.json  Gemini CLI extension manifest
+qwen-extension.json    Qwen Code extension manifest
+.agents/plugins/marketplace.json  Codex repository marketplace entry
 package.json           Pi and OpenCode package manifest (pi.skills -> ./skills; exports adapters/opencode)
 tests/                 pytest suite and synthetic fixtures
 docs/                  this file, skills, knowledge, agent formats, data sources, test plan

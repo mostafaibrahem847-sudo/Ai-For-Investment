@@ -31,6 +31,14 @@
     "core",
     "docs",
     "adapters",
+    "plugin.json",
+    ".codex-plugin",
+    ".cursor-plugin",
+    ".factory-plugin",
+    ".claude-plugin",
+    ".agents",
+    "gemini-extension.json",
+    "qwen-extension.json",
     "README.md",
     "LICENSE"
   ]

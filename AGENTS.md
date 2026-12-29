@@ -1,8 +1,8 @@
 # AI For Investment
 
-> **Status:** v0.2.0 complete (2026-12-26: pytest 436 passed, sync check clean, sample PDF visually checked, report HTML and learn-business page clicked through and viewed in installed Chrome at desktop and mobile sizes). Agent installs for Claude Code, Codex, and Pi and live LLM behavior are not verified yet; see `PROGRESS.md`.
+> **Status:** v0.2.0 complete (2026-12-29: pytest 441 passed, sync check clean, sample PDF visually checked, report HTML and learn-business page clicked through and viewed in installed Chrome at desktop and mobile sizes). Install/list paths tested for OpenCode 2.6.7, Codex CLI 0.164.0, Qwen Code 0.15.11 (link), and Pi 1.12.0. Claude Code, Gemini CLI, Grok Build/Cursor, Factory Droid, GitHub Copilot CLI, OpenClaw, and live LLM behavior are not verified yet; see `docs/agent-formats.md` and `PROGRESS.md`.
 
-Open-source Agent Skills plugin for OpenCode, Claude Code, Codex, and Pi that helps people explore and understand the Egyptian market. Analysis and education only - never investment advice.
+Open-source Agent Skills plugin for OpenCode, Codex, Qwen Code, Pi, Claude Code, Gemini CLI, Grok Build/Cursor, Factory Droid, GitHub Copilot CLI, and OpenClaw that helps people explore and understand the Egyptian market. Analysis and education only - never investment advice.
 
 ## Language rules
 
@@ -16,7 +16,7 @@ Open-source Agent Skills plugin for OpenCode, Claude Code, Codex, and Pi that he
 - `skills/<id>/SKILL.md` - seven self-contained skills, including the `ai-for-investment` router and the `learn-business` course. Each skill carries generated `scripts/`, `references/`, and `assets/` copies of `core/`. Skills that explain concepts or write report `terms` (`explain-term`, `market-overview`, `nbe-products`, `sharia-membership`, `technical-analysis`) also carry generated `knowledge/` and the knowledge scripts; the router and `learn-business` do not. `learn-business` has its own hand-written `curriculum.json` beside `SKILL.md`.
 - `core/` - single source for shared rules, references, scripts, knowledge notes, report templates, and fonts. Not loaded by agents directly.
 - `scripts/sync_core.py` - copies `core/` into skills, routing knowledge files only to concept-explaining skills. `--check` verifies the copies.
-- `adapters/` - thin per-agent code. Manifests live at the root: `plugin.json`, `.claude-plugin/plugin.json`, `package.json`.
+- `adapters/` - thin per-agent code. Manifests live at the root and in tool folders: `plugin.json`, `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json`, `.cursor-plugin/plugin.json`, `.factory-plugin/plugin.json`, `.agents/plugins/marketplace.json`, `gemini-extension.json`, `qwen-extension.json`, and `package.json`.
 - `tests/`, `docs/`.
 
 Never edit files inside `skills/<id>/scripts`, `skills/<id>/references`, `skills/<id>/assets`, or `skills/<id>/knowledge`. Edit `core/` and run `python scripts/sync_core.py`.
@@ -100,6 +100,6 @@ Work in phases and stop for review after each:
 3. Data scripts and tests - done (pytest passing, 2026-12-25)
 4. Skills and guardrails - rule-checked by pytest; live agent behavior not tested
 5. PDF report - rendered and visually checked; live agent usage not tested
-6. Plugins, install guide, final tests - done (OpenCode install/update verified; Claude Code, Codex, and Pi installs unverified)
+6. Plugins, install guide, final tests - done (OpenCode, Codex CLI, Qwen Code link, and Pi install/list verified; Claude Code, Gemini CLI, Grok Build/Cursor, Factory Droid, GitHub Copilot CLI, and OpenClaw docs-only; live agent behavior not tested)
 
 End every phase report with: what was done, what was verified and how, what failed, remaining assumptions, and open questions. Never claim something works unless you ran it.

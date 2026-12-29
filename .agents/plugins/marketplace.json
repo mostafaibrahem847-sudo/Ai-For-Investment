@@ -1,0 +1,20 @@
+{
+  "name": "ai-for-investment",
+  "interface": {
+    "displayName": "AI For Investment"
+  },
+  "plugins": [
+    {
+      "name": "ai-for-investment",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "name": "ai-for-investment",
+  "version": "0.2.0",
+  "description": "Agent Skills for exploring and understanding the Egyptian market through sourced, plain Egyptian Arabic reports. Analysis and education only, never investment advice.",
+  "author": {
+    "name": "mostafaibrahem847-sudo",
+    "url": "https://github.com/mostafaibrahem847-sudo"
+  },
+  "homepage": "https://github.com/mostafaibrahem847-sudo/Ai-For-Investment",
+  "repository": "https://github.com/mostafaibrahem847-sudo/Ai-For-Investment",
+  "license": "MIT",
+  "keywords": [
+    "agent-skills",
+    "egyptian-market",
+    "egx",
+    "nbe",
+    "cbe",
+    "financial-education"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "AI For Investment",
+    "shortDescription": "Sourced Egyptian market reports and financial education in Arabic",
+    "longDescription": "Agent Skills for exploring and understanding the Egyptian market through sourced, plain Egyptian Arabic reports, explainers, and lessons. Analysis and education only, never investment advice.",
+    "developerName": "mostafaibrahem847-sudo",
+    "category": "Productivity",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/mostafaibrahem847-sudo/Ai-For-Investment"
+  }
+}
