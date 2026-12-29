@@ -13,6 +13,10 @@ repository containing interactive offline HTML and a PDF in simple Egyptian
 Arabic. **NBE only - never the whole market.** End-user replies are simple
 Egyptian Arabic; this file is English plus the required exact Arabic strings.
 
+## Country step (global)
+
+After the advice check, if the user's country of residence is unknown, ask once per session in simple Egyptian Arabic: `انت عايش في أنهي بلد؟` and wait before routing or researching. Never ask after a refusal, and never save the answer to disk. Egypt NBE requests use this skill's NBE rules; requests about another country's banks or products follow `references/country-research.md` with browser research on official public pages.
+
 ## Hard rules (carried by every skill)
 
 1. Never recommend buying, selling, holding, allocating money, a price target, or a "best" stock or asset. No scores or rankings that imply a recommendation.
@@ -39,7 +43,8 @@ Egyptian Arabic; this file is English plus the required exact Arabic strings.
   interactive offline HTML and PDF.
 - **Out of scope in v1:** the whole Egyptian market, non-NBE banks or funds, MCDR
   products (dropped), listed EGX funds such as KASAB, single-company deep reports,
-  company-vs-company comparisons, Saudi/UAE markets, and live prices.
+  company-vs-company comparisons, and live prices. Non-Egypt bank or product
+  questions follow `references/country-research.md`.
 - **No automated access to NBE, EGX, or FRA.** Do not fetch nbe.com.eg pages or
   call any unofficial price source (Yahoo, Stooq, Gold API, etc.). If the user has
   not supplied a file, tell them which document or page text they can provide; do

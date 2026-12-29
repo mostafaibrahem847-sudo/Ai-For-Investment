@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-labelledby="bannerTitle bannerDesc">
   <title id="bannerTitle">AI For Investment</title>
-  <desc id="bannerDesc">AI For Investment. Understand the Egyptian market. Analysis and education, not advice.</desc>
+  <desc id="bannerDesc">AI For Investment. Understand your country's market. Analysis and education, not advice.</desc>
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#0c2823"/>
@@ -31,9 +31,9 @@
 
   <!-- Text block -->
   <rect x="72" y="54" width="44" height="4" rx="2" fill="#f2c66d"/>
-  <text x="72" y="88" fill="#9ddccc" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" letter-spacing="2.6">AGENT SKILLS FOR THE EGYPTIAN MARKET</text>
+  <text x="72" y="88" fill="#9ddccc" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="600" letter-spacing="2.6">AGENT SKILLS FOR EVERY MARKET</text>
   <text x="70" y="158" fill="#ffffff" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="66" font-weight="700" letter-spacing="-1.2">AI For Investment</text>
-  <text x="72" y="204" fill="#d9ede6" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="25" font-weight="400">Understand the Egyptian market.</text>
+  <text x="72" y="204" fill="#d9ede6" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="25" font-weight="400">Understand your country's market.</text>
   <text x="72" y="240" fill="#f2c66d" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="25" font-weight="600">Analysis and education, not advice.</text>
 
   <!-- Abstract market panel (decorative, no real data) -->

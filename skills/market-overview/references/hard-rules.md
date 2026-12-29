@@ -31,9 +31,23 @@ Every skill carries these rules in its own `SKILL.md`, including the exact Arabi
 - All report numbers are computed by `core/scripts/ai4i/calculators.py` or extracted from sources; never by mental math.
 - Data-source restrictions live in `core/references/data-sources.md` and `docs/data-sources.md`.
 
+## Country step (global)
+
+After the advice check, ask the user's country of residence once per session in simple
+Egyptian Arabic (`انت عايش في أنهي بلد؟`) and wait for the answer before routing or
+researching. Never ask after an advice refusal. Keep the answer in session memory
+only; never ask for income, savings, debts, or account details. Egypt requests use
+the Egypt rules; any other country follows `core/references/country-research.md`
+using the browser on official public pages. The country plan is a research and
+learning plan, never an investment plan or advice.
+
 ## Out of scope in v1
 
-Single-company deep reports, company-vs-company comparisons, Saudi/UAE markets, live single-stock prices, EGX automated access, listed EGX funds such as KASAB, non-NBE banks and funds, and manual news summaries. See `docs/skills.md`.
+Single-company deep reports, company-vs-company comparisons, live single-stock
+prices, EGX automated access, listed EGX funds such as KASAB, non-NBE banks and
+funds, and manual news summaries. Non-Egypt markets are handled by the country
+research path in `country-research.md` (compact sourced chat plan, no report folder
+unless requested). See `docs/skills.md`.
 
 ## Refusal is not a refusal to explain
 

@@ -1,7 +1,7 @@
 {
   "name": "ai-for-investment",
   "version": "0.2.0",
-  "description": "Agent Skills for exploring and understanding the Egyptian market through sourced, plain Egyptian Arabic reports. Analysis and education only, never investment advice.",
+  "description": "Agent Skills for exploring and understanding financial markets worldwide in plain Egyptian Arabic. Asks your country of residence, serves Egypt through specialist skills, and researches other countries through official public pages with the browser. Analysis and education only, never investment advice.",
   "author": {
     "name": "mostafaibrahem847-sudo",
     "url": "https://github.com/mostafaibrahem847-sudo"

@@ -13,6 +13,10 @@ interactive offline HTML and a PDF. Never signals, never predicts, never
 recommends. End-user replies are simple Egyptian Arabic; this file is English plus
 the required exact Arabic strings.
 
+## Country step (global)
+
+After the advice check, if the user's country of residence is unknown, ask once per session in simple Egyptian Arabic: `انت عايش في أنهي بلد؟` and wait before routing or researching. Never ask after a refusal, and never save the answer to disk. This descriptive review works on a supplied price file for any market; country-specific source or market questions follow `references/country-research.md` with browser research on official public pages.
+
 ## Hard rules (carried by every skill)
 
 1. Never recommend buying, selling, holding, allocating money, a price target, or a "best" stock or asset. No scores or rankings that imply a recommendation.

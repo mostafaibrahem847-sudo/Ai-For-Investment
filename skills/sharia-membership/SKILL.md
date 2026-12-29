@@ -12,6 +12,10 @@ list only**, with the list date and source link. Not a fatwa; not a private
 screening service. End-user replies are simple Egyptian Arabic; this file is
 English plus the required exact Arabic strings.
 
+## Country step (global)
+
+After the advice check, if the user's country of residence is unknown, ask once per session in simple Egyptian Arabic: `انت عايش في أنهي بلد؟` and wait before routing or researching. Never ask after a refusal, and never save the answer to disk. Egypt EGX33 membership checks use this skill; questions about another country's Sharia index follow `references/country-research.md` with browser research and never issue a fatwa or a halal/haram label.
+
 ## Hard rules (carried by every skill)
 
 1. Never recommend buying, selling, holding, allocating money, a price target, or a "best" stock or asset. No scores or rankings that imply a recommendation.

@@ -115,6 +115,8 @@ def test_skill_carries_hard_rules_refusal_and_disclaimer(skill_dir: str):
     assert EXPECTED_DISCLAIMER in text, f"{skill_dir} is missing the exact disclaimer"
     assert "references/refusal.txt" in text
     assert "references/disclaimer.txt" in text
+    assert "references/country-research.md" in text
+    assert "انت عايش في أنهي بلد؟" in text
     assert "### Exact refusal" in text
     assert "### Exact disclaimer" in text
     assert "nothing else. Then stop." in text

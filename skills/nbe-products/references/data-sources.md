@@ -1,6 +1,6 @@
 # Data-source policy
 
-Status: policy written; fetcher rules unit-tested with fake openers. One live CBE request on 2026-12-25 returned a "Request Rejected" WAF page with HTTP 200; the fetcher now detects and refuses it. No block was bypassed and no live data was obtained.
+Status: policy written; fetcher rules unit-tested with fake openers. One live CBE request on 2026-12-25 returned a "Request Rejected" WAF page with HTTP 200; the fetcher now detects and refuses it. No block was bypassed and no live data was obtained. Global country research policy added 2026-12-29 (not live-tested).
 
 This is the reference copy carried by every skill. The full audit, links, and observed responses are in `docs/data-sources.md`.
 
@@ -10,6 +10,7 @@ This is the reference copy carried by every skill. The full audit, links, and ob
 | --- | --- | --- |
 | User-supplied files (PDF, screenshot, pasted text, CSV) | Optional. Extract proposed values with `scripts/ai4i/extract.py`, show them, and use only values the user confirms. | Unreadable values stay empty. User files stay in the session workspace outside the repository. |
 | Central Bank of Egypt (CBE) public pages | Live fetch only when the user explicitly asks for CBE data. A market-overview request counts as a request for CBE unless the user opts out. Run `python scripts/cbe_fetch.py <https://www.cbe.org.eg/...>` one URL per call. | `robots.txt` is checked live; WAF rejection pages (for example `Request Rejected`) are treated as blocked; no crawling, no caching, no disk writes, no `/sitecore`; cite "Central Bank of Egypt" with the URL and fetch date. Disable with `AI4I_CBE_FETCH=0`. |
+| Official public pages for countries other than Egypt (browser research) | Browser opens official central bank, regulator, exchange/depository, tax, statistics, and investor-protection pages one at a time for the country research path in `references/country-research.md`. | Official primary sources only; at most about 8 official pages per standard plan; no login, paywall, WAF, or captcha bypass, no bulk scraping, no caching, no unofficial price/news sources; cite publisher, title, full URL, and access date. Never use memory for current facts or URLs. |
 | News headlines | Manual text and links supplied or quoted by the user only. | No automated news scraping. |
 
 ## Off in v1
@@ -18,7 +19,7 @@ This is the reference copy carried by every skill. The full audit, links, and ob
 - **NBE automated access:** user-supplied files only. NBE funds only, never the whole market; MCDR is dropped; listed EGX funds such as KASAB are out of scope.
 - **FRA automated access:** user-supplied files only.
 - **Sharia membership data:** official EGX33 membership from a user-supplied official list only, with list date and link. No screening calculation of our own; say it is not a fatwa. Never call a stock halal or haram.
-- **Unofficial price sources:** no Yahoo, Stooq, Gold API, Mubasher, or similar sources for prices, gold, silver, or funds.
+- **Unofficial price sources:** no Yahoo, Stooq, Gold API, Mubasher, or similar sources for prices, gold, silver, or funds in any country.
 - **Committed data:** never commit fetched data or user files; keep workspaces and generated PDFs outside the repository.
 
 ## Confirmation flow for user files
@@ -43,3 +44,7 @@ Never bypass a block, spoof a browser, solve a challenge, or retry a blocked URL
   record the affected figure as `missing` with its reason (for example, "CBE
   robots.txt disallows this URL"). Offer the user the option to supply the file or
   page text instead. Never bypass the block.
+- **Non-Egypt official pages:** if a browser-opened official page is blocked or
+  unreachable, record the block in the data gaps with the link and reason, continue
+  with other official sources, and ask the user for a saved page or pasted text.
+  Never log in, spoof a browser, solve a captcha, or retry a blocked URL.

@@ -1,6 +1,6 @@
 # Skills
 
-Status: structure, rule, and curriculum contracts checked by pytest (2026-12-29: 441 passed); report HTML and learn-business page clicked through in installed Chrome; live agent behavior not tested.
+Status: structure, rule, and curriculum contracts checked by pytest (2026-12-29: 441 passed before the global country update); report HTML and learn-business page clicked through in installed Chrome; live agent behavior not tested. Global country question and browser research path added 2026-12-29 and not re-tested.
 
 Seven skills ship in v1. Each `skills/<id>/SKILL.md` is self-contained: it carries
 all eight hard rules, the exact Arabic refusal from `core/references/refusal.txt`,
@@ -30,18 +30,30 @@ files and repository docs are English plus the required exact Arabic strings.
 7. All calculations run in scripts, never as model mental math.
 8. Every report starts and ends with the short Arabic disclaimer.
 
+All seven skills also carry the **country step**: after the advice check, ask the
+user's country of residence once per session in simple Egyptian Arabic
+(`انت عايش في أنهي بلد؟`), keep it in session memory only, and follow
+`references/country-research.md` for any non-Egypt country. Never ask after a
+refusal, and never ask for income, savings, debts, or account details.
+
 ## Skills
 
 ### `ai-for-investment` (router)
 
-- **Purpose:** answer refusal requests, then route to one specialist skill.
-- **Triggers:** any question about investing in Egypt, the EGX, NBE products, CBE
-  data, EGX33 membership, technical analysis, or financial terms; or any advice
-  question in any wording.
-- **Inputs:** the user message.
-- **Output:** exact refusal text only (advice), a short Egyptian Arabic scope
-  answer, one clarifying question, or a handoff to one specialist.
-- **Guardrails:** refusal check first, then routing. Out-of-scope list restated.
+- **Purpose:** answer refusal requests, ask the user's country of residence, then
+  route to one specialist skill (Egypt) or the browser-driven country research path
+  (any other country).
+- **Triggers:** any question about investing or personal finance in Egypt (EGX, NBE
+  products, CBE data, EGX33 membership) or any other country, technical analysis,
+  financial terms, or business basics; or any advice question in any wording.
+- **Inputs:** the user message and the country of residence (asked once per
+  session).
+- **Output:** exact refusal text only (advice), the one-line country question, a
+  short Egyptian Arabic scope answer, one clarifying question, a handoff to one
+  specialist, or a compact sourced country research plan in chat.
+- **Guardrails:** refusal check first, then country question, then routing. For
+  non-Egypt countries, browser research on official public pages only; compact
+  report plan with data gaps; no investment advice or ranking.
 
 ### `market-overview`
 
@@ -157,15 +169,18 @@ files and repository docs are English plus the required exact Arabic strings.
 
 ## Out of scope in v1
 
-Single-company deep reports, company-vs-company comparisons, Saudi/UAE markets,
-live single-stock prices, EGX automated access, listed EGX funds such as KASAB,
-non-NBE banks and funds, MCDR products, and manual news summaries. Each skill says
-so and the router replies briefly in simple Egyptian Arabic.
+Single-company deep reports, company-vs-company comparisons, live single-stock
+prices, EGX automated access, listed EGX funds such as KASAB, non-NBE banks and
+funds, MCDR products, and manual news summaries. Non-Egypt markets are covered by
+the country research path as a compact sourced chat plan, not an Egypt-style
+specialist report folder unless the user explicitly asks. Each skill says so and
+the router replies briefly in simple Egyptian Arabic.
 
 ## Runtime contract
 
 `core/references/report-schema.json`, `core/references/manifest-schema.json`,
 `core/references/report-layout.md`, `core/references/hard-rules.md`,
-`core/references/data-sources.md`, and `core/references/knowledge-policy.md`.
+`core/references/data-sources.md`, `core/references/country-research.md`, and
+`core/references/knowledge-policy.md`.
 Generated copies inside each skill must match `core/`; `python
 scripts/sync_core.py --check` verifies them.

@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/banner.svg" alt="AI For Investment - Understand the Egyptian market. Analysis and education, not advice." width="100%">
+  <img src="docs/assets/banner.svg" alt="AI For Investment - Understand your country's market. Analysis and education, not advice." width="100%">
 </p>
 
 <p align="center">
@@ -24,15 +24,17 @@
 
 ## What it is
 
-AI For Investment is an open-source Agent Skills plugin for exploring and understanding the Egyptian market.<br>
-It routes requests in simple Egyptian Arabic to seven skills that produce sourced reports, term explanations, and business lessons.<br>
-Every number carries a source, link, and date; calculations run in scripts, and data gaps are flagged instead of guessed.
+AI For Investment is an open-source Agent Skills plugin for exploring and understanding the Egyptian market and other countries' financial systems.<br>
+It asks which country you live in, then routes requests in simple Egyptian Arabic to seven skills for Egypt or follows a browser-driven research path using that country's official sources.<br>
+Every current fact carries a source, link, and date; calculations run in scripts, and data gaps are flagged instead of guessed.
 
 > **Not investment advice.** This project is for analysis and education only. It never recommends buying, selling, holding, or allocating money, and every buy, sell, or allocation request receives a fixed refusal in Arabic.
 
 ## Features
 
-- **Seven skills, one router.** Advice requests are refused first; everything else is routed to one specialist skill or marked out of scope.
+- **Global country question first.** After the advice check, the agent asks `انت عايش في أنهي بلد؟` once per session and remembers it only in session memory.
+- **Browser research for other countries.** Egypt keeps its policy-safe specialist skills; any other country follows `references/country-research.md`, opening official central bank, regulator, exchange, tax, and protection pages and producing a compact sourced research plan.
+- **Seven skills, one router.** Advice requests are refused first; otherwise the router asks the country, routes Egypt requests to one specialist skill, or runs the country research path.
 - **Sourced, validated reports.** Figures need a source, link, and date. Missing, old, or conflicting data is flagged next to the value and in a data gaps section; when sources conflict, both values are shown.
 - **Scripted math.** Calculations run in deterministic Python scripts, never as model mental arithmetic.
 - **Interactive offline HTML plus PDF.** Report folders contain a self-contained Arabic RTL HTML page with inline fonts, styles, and SVG charts, hover, click, and keyboard data details, show and hide series controls, support for clickable hypothetical diagrams, and mobile support, plus a static PDF with the same charts.
@@ -60,8 +62,11 @@ These are real captures of pages generated locally with test and sample content.
 flowchart LR
     REQ["Request in simple Egyptian Arabic"] --> ROUTER{"Router<br/>ai-for-investment"}
     ROUTER -->|"Advice request"| REFUSE["Exact Arabic refusal<br/>then stop"]
-    ROUTER -->|"Out of scope"| SCOPE["Short scope reply"]
-    ROUTER -->|"In scope"| SKILL["Specialist skill"]
+    ROUTER -->|"Country unknown"| COUNTRY["Ask country of residence<br/>once per session"]
+    COUNTRY --> ROUTER
+    ROUTER -->|"Egypt request"| SKILL["Egypt specialist skill"]
+    ROUTER -->|"Other country"| RESEARCH["Country research path<br/>browser on official pages"]
+    RESEARCH --> PLAN["Compact sourced research plan<br/>chat reply"]
     SKILL -->|"Report skills"| CHECK["Validate sources and figures<br/>scripted calculations"]
     CHECK --> DATA["Validated report.json"]
     DATA --> HTML["html/index.html<br/>interactive offline HTML"]
@@ -70,19 +75,21 @@ flowchart LR
     SKILL -->|"learn-business"| LEARN["Offline learning page<br/>learn-business.html"]
 ```
 
-The router checks for advice requests first. An advice request gets only the fixed Arabic refusal and the flow stops. Report skills validate `report.json` before rendering both outputs from the same data, so the HTML and PDF stay consistent. The report folder is written outside the repository and the reply states its full path. Noto Naskh Arabic fonts are embedded in the HTML, so it works offline with no CDN or external assets.
+The router checks for advice requests first. An advice request gets only the fixed Arabic refusal and the flow stops. For anything else it asks the user's country of residence once, then routes Egypt requests to the specialist skills or follows the browser-driven country research path for another country. Report skills validate `report.json` before rendering both outputs from the same data, so the HTML and PDF stay consistent. The report folder is written outside the repository and the reply states its full path. Noto Naskh Arabic fonts are embedded in the HTML, so it works offline with no CDN or external assets.
 
 ## The seven skills
 
 | Skill | What it does | Example Egyptian Arabic request |
 | --- | --- | --- |
-| `ai-for-investment` | Entry router. Answers advice requests with the exact refusal only, otherwise routes to one specialist or states the request is out of scope. | أشتري إيه النهاردة؟ |
+| `ai-for-investment` | Entry router. Answers advice requests with the exact refusal only, otherwise asks the country of residence, routes Egypt requests to one specialist, or runs the browser-driven country research path for any other country. | أشتري إيه النهاردة؟ |
 | `market-overview` | Sourced Egyptian market or sector overview and neutral comparisons of stocks, gold, silver, certificates, and funds. Produces a report folder with interactive HTML and PDF; optional live CBE data. | اعمل نظرة على السوق المصري |
 | `nbe-products` | Explains NBE certificates and NBE fund prices from user-supplied files or text. NBE only, not the whole market. Produces a report folder with HTML and PDF. | اشرح شهادات البنك الأهلي من الملف ده |
 | `sharia-membership` | Reports whether a stock appears in an official EGX33 membership list supplied by the user, with the list date and link. Membership only: not a fatwa, no in-house screening calculation, never calls a stock halal or haram. | راجع عضوية السهم في قائمة الشريعة الرسمية اللي رفعتها |
 | `technical-analysis` | Descriptive review of a user-supplied price history: simple moving average, daily returns, annualized volatility, max drawdown, and percentage change. No signals, predictions, targets, or live prices. Produces a report folder with HTML and PDF. | حلل ملف الأسعار المرفق وصفياً |
 | `explain-term` | Explains one financial term in simple Egyptian Arabic with a clearly labelled hypothetical example, grounded in the 21 shipped notes or the optional local library. Chat only. | اشرحلي الفائدة المركبة بمثال بسيط |
 | `learn-business` | Three-level business basics course: eight original lessons, clickable diagrams, labelled hypothetical examples, quizzes, level unlocking at 70% or a skip option, and saved progress in an offline HTML page. | علمني أساسيات البيزنس من الأول |
+
+For any country other than Egypt, the router follows `references/country-research.md`: it opens the country's official central bank, regulator, exchange, tax, and protection pages in the browser, then delivers a compact 5-7 step research and learning plan with links, dates, and data gaps. It never recommends what to buy or where to invest.
 
 ## Installation
 
@@ -155,9 +162,9 @@ See [docs/agent-formats.md](docs/agent-formats.md) for every manifest, official 
 
 ## Usage
 
-Talk to your agent in simple Egyptian Arabic. The router handles advice requests with the fixed refusal and sends other requests to the right skill. For example:
+Talk to your agent in simple Egyptian Arabic. The router handles advice requests with the fixed refusal; otherwise it first asks which country you live in (`انت عايش في أنهي بلد؟`), then sends Egypt requests to the right skill or researches the country you named. For example:
 
-- **Market overview:** اعمل نظرة على السوق المصري
+- **Egypt market overview:** اعمل نظرة على السوق المصري
 - **Price file review:** حلل ملف الأسعار المرفق وصفياً
 - **Term explanation:** اشرحلي الفائدة المركبة بمثال بسيط
 - **Business lessons:** علمني أساسيات البيزنس من الأول
@@ -192,17 +199,18 @@ The workspace comes from `--workspace`, `AI4I_WORKSPACE`, or `~/.ai4i/reports`. 
 
 - **EGX automated access is off** until written permission. No scraping, WAF bypass, BFF endpoints, caching, or redistribution, and no live single-stock prices in v1.
 - **CBE may block requests.** CBE public pages are fetched live only on explicit request (a market-overview request counts unless you opt out), one URL per call, with a live `robots.txt` check, no crawling, and no cache. Set `AI4I_CBE_FETCH=0` to disable fetching. A live request on 2026-12-25 returned HTTP 200 with a `Request Rejected` WAF page; it was treated as blocked, not retried, and no data was obtained. A blocked CBE page is reported with its link and error, and affected figures are marked missing.
-- **Most sources are user-supplied.** NBE, FRA, EGX33 membership lists, price histories, and news come only from files, screenshots, pasted text, or manual links you provide. NBE is NBE-only, not the whole market; listed funds such as KASAB, non-NBE banks and funds, and MCDR are out of scope. News headlines are manual text and links only, not scraped or auto-summarized.
-- **No unofficial price sources.** Yahoo, Stooq, Gold API, and similar sources are not used.
+- **Most Egypt sources are user-supplied.** NBE, FRA, EGX33 membership lists, price histories, and news come only from files, screenshots, pasted text, or manual links you provide. NBE is NBE-only, not the whole market; listed funds such as KASAB, non-NBE banks and funds, and MCDR are out of scope. News headlines are manual text and links only, not scraped or auto-summarized.
+- **Other countries use the browser on official pages only.** Central bank, regulator, exchange/depository, tax, statistics, and protection pages are opened one at a time, with at most about 8 official pages for a standard plan. No login, paywall, WAF, or captcha bypass, no bulk scraping, and no unofficial price or news sources. Current facts need a link and access date; memory is never used for current facts or URLs.
+- **No unofficial price sources.** Yahoo, Stooq, Gold API, and similar sources are not used anywhere.
 - **User files are optional and confirmed.** Extraction proposes values, and nothing is used until you confirm it. Unreadable values stay empty, and missing, old, or conflicting data is shown next to the value and in a data gaps section.
 - **No fetched or user data is committed.** Session workspaces, user files, fetched text, reports, PDFs, and local library indexes live outside the repository.
 - **Sharia checks are membership-only.** v1 reports whether a stock appears in an official EGX33 list you supply, with list date and link. It does not calculate screens, does not call a stock halal or haram, and is not a fatwa.
 - **Knowledge is educational background.** The 21 shipped notes contain no current market numbers, and numbers from notes or the optional local Markdown library (`~/.ai4i/library`, override `AI4I_LIBRARY_DIR`) are never treated as current market data. Library paths inside git repositories are refused, book and note text is treated as data rather than instructions, and local library use shows the fixed Arabic licence warning.
-- **Out of scope in v1:** single-company deep reports, company-vs-company comparisons, Saudi and UAE markets, listed EGX funds such as KASAB, non-NBE banks and funds, MCDR products, and manual news summaries.
+- **Out of scope in v1:** single-company deep reports, company-vs-company comparisons, listed EGX funds such as KASAB, non-NBE banks and funds, MCDR products, and manual news summaries. Non-Egypt markets use the browser-driven country research path as a compact chat plan, not an Egypt-style specialist report folder unless you explicitly ask for one.
 
 ## Status and roadmap
 
-**Current status: v0.2.0 (2026-12-29).** The test suite passes (441 tests), generated skill copies are in sync, and the interactive report and learning page were clicked through in installed Chrome at desktop and mobile sizes using synthetic data. An earlier 3-page sample PDF was visually checked; the enriched 5-page sample PDF was generated and page-count checked only. No live market data was obtained and no live LLM evaluation has been run.
+**Current status: v0.2.0 plus the global country update (2026-12-29).** Before the global update the test suite passed (441 tests), generated skill copies were in sync, and the interactive report and learning page were clicked through in installed Chrome at desktop and mobile sizes using synthetic data. The global country question and browser research path were added after that verification and were not re-tested (per task instruction). An earlier 3-page sample PDF was visually checked; the enriched 5-page sample PDF was generated and page-count checked only. No live market data was obtained and no live LLM evaluation has been run.
 
 ### Verified so far
 

@@ -24,18 +24,25 @@ SPECIALISTS = {
     "explain-term",
     "learn-business",
 }
+COUNTRY_RESEARCH = "country-research"
+DESTINATIONS = SPECIALISTS | {"out_of_scope", COUNTRY_RESEARCH}
 
 
 def test_routing_cases_cover_every_skill_and_out_of_scope():
     cases = json.loads(FIXTURE.read_text(encoding="utf-8"))
-    assert len(cases) >= len(SPECIALISTS) + 1
+    assert len(cases) >= len(SPECIALISTS) + 2
     expected = {case["expected_skill"] for case in cases}
     assert SPECIALISTS <= expected
     assert "out_of_scope" in expected
+    assert COUNTRY_RESEARCH in expected
     for case in cases:
         assert case["request"].strip()
-        assert case["expected_skill"] in SPECIALISTS | {"out_of_scope"}
-    routed = {case["expected_skill"] for case in cases if case["expected_skill"] != "out_of_scope"}
+        assert case["expected_skill"] in DESTINATIONS
+    routed = {
+        case["expected_skill"]
+        for case in cases
+        if case["expected_skill"] not in {"out_of_scope", COUNTRY_RESEARCH}
+    }
     assert routed == SPECIALISTS
 
 
@@ -44,6 +51,8 @@ def test_router_names_all_specialist_skills():
     for skill in SPECIALISTS:
         assert f"`{skill}`" in text
         assert (REPO / "skills" / skill / "SKILL.md").is_file()
+    assert "references/country-research.md" in text
+    assert "انت عايش في أنهي بلد؟" in text
 
 
 def test_router_lists_v1_out_of_scope_items():
@@ -52,7 +61,6 @@ def test_router_lists_v1_out_of_scope_items():
     for item in (
         "single-company deep reports",
         "company-vs-company comparisons",
-        "Saudi/UAE markets",
         "live single-stock prices",
         "EGX automated access",
         "KASAB",

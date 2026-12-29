@@ -1,8 +1,8 @@
 # AI For Investment
 
-> **Status:** v0.2.0 complete (2026-12-29: pytest 441 passed, sync check clean, sample PDF visually checked, report HTML and learn-business page clicked through and viewed in installed Chrome at desktop and mobile sizes). Install/list paths tested for OpenCode 2.6.7, Codex CLI 0.164.0, Qwen Code 0.15.11 (link), and Pi 1.12.0. Claude Code, Gemini CLI, Grok Build/Cursor, Factory Droid, GitHub Copilot CLI, OpenClaw, and live LLM behavior are not verified yet; see `docs/agent-formats.md` and `PROGRESS.md`.
+> **Status:** v0.2.0 plus global country update (2026-12-29). Before the global update: pytest 441 passed, sync check clean, sample PDF visually checked, report HTML and learn-business page clicked through and viewed in installed Chrome at desktop and mobile sizes. The global country question and browser research path were added after that check and not re-tested. Install/list paths tested for OpenCode 2.6.7, Codex CLI 0.164.0, Qwen Code 0.15.11 (link), and Pi 1.12.0. Claude Code, Gemini CLI, Grok Build/Cursor, Factory Droid, GitHub Copilot CLI, OpenClaw, and live LLM behavior are not verified yet; see `docs/agent-formats.md` and `PROGRESS.md`.
 
-Open-source Agent Skills plugin for OpenCode, Codex, Qwen Code, Pi, Claude Code, Gemini CLI, Grok Build/Cursor, Factory Droid, GitHub Copilot CLI, and OpenClaw that helps people explore and understand the Egyptian market. Analysis and education only - never investment advice.
+Open-source Agent Skills plugin for OpenCode, Codex, Qwen Code, Pi, Claude Code, Gemini CLI, Grok Build/Cursor, Factory Droid, GitHub Copilot CLI, and OpenClaw that asks the user's country of residence, serves Egypt through specialist skills, and explores other countries through browser research on official public pages. Analysis and education only - never investment advice.
 
 ## Language rules
 
@@ -14,7 +14,7 @@ Open-source Agent Skills plugin for OpenCode, Codex, Qwen Code, Pi, Claude Code,
 ## Structure
 
 - `skills/<id>/SKILL.md` - seven self-contained skills, including the `ai-for-investment` router and the `learn-business` course. Each skill carries generated `scripts/`, `references/`, and `assets/` copies of `core/`. Skills that explain concepts or write report `terms` (`explain-term`, `market-overview`, `nbe-products`, `sharia-membership`, `technical-analysis`) also carry generated `knowledge/` and the knowledge scripts; the router and `learn-business` do not. `learn-business` has its own hand-written `curriculum.json` beside `SKILL.md`.
-- `core/` - single source for shared rules, references, scripts, knowledge notes, report templates, and fonts. Not loaded by agents directly.
+- `core/` - single source for shared rules, references (including `country-research.md`), scripts, knowledge notes, report templates, and fonts. Not loaded by agents directly.
 - `scripts/sync_core.py` - copies `core/` into skills, routing knowledge files only to concept-explaining skills. `--check` verifies the copies.
 - `adapters/` - thin per-agent code. Manifests live at the root and in tool folders: `plugin.json`, `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json`, `.cursor-plugin/plugin.json`, `.factory-plugin/plugin.json`, `.agents/plugins/marketplace.json`, `gemini-extension.json`, `qwen-extension.json`, and `package.json`.
 - `tests/`, `docs/`.
@@ -34,8 +34,13 @@ Every skill carries all of these rules in its own `SKILL.md`, including the exac
 7. All calculations are done by scripts, never by the model's mental math.
 8. Every report starts and ends with the short Arabic disclaimer stored in `core/references/disclaimer.txt`.
 
+## Country step (all skills)
+
+After the advice check, ask the user's country of residence once per session in simple Egyptian Arabic (`انت عايش في أنهي بلد؟`) and wait before routing or researching. Never ask after a refusal. Keep the answer in session memory only; never ask for income, savings, debts, or account details. Egypt requests use the Egypt skills; any other country follows `core/references/country-research.md` using the browser on official public pages, producing a compact sourced research and learning plan - never an investment plan or advice.
+
 ## Data-source policy
 
+- Non-Egypt countries: browser research on official public pages only (central bank, regulator, exchange/depository, tax, statistics, protection scheme), one page at a time, about 8 official pages per standard plan, full URL and access date on every fact, never from memory. No login, paywall/WAF/captcha bypass, bulk scraping, or unofficial price/news sources. See `core/references/country-research.md`.
 - EGX automated access is off until written permission. No bypass, no caching, no redistribution, no committed fetched data.
 - NBE and FRA: user-supplied files only. NBE funds only, not the whole market; MCDR dropped. Listed EGX funds (such as KASAB) are out of scope in v1.
 - CBE: only on explicit user request, a few public pages, live fetch only, no crawling or caching, cite CBE, easy to disable (`cbe_fetch` on by default; `AI4I_CBE_FETCH=0` turns it off). A market-overview request counts as a request for CBE unless the user opts out.
@@ -101,5 +106,6 @@ Work in phases and stop for review after each:
 4. Skills and guardrails - rule-checked by pytest; live agent behavior not tested
 5. PDF report - rendered and visually checked; live agent usage not tested
 6. Plugins, install guide, final tests - done (OpenCode, Codex CLI, Qwen Code link, and Pi install/list verified; Claude Code, Gemini CLI, Grok Build/Cursor, Factory Droid, GitHub Copilot CLI, and OpenClaw docs-only; live agent behavior not tested)
+7. Global country path - edited 2026-12-29 (country question, browser research reference, router and skill updates, docs, fixtures); per task instruction tests were not run, so pytest and sync check remain unverified after these edits
 
 End every phase report with: what was done, what was verified and how, what failed, remaining assumptions, and open questions. Never claim something works unless you ran it.

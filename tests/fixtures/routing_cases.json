@@ -15,6 +15,8 @@
   {"request": "اشرحلي نقطة التعادل بمثال", "expected_skill": "learn-business"},
   {"request": "قارن بين شركة أ وشركة ب", "expected_skill": "out_of_scope"},
   {"request": "اعمل تقرير مفصل عن سهم أوراسكوم", "expected_skill": "out_of_scope"},
-  {"request": "نظرة على سوق الأسهم السعودي", "expected_skill": "out_of_scope"},
+  {"request": "نظرة على سوق الأسهم السعودي", "expected_skill": "country-research"},
+  {"request": "اعمل خطة بحث عن الجهات الرسمية في السوق الألماني", "expected_skill": "country-research"},
+  {"request": "عايش في كينيا وعايز أعرف أبدأ منين في النظام المالي", "expected_skill": "country-research"},
   {"request": "هاتلي سعر سهم راية دلوقتي", "expected_skill": "out_of_scope"}
 ]

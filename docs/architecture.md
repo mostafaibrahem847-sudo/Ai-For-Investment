@@ -1,16 +1,18 @@
 # Architecture
 
-Status: v0.2.0 tested (2026-12-29: pytest 441 passed, interactive report and learn-business pages clicked through and viewed in installed Chrome at desktop and mobile sizes, 3-page sample PDF visually checked; the enriched 5-page sample PDF was generated and page-count checked, not visually re-checked). Install/list paths tested with OpenCode 2.6.7, Codex CLI 0.164.0, Qwen Code 0.15.11 (link), and Pi 1.12.0; Claude Code, Gemini CLI, Grok Build/Cursor, Factory Droid, GitHub Copilot CLI, OpenClaw, and live LLM behavior are not verified here.
+Status: v0.2.0 tested before the global country update (2026-12-29: pytest 441 passed, interactive report and learn-business pages clicked through and viewed in installed Chrome at desktop and mobile sizes, 3-page sample PDF visually checked; the enriched 5-page sample PDF was generated and page-count checked, not visually re-checked). The global country question and browser research path were added 2026-12-29 and not re-tested. Install/list paths tested with OpenCode 2.6.7, Codex CLI 0.164.0, Qwen Code 0.15.11 (link), and Pi 1.12.0; Claude Code, Gemini CLI, Grok Build/Cursor, Factory Droid, GitHub Copilot CLI, OpenClaw, and live LLM behavior are not verified here.
 
 AI For Investment is one shared core plus seven self-contained Agent Skills and thin
-per-agent packaging. Repository docs are English only. Reports and replies to end
-users are simple Egyptian Arabic.
+per-agent packaging. It asks the user's country of residence, uses Egypt-specific
+skills for Egypt and a browser-driven official-source research path for every other
+country. Repository docs are English only. Reports and replies to end users are
+simple Egyptian Arabic.
 
 ## Layout
 
 ```text
 core/
-  references/   hard rules, exact refusal + disclaimer, data policy, knowledge policy, schemas, layout
+  references/   hard rules, exact refusal + disclaimer, country research path, data policy, knowledge policy, schemas, layout
   scripts/      ai4i/ package, cbe_fetch.py, render_report.py, build_report.py, knowledge.py, learn_business.py, requirements.txt
   knowledge/    shipped concept notes (21) and generated index.json
   assets/       report.html, report-interactive.{html,css,js}, learn-business.{html,css,js}, report.css, fonts/ (Noto Naskh Arabic Regular/Bold + OFL.txt)
@@ -63,14 +65,20 @@ copies.
 
 1. **Router.** `skills/ai-for-investment/SKILL.md` checks for an advice request
    first. Advice wording gets only the exact refusal from `references/refusal.txt`
-   and stops. Otherwise the router selects one specialist skill or reports an
-   out-of-scope request.
+   and stops. Otherwise it asks the user's country of residence once per session
+   (in session memory only), then selects one Egypt specialist skill, reports an
+   out-of-scope request, or follows `references/country-research.md` with browser
+   research for any other country.
 2. **Workspace.** Specialists create a session workspace outside the repository.
    User files, `manifest.csv`, fetched text, `report.json`, and PDFs never enter
-   git.
-3. **Sources.** Only allowed sources: user files/text, manual news headlines as
-   links, and live CBE public pages on request. EGX/NBE/FRA automated access is
-   off; unofficial price sources are banned.
+   git. Country research plans default to a compact chat reply; any optional report
+   folder still lives outside the repository.
+3. **Sources.** Egypt sources remain limited to user files/text, manual news
+   headlines as links, and live CBE public pages on request; EGX/NBE/FRA automated
+   access is off. Non-Egypt country research uses the browser on official public
+   pages only (central bank, regulator, exchange/depository, tax, statistics,
+   protection scheme), one page at a time, citing link and access date. Unofficial
+   price sources are banned everywhere.
 4. **Extract and confirm.** `ai4i/extract.py` proposes values from user files. The
    user confirms them before any calculation or report use. Missing values stay
    empty.
@@ -150,7 +158,9 @@ were installed in a temporary venv outside the repo for the 2026-12-25 test run
 ## Design constraints for future versions
 
 Out-of-scope v2 items (single-company deep reports, company-vs-company comparisons,
-Saudi/UAE markets) should be added as new skills plus new validators/calculators,
-keeping the core rules, exact refusal/disclaimer strings, and the shared-core sync
-mechanism intact. The seven skills v1 list and per-skill triggers are in
-`docs/skills.md`.
+per-country specialist report folders with local validators/calculators) should be
+added as new skills plus new validators/calculators, keeping the core rules, exact
+refusal/disclaimer strings, and the shared-core sync mechanism intact. Non-Egypt
+countries currently use the browser-driven country research path in
+`core/references/country-research.md`. The seven skills v1 list and per-skill
+triggers are in `docs/skills.md`.

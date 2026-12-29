@@ -12,6 +12,10 @@ interactive offline HTML page and a PDF, in simple Egyptian Arabic. All replies 
 the end user are simple Egyptian Arabic; this file is English plus the required
 exact Arabic strings.
 
+## Country step (global)
+
+After the advice check, if the user's country of residence is unknown, ask once per session in simple Egyptian Arabic: `انت عايش في أنهي بلد؟` and wait before routing or researching. Never ask after a refusal, and never save the answer to disk. Egypt market requests use this skill's Egypt rules; requests about another country follow `references/country-research.md` with browser research on official public pages, not this Egypt-only report workflow.
+
 ## Hard rules (carried by every skill)
 
 1. Never recommend buying, selling, holding, allocating money, a price target, or a "best" stock or asset. No scores or rankings that imply a recommendation.
@@ -39,9 +43,10 @@ links, and optional CBE data. A sector report covers profits, revenue, debts, an
 disclosures from user-supplied files only; any comparison uses neutral dimensions
 (for example liquidity, variability, costs, or access terms) and never ranks or
 scores the options. Out of scope in v1: single-company deep reports,
-company-vs-company comparisons, Saudi/UAE markets, live single-stock prices, EGX
-automated access, listed EGX funds such as KASAB, non-NBE banks/funds, and manual
-news summaries.
+company-vs-company comparisons, non-Egypt market report folders (follow
+`references/country-research.md` instead), live single-stock prices, EGX automated
+access, listed EGX funds such as KASAB, non-NBE banks/funds, and manual news
+summaries.
 
 ## Workflow
 

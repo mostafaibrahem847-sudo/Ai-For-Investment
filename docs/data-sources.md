@@ -1,6 +1,6 @@
 # Data sources
 
-Status: policy written; fetcher rules unit-tested with fake openers (2026-12-25).
+Status: policy written; fetcher rules unit-tested with fake openers (2026-12-25). Global country research policy added 2026-12-29 (not live-tested).
 One live CBE request was run on 2026-12-25 during Phase 8: `cbe_fetch.py`
 requested `https://www.cbe.org.eg/en/economic-research/statistics`, and CBE
 returned HTTP 200 with a `Request Rejected` WAF page (support ID
@@ -22,8 +22,36 @@ any automated access.
   URL and date. Disable with `AI4I_CBE_FETCH=0`.
 - **News:** manual headlines and links supplied or quoted by the user only.
 - **No unofficial price sources** for stocks, gold, silver, funds, or certificates.
+- **Other countries:** browser research on official public pages only, following
+  `core/references/country-research.md`. No login, paywall, WAF, or captcha bypass,
+  no bulk scraping, and no unofficial price or news sources. See the section below.
 - **User files** are always optional; extraction proposals must be confirmed; no
   fetched data or user files are committed to the repository.
+
+## Other countries (global country research path)
+
+The audit table below covers Egypt sources. For any other country, the router first
+asks the user's country of residence (after the advice check) and follows
+`core/references/country-research.md`. The only allowed method is the harness browser
+on official public pages: central bank, financial regulator(s), stock
+exchange/depository, finance or tax authority, statistics office, and deposit
+insurance/investor compensation or ombudsman scheme. Search is used only to reach
+official sites; blogs, forums, broker marketing, listicles, AI summaries, and
+unofficial price or news sources are rejected. International organisations (for
+example IMF, World Bank, BIS, IOSCO) are secondary context only.
+
+- Budget: one or two searches per institution type and at most about 8 official
+  pages for a standard plan; open pages one at a time and never paste whole pages.
+- Never log in, enter personal data, bypass a paywall, WAF, or captcha, or scrape in
+  bulk. Blocked or unreachable pages become data gaps with the link and reason,
+  continuing with other official sources; the user may supply a saved page or
+  pasted text, and the block is never bypassed.
+- Every current fact carries publisher, title, full `https://` URL, access date, and
+  data date if shown. Never use memory for current facts or URLs, and never invent
+  a number.
+- Output is a compact, sourced research and learning plan in simple Egyptian Arabic,
+  never advice, a product choice, a ranking, or a personalized tax/legal opinion.
+- Egypt sources keep the stricter rules in the audit table and CBE fetcher section.
 
 ## Source-by-source audit
 

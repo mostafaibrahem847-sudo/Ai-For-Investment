@@ -1,8 +1,11 @@
 # Agent formats and packaging
 
 Status: manifest contract checks and harness install checks recorded
-2026-12-29. The Python suite passes (441 passed), `python scripts/sync_core.py
---check` is clean, and `npm pack --dry-run` includes all shipped manifests.
+2026-12-29 before the global country update. Before that update the Python suite
+passed (441 passed), `python scripts/sync_core.py --check` was clean, and
+`npm pack --dry-run` included all shipped manifests. The global country question,
+browser research path, and manifest description changes were added after that
+verification and were not re-tested per task instruction.
 Install/list paths were tested for OpenCode 2.6.7 (2026-12-25/26), Codex CLI
 0.164.0, Qwen Code 0.15.11, and Pi 1.12.0 (2026-12-29). Claude Code, Gemini CLI,
 Grok Build/Cursor, Factory Droid, GitHub Copilot CLI, and OpenClaw were checked

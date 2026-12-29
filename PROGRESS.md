@@ -1,10 +1,12 @@
 # Progress
 
-Status: v0.2.0 complete (2026-12-29). Phases 1-14 complete: pytest 441 passed,
-sync --check clean, earlier 3-page sample PDF visually checked, report HTML and
-learn-business page clicked through and viewed in installed Chrome at desktop
-and mobile sizes; the enriched 5-page sample PDF was generated and page-count
-checked, not visually re-checked. Earlier "written, not tested" notes are
+Status: v0.2.0 plus global country update (2026-12-29). Phases 1-14 complete:
+pytest 441 passed, sync --check clean, earlier 3-page sample PDF visually checked,
+report HTML and learn-business page clicked through and viewed in installed Chrome
+at desktop and mobile sizes; the enriched 5-page sample PDF was generated and
+page-count checked, not visually re-checked. Phase 15 added the global country path
+after that verification; per task instruction tests were not run and browser/live
+agent behavior was not re-tested. Earlier "written, not tested" notes are
 superseded by the results in Phases 6-14.
 
 ## Phase 1 - Rules and wording
@@ -91,6 +93,12 @@ superseded by the results in Phases 6-14.
 - [x] 14.3 Verify install/list paths for the CLIs available here without live model calls. (2026-12-29: Codex CLI 0.164.0 in isolated `CODEX_HOME`: `codex plugin marketplace add . --json`, `codex plugin list --available --json` showed version 0.2.0, `codex plugin add ai-for-investment@ai-for-investment --json` installed with all seven skill directories, `codex plugin list --json` showed installed/enabled true. Qwen Code 0.15.11 in isolated home: `qwen extensions link .` and `qwen extensions list` showed `ai-for-investment (0.2.0)` enabled with all seven skills; `agent-plugins-v1` is absent in 0.15.11 so `qwen-extension.json` is required there. Pi 1.12.0 with temp `--agent-dir`: `install .` and `list` succeeded; runtime skill listing not checked. Claude Code, Gemini CLI, Grok Build/Cursor, Factory Droid, GitHub Copilot CLI, and OpenClaw were not installed and remain docs-only; no `.factory-plugin/marketplace.json` is shipped because Droid needs a marketplace wrapper.)
 - [x] 14.4 Update README, AGENTS.md, CLAUDE.md, docs, and test status lines with verified vs untested details. (2026-12-29: rewrote `docs/agent-formats.md` with official doc links, manifest layouts, exact tested commands, and unverified list; updated README badges/installation/status, docs/architecture.md, docs/test-plan.md, docs/knowledge.md, docs/skills.md, AGENTS.md, CLAUDE.md, tests/fixtures/README.md.)
 
+## Phase 15 - Global country path
+
+- [x] 15.1 Add shared `core/references/country-research.md`: advice refusal first, ask country of residence once per session in simple Egyptian Arabic, keep it in session memory only, route Egypt to the existing specialist skills, and route any other country through a browser-driven official-source research path with a token budget (about 6 searches and at most 8 official pages per standard plan), source/date rules, blocked-page handling, and a compact research/learning plan template. (2026-12-29: wrote the reference; it never recommends buying, selling, holding, allocating, or ranking, and never calls Sharia halal/haram outside the official EGX33 list flow.)
+- [x] 15.2 Update router, all seven `SKILL.md` files, shared hard-rules/data-sources references, docs, README, banner, and agent manifest descriptions for global behavior while preserving the exact refusal/disclaimer strings and existing Egypt policies. (2026-12-29: router now asks `انت عايش في أنهي بلد؟` after the advice check; every skill carries the country step and points to `references/country-research.md`; Egypt data rules unchanged.)
+- [x] 15.3 Update static routing/structure fixtures for the global path. (2026-12-29: `tests/fixtures/routing_cases.json` now expects `country-research` for non-Egypt cases; `tests/test_routing.py` allows that destination and checks the router's country question and reference; `tests/test_skill_rules.py` checks the country question/reference in every skill. Per user instruction, pytest and `sync_core.py --check` were not run after these edits.)
+
 ## Final
 
-- [x] Show PROGRESS.md, test results, what was not verified, and notes needing review.
+- [ ] Show PROGRESS.md, test results, what was not verified, and notes needing review. (Phase 15 tests/browser not run per task instruction.)
